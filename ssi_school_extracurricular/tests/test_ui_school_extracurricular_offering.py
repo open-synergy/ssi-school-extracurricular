@@ -221,6 +221,65 @@ class TestUiSchoolExtracurricularOffering(HttpSavepointCase):
         # so the tour sees it re-evaluated for state ``confirm``.
         cls.offering_restart_approval.invalidate_cache()
 
+        # Pre-Condition for the assess-participants tour: an Offering with
+        # one Open Participant. Billing mode "free" needs no Allocation, and
+        # the participant is opened through the real action methods.
+        cls.grade = cls.env["school_grade"].create(
+            {
+                "name": "TOUR-OFFERING-GRADE",
+                "code": "/",
+                "type_id": cls.grade_type.id,
+            }
+        )
+        cls.grade_class = cls.env["school_grade_class"].create(
+            {
+                "name": "TOUR-OFFERING-GRADE-CLASS",
+                "code": "/",
+                "school_id": cls.school.id,
+                "grade_id": cls.grade.id,
+            }
+        )
+        cls.offering_assess = cls._create_offering(
+            cls._create_teacher("TOUR-OFFERING-ASSESS")
+        )
+        contact = cls.env["res.partner"].create(
+            {"name": "TOUR-OFFERING-ASSESS-STUDENT"}
+        )
+        student = cls.env["school_student"].create(
+            {
+                "name": "TOUR-OFFERING-ASSESS-STUDENT",
+                "code": "/",
+                "contact_id": contact.id,
+                "school_id": cls.school.id,
+            }
+        )
+        enrollment = cls.env["school_enrollment"].create(
+            {
+                "academic_year_id": cls.academic_year.id,
+                "academic_term_id": cls.academic_term.id,
+                "school_id": cls.school.id,
+                "grade_id": cls.grade.id,
+                "grade_class_id": cls.grade_class.id,
+                "student_id": student.id,
+            }
+        )
+        cls.participant_assess = cls.env["school_extracurricular_participant"].create(
+            {
+                "offering_id": cls.offering_assess.id,
+                "student_id": student.id,
+                "enrollment_id": enrollment.id,
+                "billing_mode": "free",
+                "product_id": cls.product.id,
+                "price_unit": 600000.0,
+            }
+        )
+        cls.participant_assess.with_user(cls.admin).action_confirm()
+        # Same confirm-blind policy cache and SUPERUSER-is-not-an-approver
+        # reasoning as ``offering_finish`` above.
+        cls.participant_assess.invalidate_cache()
+        cls.participant_assess.with_user(cls.admin).action_approve_approval()
+        cls.participant_assess.invalidate_cache()
+
     def test_create(self):
         """Run the create tour for ``school_extracurricular_offering``.
 
@@ -329,5 +388,17 @@ class TestUiSchoolExtracurricularOffering(HttpSavepointCase):
             "/web",
             "ssi_school_extracurricular_school_extracurricular_offering"
             "_restart_approval",
+            login="admin",
+        )
+
+    def test_assess_participants(self):
+        """Run the assess participants tour for the offering.
+
+        IK: docs/school_extracurricular_offering/15-assess-participants.md
+        """
+        self.start_tour(
+            "/web",
+            "ssi_school_extracurricular_school_extracurricular_offering"
+            "_assess_participants",
             login="admin",
         )

@@ -81,6 +81,8 @@
                 <field name="academic_term_id" />
                 <field name="date_join" />
                 <field name="date_leave" />
+                <field name="predicate" />
+                <field name="note" />
             </xpath>
             <xpath expr="//page[1]" position="before">
                 <page name="billing" string="Billing">

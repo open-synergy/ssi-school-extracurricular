@@ -39,4 +39,53 @@
         />
 </record>
 
+<!-- Data Ownership Groups -->
+<record id="school_extracurricular_participant_teacher_group" model="res.groups">
+    <field name="name">Teacher in Charge</field>
+    <field
+            name="category_id"
+            ref="school_extracurricular_participant_data_ownership_module_category"
+        />
+</record>
+
+<record id="school_extracurricular_participant_company_group" model="res.groups">
+    <field name="name">Company</field>
+    <field
+            name="category_id"
+            ref="school_extracurricular_participant_data_ownership_module_category"
+        />
+    <field
+            name="implied_ids"
+            eval="[(4, ref('school_extracurricular_participant_teacher_group'))]"
+        />
+</record>
+
+<record id="school_extracurricular_participant_company_child_group" model="res.groups">
+    <field name="name">Company and All Child Companies</field>
+    <field
+            name="category_id"
+            ref="school_extracurricular_participant_data_ownership_module_category"
+        />
+    <field
+            name="implied_ids"
+            eval="[(4, ref('school_extracurricular_participant_company_group'))]"
+        />
+</record>
+
+<record id="school_extracurricular_participant_all_group" model="res.groups">
+    <field name="name">All</field>
+    <field
+            name="category_id"
+            ref="school_extracurricular_participant_data_ownership_module_category"
+        />
+    <field
+            name="implied_ids"
+            eval="[(4, ref('school_extracurricular_participant_company_child_group'))]"
+        />
+    <field
+            name="users"
+            eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"
+        />
+</record>
+
 </odoo>

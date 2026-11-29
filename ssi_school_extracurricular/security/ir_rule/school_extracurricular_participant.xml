@@ -3,11 +3,71 @@
      Copyright 2026 PT. Simetri Sinergi Indonesia
      License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
 <odoo>
+<record id="school_extracurricular_participant_internal_user_rule" model="ir.rule">
+    <field name="name">School Extracurricular Participant - Internal Users</field>
+    <field name="model_id" ref="model_school_extracurricular_participant" />
+    <field name="groups" eval="[(4, ref('base.group_user'))]" />
+    <field name="domain_force">[('user_id','=',user.id)]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+
+<record id="school_extracurricular_participant_teacher_rule" model="ir.rule">
+    <field name="name">School Extracurricular Participant - Teacher in Charge</field>
+    <field name="model_id" ref="model_school_extracurricular_participant" />
+    <field
+            name="groups"
+            eval="[(4, ref('school_extracurricular_participant_teacher_group'))]"
+        />
+    <field
+            name="domain_force"
+        >[('offering_id.teacher_id.employee_id.user_id','=',user.id)]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+
 <record id="school_extracurricular_participant_company_rule" model="ir.rule">
     <field name="name">School Extracurricular Participant - Company</field>
     <field name="model_id" ref="model_school_extracurricular_participant" />
-    <field name="groups" eval="[(4, ref('base.group_user'))]" />
+    <field
+            name="groups"
+            eval="[(6, 0, [ref('school_extracurricular_participant_company_group')])]"
+        />
     <field name="domain_force">[('company_id','=',user.company_id.id)]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+
+<record id="school_extracurricular_participant_companies_rule" model="ir.rule">
+    <field
+            name="name"
+        >School Extracurricular Participant - Company and All Child Companies</field>
+    <field name="model_id" ref="model_school_extracurricular_participant" />
+    <field
+            name="groups"
+            eval="[(4, ref('school_extracurricular_participant_company_child_group'))]"
+        />
+    <field name="domain_force">[('company_id','in',user.company_ids.ids)]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+
+<record id="school_extracurricular_participant_all_rule" model="ir.rule">
+    <field name="name">School Extracurricular Participant - All</field>
+    <field name="model_id" ref="model_school_extracurricular_participant" />
+    <field
+            name="groups"
+            eval="[(4, ref('school_extracurricular_participant_all_group'))]"
+        />
+    <field name="domain_force">[(1,'=',1)]</field>
     <field name="perm_unlink" eval="1" />
     <field name="perm_write" eval="1" />
     <field name="perm_read" eval="1" />

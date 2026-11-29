@@ -149,6 +149,8 @@
                             <field name="date_join" />
                             <field name="date_leave" />
                             <field name="amount_total" />
+                            <field name="predicate" />
+                            <field name="note" />
                             <field name="state" />
                         </tree>
                     </field>

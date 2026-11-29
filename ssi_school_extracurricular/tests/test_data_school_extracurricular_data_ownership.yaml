@@ -1,0 +1,531 @@
+options:
+  auto_refresh: true
+
+scenarios:
+  - name:
+      "Offering and participant data ownership, and coach assessment of participants"
+    steps:
+      - step: "Setup - create grade type"
+        action: "create"
+        model: "school_grade_type"
+        save_as: "grade_type_do"
+        values:
+          name: "Grade Type DO"
+          code: "EXTDO-GT"
+
+      - step: "Setup - create school"
+        action: "create"
+        model: "school"
+        save_as: "school_do"
+        values:
+          name: "School DO"
+          code: "EXTDO-SCH"
+          grade_type_id: "REC: grade_type_do.id"
+
+      - step: "Setup - create category"
+        action: "create"
+        model: "school_extracurricular_category"
+        save_as: "category_do"
+        values:
+          name: "Category DO"
+          code: "EXTDO-CAT"
+
+      - step: "Setup - create extracurricular"
+        action: "create"
+        model: "school_extracurricular"
+        save_as: "extracurricular_do"
+        values:
+          name: "Chess Club DO"
+          code: "EXTDO-EXT"
+          category_id: "REC: category_do.id"
+          school_id: "REC: school_do.id"
+
+      - step: "Setup - create academic year"
+        action: "create"
+        model: "school_academic_year"
+        save_as: "year_do"
+        values:
+          name: "AY DO"
+          code: "EXTDO-AY"
+          date_start: 2026-07-01
+          date_end: 2027-06-30
+
+      - step: "Setup - create academic term"
+        action: "create"
+        model: "school_academic_term"
+        save_as: "term_do"
+        values:
+          name: "Term DO"
+          code: "EXTDO-TERM"
+          date_start: 2026-07-01
+          date_end: 2026-12-31
+          year_id: "REC: year_do.id"
+
+      - step: "Setup - create product"
+        action: "create"
+        model: "product.product"
+        save_as: "product_do"
+        values:
+          name: "Extracurricular Fee DO"
+
+      - step: "Setup - create grade"
+        action: "create"
+        model: "school_grade"
+        save_as: "grade_do"
+        values:
+          name: "Grade DO"
+          code: "EXTDO-GR"
+          type_id: "REC: grade_type_do.id"
+
+      - step: "Setup - create grade class"
+        action: "create"
+        model: "school_grade_class"
+        save_as: "grade_class_do"
+        values:
+          name: "Grade Class DO"
+          code: "EXTDO-GC"
+          school_id: "REC: school_do.id"
+          grade_id: "REC: grade_do.id"
+
+      - step: "Teacher A User DO"
+        action: "create"
+        model: "res.users"
+        save_as: "user_a_do"
+        values:
+          name: "Teacher A User DO"
+          login: "ext_do_teacher_a@example.com"
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF:
+                  ssi_school_extracurricular.school_extracurricular_offering_user_group"
+                - "REF:
+                  ssi_school_extracurricular.school_extracurricular_participant_user_group"
+                - "REF:
+                  ssi_school_extracurricular.school_extracurricular_offering_teacher_group"
+                - "REF:
+                  ssi_school_extracurricular.school_extracurricular_participant_teacher_group"
+
+      - step: "Company User DO"
+        action: "create"
+        model: "res.users"
+        save_as: "user_company_do"
+        values:
+          name: "Company User DO"
+          login: "ext_do_company@example.com"
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF:
+                  ssi_school_extracurricular.school_extracurricular_offering_user_group"
+                - "REF:
+                  ssi_school_extracurricular.school_extracurricular_participant_user_group"
+                - "REF:
+                  ssi_school_extracurricular.school_extracurricular_offering_company_group"
+                - "REF:
+                  ssi_school_extracurricular.school_extracurricular_participant_company_group"
+
+      - step: "Plain User DO"
+        action: "create"
+        model: "res.users"
+        save_as: "user_plain_do"
+        values:
+          name: "Plain User DO"
+          login: "ext_do_plain@example.com"
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF:
+                  ssi_school_extracurricular.school_extracurricular_offering_user_group"
+                - "REF:
+                  ssi_school_extracurricular.school_extracurricular_participant_user_group"
+
+      - step: "Setup - create employee A"
+        action: "create"
+        model: "hr.employee"
+        save_as: "employee_a_do"
+        values:
+          name: "Employee A DO"
+          user_id: "REC: user_a_do.id"
+
+      - step: "Setup - create teacher A"
+        action: "create"
+        model: "school_teacher"
+        save_as: "teacher_a_do"
+        values:
+          name: "Teacher A DO"
+          code: "EXTDO-TCH-A"
+          employee_id: "REC: employee_a_do.id"
+
+      - step: "Setup - create employee B"
+        action: "create"
+        model: "hr.employee"
+        save_as: "employee_b_do"
+        values:
+          name: "Employee B DO"
+
+      - step: "Setup - create teacher B"
+        action: "create"
+        model: "school_teacher"
+        save_as: "teacher_b_do"
+        values:
+          name: "Teacher B DO"
+          code: "EXTDO-TCH-B"
+          employee_id: "REC: employee_b_do.id"
+
+      - step: "Setup - create external coach partner"
+        action: "create"
+        model: "res.partner"
+        save_as: "coach_do"
+        values:
+          name: "External Coach DO"
+
+      - step: "Setup - create offering of teacher A"
+        action: "create"
+        model: "school_extracurricular_offering"
+        save_as: "offering_a_do"
+        values:
+          extracurricular_id: "REC: extracurricular_do.id"
+          academic_year_id: "REC: year_do.id"
+          academic_term_id: "REC: term_do.id"
+          teacher_id: "REC: teacher_a_do.id"
+          date_start: 2026-07-01
+          date_end: 2026-12-31
+          product_id: "REC: product_do.id"
+          price_unit: 150000.0
+
+      - step: "Setup - create offering of teacher B"
+        action: "create"
+        model: "school_extracurricular_offering"
+        save_as: "offering_b_do"
+        values:
+          extracurricular_id: "REC: extracurricular_do.id"
+          academic_year_id: "REC: year_do.id"
+          academic_term_id: "REC: term_do.id"
+          teacher_id: "REC: teacher_b_do.id"
+          date_start: 2026-07-01
+          date_end: 2026-12-31
+          product_id: "REC: product_do.id"
+          price_unit: 150000.0
+
+      - step: "Setup - create offering of the external coach"
+        action: "create"
+        model: "school_extracurricular_offering"
+        save_as: "offering_ext_do"
+        values:
+          extracurricular_id: "REC: extracurricular_do.id"
+          academic_year_id: "REC: year_do.id"
+          academic_term_id: "REC: term_do.id"
+          coach_partner_id: "REC: coach_do.id"
+          date_start: 2026-07-01
+          date_end: 2026-12-31
+          product_id: "REC: product_do.id"
+          price_unit: 150000.0
+
+      - step: "Setup - create contact A"
+        action: "create"
+        model: "res.partner"
+        save_as: "contact_a_do"
+        values:
+          name: "Student Contact A DO"
+
+      - step: "Setup - create student A"
+        action: "create"
+        model: "school_student"
+        save_as: "student_a_do"
+        values:
+          name: "Student A DO"
+          code: "EXTDO-ST-A"
+          contact_id: "REC: contact_a_do.id"
+          school_id: "REC: school_do.id"
+
+      - step: "Setup - create enrollment A"
+        action: "create"
+        model: "school_enrollment"
+        save_as: "enrollment_a_do"
+        values:
+          academic_year_id: "REC: year_do.id"
+          academic_term_id: "REC: term_do.id"
+          school_id: "REC: school_do.id"
+          grade_id: "REC: grade_do.id"
+          grade_class_id: "REC: grade_class_do.id"
+          student_id: "REC: student_a_do.id"
+
+      - step: "Setup - create participant on offering of teacher A"
+        action: "create"
+        model: "school_extracurricular_participant"
+        save_as: "participant_a_do"
+        values:
+          offering_id: "REC: offering_a_do.id"
+          student_id: "REC: student_a_do.id"
+          enrollment_id: "REC: enrollment_a_do.id"
+          billing_mode: "free"
+          product_id: "REC: product_do.id"
+          price_unit: 600000.0
+
+      - step: "Setup - create contact B"
+        action: "create"
+        model: "res.partner"
+        save_as: "contact_b_do"
+        values:
+          name: "Student Contact B DO"
+
+      - step: "Setup - create student B"
+        action: "create"
+        model: "school_student"
+        save_as: "student_b_do"
+        values:
+          name: "Student B DO"
+          code: "EXTDO-ST-B"
+          contact_id: "REC: contact_b_do.id"
+          school_id: "REC: school_do.id"
+
+      - step: "Setup - create enrollment B"
+        action: "create"
+        model: "school_enrollment"
+        save_as: "enrollment_b_do"
+        values:
+          academic_year_id: "REC: year_do.id"
+          academic_term_id: "REC: term_do.id"
+          school_id: "REC: school_do.id"
+          grade_id: "REC: grade_do.id"
+          grade_class_id: "REC: grade_class_do.id"
+          student_id: "REC: student_b_do.id"
+
+      - step: "Setup - create participant on offering of teacher B"
+        action: "create"
+        model: "school_extracurricular_participant"
+        save_as: "participant_b_do"
+        values:
+          offering_id: "REC: offering_b_do.id"
+          student_id: "REC: student_b_do.id"
+          enrollment_id: "REC: enrollment_b_do.id"
+          billing_mode: "free"
+          product_id: "REC: product_do.id"
+          price_unit: 600000.0
+
+      - step: "Setup - action_confirm on participant A"
+        action: "call"
+        target: "participant_a_do"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Setup - action_approve_approval on participant A"
+        action: "call"
+        target: "participant_a_do"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "Teacher in Charge A sees only the offering of teacher A"
+        action: "search"
+        model: "school_extracurricular_offering"
+        domain: [["extracurricular_id", "=", "REC: extracurricular_do.id"]]
+        save_as: "_found"
+        as_user: "user_a_do"
+        expect_count: 1
+
+      - step: "Teacher in Charge A sees offering A by id"
+        action: "search"
+        model: "school_extracurricular_offering"
+        domain: [["id", "=", "REC: offering_a_do.id"]]
+        save_as: "_found"
+        as_user: "user_a_do"
+        expect_count: 1
+
+      - step: "Teacher in Charge A sees only the participant of its own offering"
+        action: "search"
+        model: "school_extracurricular_participant"
+        domain: [["offering_id.extracurricular_id", "=", "REC: extracurricular_do.id"]]
+        save_as: "_found"
+        as_user: "user_a_do"
+        expect_count: 1
+
+      - step: "Teacher in Charge A sees participant A by id"
+        action: "search"
+        model: "school_extracurricular_participant"
+        domain: [["id", "=", "REC: participant_a_do.id"]]
+        save_as: "_found"
+        as_user: "user_a_do"
+        expect_count: 1
+
+      - step:
+          "Teacher in Charge A writes predicate and note on its own open participant"
+        action: "write"
+        target: "participant_a_do"
+        as_user: "user_a_do"
+        values:
+          predicate: "very_good"
+          note: "Excellent progress this term"
+        asserts:
+          predicate:
+            type: "value"
+            expected: "very_good"
+          note:
+            type: "value"
+            expected: "Excellent progress this term"
+
+      - step:
+          "Teacher in Charge A cannot read a participant of another teacher's offering"
+        action: "call"
+        target: "participant_b_do"
+        method: "read"
+        args:
+          - ["id"]
+        as_user: "user_a_do"
+        expect_error:
+          type: "AccessError"
+
+      - step:
+          "Teacher in Charge A cannot write a participant of another teacher's offering"
+        action: "write"
+        target: "participant_b_do"
+        as_user: "user_a_do"
+        expect_error:
+          type: "AccessError"
+        values:
+          predicate: "good"
+
+      - step: "Teacher in Charge A cannot read the offering of another teacher"
+        action: "call"
+        target: "offering_b_do"
+        method: "read"
+        args:
+          - ["id"]
+        as_user: "user_a_do"
+        expect_error:
+          type: "AccessError"
+
+      - step: "Teacher in Charge A cannot read an offering run by an external coach"
+        action: "call"
+        target: "offering_ext_do"
+        method: "read"
+        args:
+          - ["id"]
+        as_user: "user_a_do"
+        expect_error:
+          type: "AccessError"
+
+      - step:
+          "Company user sees the offerings of teacher A, teacher B and the external
+          coach"
+        action: "search"
+        model: "school_extracurricular_offering"
+        domain: [["extracurricular_id", "=", "REC: extracurricular_do.id"]]
+        save_as: "_found"
+        as_user: "user_company_do"
+        expect_count: 3
+
+      - step: "Company user sees the participants of both offerings"
+        action: "search"
+        model: "school_extracurricular_participant"
+        domain: [["offering_id.extracurricular_id", "=", "REC: extracurricular_do.id"]]
+        save_as: "_found"
+        as_user: "user_company_do"
+        expect_count: 2
+
+      - step:
+          "Company user writes predicate and note on a participant of another teacher"
+        action: "write"
+        target: "participant_b_do"
+        as_user: "user_company_do"
+        values:
+          predicate: "fair"
+          note: "Needs more practice"
+        asserts:
+          predicate:
+            type: "value"
+            expected: "fair"
+
+      - step: "Internal user without a data ownership group sees no offering of others"
+        action: "search"
+        model: "school_extracurricular_offering"
+        domain: [["extracurricular_id", "=", "REC: extracurricular_do.id"]]
+        save_as: "_found"
+        as_user: "user_plain_do"
+        expect_count: 0
+
+      - step:
+          "Internal user without a data ownership group cannot read an offering of
+          another user"
+        action: "call"
+        target: "offering_a_do"
+        method: "read"
+        args:
+          - ["id"]
+        as_user: "user_plain_do"
+        expect_error:
+          type: "AccessError"
+
+      - step: "Get the company rule of the offering"
+        action: "ref"
+        xml_id: "ssi_school_extracurricular.school_extracurricular_offering_company_rule"
+        save_as: "offering_company_rule_do"
+
+      - step: "Offering company rule is bound to the Company group only"
+        action: "assert"
+        target: "offering_company_rule_do"
+        asserts:
+          groups:
+            type: "m2m"
+            check: "exact_xml_ids"
+            expected_xml_ids:
+              - "ssi_school_extracurricular.school_extracurricular_offering_company_group"
+
+      - step: "Get the company rule of the participant"
+        action: "ref"
+        xml_id: "ssi_school_extracurricular.school_extracurricular_participant_company_rule"
+        save_as: "participant_company_rule_do"
+
+      - step: "Participant company rule is bound to the Company group only"
+        action: "assert"
+        target: "participant_company_rule_do"
+        asserts:
+          groups:
+            type: "m2m"
+            check: "exact_xml_ids"
+            expected_xml_ids:
+              - "ssi_school_extracurricular.school_extracurricular_participant_company_group"
+
+      - step: "Get the Data Ownership category of the offering"
+        action: "ref"
+        xml_id: "ssi_school_extracurricular.school_extracurricular_offering_data_ownership_module_category"
+        save_as: "offering_category_do"
+
+      - step: "The offering Data Ownership category lists four groups"
+        action: "search"
+        model: "res.groups"
+        domain: [["category_id", "=", "REC: offering_category_do.id"]]
+        save_as: "_found"
+        expect_count: 4
+
+      - step: "Get the Data Ownership category of the participant"
+        action: "ref"
+        xml_id: "ssi_school_extracurricular.school_extracurricular_participant_data_ownership_module_category"
+        save_as: "participant_category_do"
+
+      - step: "The participant Data Ownership category lists four groups"
+        action: "search"
+        model: "res.groups"
+        domain: [["category_id", "=", "REC: participant_category_do.id"]]
+        save_as: "_found"
+        expect_count: 4
+
+      - step: "Predicate is read-only while the participant is still draft"
+        action: "form"
+        target: "participant_b_do"
+        save: false
+        values:
+          predicate: "poor"
+        expect_error:
+          type: "AssertionError"
