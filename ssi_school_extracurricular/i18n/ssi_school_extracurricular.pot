@@ -404,6 +404,19 @@ msgid ""
 msgstr ""
 
 #. module: ssi_school_extracurricular
+#: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_participant__note
+msgid ""
+"Additional remarks from the coach about this student. Can be written while "
+"the participation is open or done."
+msgstr ""
+
+#. module: ssi_school_extracurricular
+#: model:res.groups,name:ssi_school_extracurricular.school_extracurricular_offering_all_group
+#: model:res.groups,name:ssi_school_extracurricular.school_extracurricular_participant_all_group
+msgid "All"
+msgstr ""
+
+#. module: ssi_school_extracurricular
 #: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular_participant__allocation_ids
 msgid "Allocation"
 msgstr ""
@@ -649,6 +662,11 @@ msgid "Charged to Enrollment"
 msgstr ""
 
 #. module: ssi_school_extracurricular
+#: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular_participant__note
+msgid "Coach Note"
+msgstr ""
+
+#. module: ssi_school_extracurricular
 #: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular__code
 #: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular_category__code
 #: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular_offering_group__code
@@ -659,6 +677,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular_fee_analysis__company_id
 #: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular_offering__company_id
 #: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular_participant__company_id
+#: model:res.groups,name:ssi_school_extracurricular.school_extracurricular_offering_company_group
+#: model:res.groups,name:ssi_school_extracurricular.school_extracurricular_participant_company_group
 msgid "Company"
 msgstr ""
 
@@ -666,6 +686,12 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular_offering__company_partner_id
 #: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular_participant__company_partner_id
 msgid "Company Partner"
+msgstr ""
+
+#. module: ssi_school_extracurricular
+#: model:res.groups,name:ssi_school_extracurricular.school_extracurricular_offering_company_child_group
+#: model:res.groups,name:ssi_school_extracurricular.school_extracurricular_participant_company_child_group
+msgid "Company and All Child Companies"
 msgstr ""
 
 #. module: ssi_school_extracurricular
@@ -1031,6 +1057,11 @@ msgid "Extracurriculars"
 msgstr ""
 
 #. module: ssi_school_extracurricular
+#: model:ir.model.fields.selection,name:ssi_school_extracurricular.selection__school_extracurricular_participant__predicate__fair
+msgid "Fair"
+msgstr ""
+
+#. module: ssi_school_extracurricular
 #: model_terms:ir.ui.view,arch_db:ssi_school_extracurricular.school_extracurricular_offering_view_form
 #: model_terms:ir.ui.view,arch_db:ssi_school_extracurricular.school_extracurricular_participant_view_form
 msgid "Fee"
@@ -1091,6 +1122,18 @@ msgstr ""
 #: model:ir.model.fields.selection,name:ssi_school_extracurricular.selection__school_extracurricular_offering__billing_mode__free
 #: model:ir.model.fields.selection,name:ssi_school_extracurricular.selection__school_extracurricular_participant__billing_mode__free
 msgid "Free of Charge"
+msgstr ""
+
+#. module: ssi_school_extracurricular
+#: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_offering__note
+msgid ""
+"Free-form note attached to the document, used for any additional remarks or "
+"information related to the transaction."
+msgstr ""
+
+#. module: ssi_school_extracurricular
+#: model:ir.model.fields.selection,name:ssi_school_extracurricular.selection__school_extracurricular_participant__predicate__good
+msgid "Good"
 msgstr ""
 
 #. module: ssi_school_extracurricular
@@ -1432,7 +1475,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular__note
 #: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular_category__note
 #: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular_offering__note
-#: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular_participant__note
 #: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular_participant_allocation__note
 #: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular_payment_term_detail__note
 msgid "Note"
@@ -1547,6 +1589,17 @@ msgid "Partner"
 msgstr ""
 
 #. module: ssi_school_extracurricular
+#: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_offering__company_partner_id
+#: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_participant__company_partner_id
+msgid ""
+"Partner (res.partner) linked to the document's company\n"
+"\n"
+"* Automatically follows 'company_id.partner_id'.\n"
+"* Used for reporting/printing documents that require the company-level\n"
+"  partner instead of the responsible user's partner."
+msgstr ""
+
+#. module: ssi_school_extracurricular
 #: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_enrollment_payment_term_extra_detail__term_id
 #: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular_participant__payment_term_ids
 #: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular_participant_allocation__payment_term_id
@@ -1570,6 +1623,16 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular_offering__policy_template_id
 #: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular_participant__policy_template_id
 msgid "Policy Template"
+msgstr ""
+
+#. module: ssi_school_extracurricular
+#: model:ir.model.fields.selection,name:ssi_school_extracurricular.selection__school_extracurricular_participant__predicate__poor
+msgid "Poor"
+msgstr ""
+
+#. module: ssi_school_extracurricular
+#: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular_participant__predicate
+msgid "Predicate"
 msgstr ""
 
 #. module: ssi_school_extracurricular
@@ -1936,6 +1999,12 @@ msgid "Teacher"
 msgstr ""
 
 #. module: ssi_school_extracurricular
+#: model:res.groups,name:ssi_school_extracurricular.school_extracurricular_offering_teacher_group
+#: model:res.groups,name:ssi_school_extracurricular.school_extracurricular_participant_teacher_group
+msgid "Teacher in Charge"
+msgstr ""
+
+#. module: ssi_school_extracurricular
 #: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular_offering_group__teacher_ids
 msgid "Teachers"
 msgstr ""
@@ -2053,6 +2122,13 @@ msgstr ""
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular__category_id
 msgid "The category this extracurricular activity belongs to."
+msgstr ""
+
+#. module: ssi_school_extracurricular
+#: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_participant__predicate
+msgid ""
+"The coach's assessment of this student in the extracurricular activity. "
+"Filled in by the teacher in charge while the participation is open or done."
 msgstr ""
 
 #. module: ssi_school_extracurricular
@@ -2616,6 +2692,11 @@ msgid "Users that can approve/reject document"
 msgstr ""
 
 #. module: ssi_school_extracurricular
+#: model:ir.model.fields.selection,name:ssi_school_extracurricular.selection__school_extracurricular_participant__predicate__very_good
+msgid "Very Good"
+msgstr ""
+
+#. module: ssi_school_extracurricular
 #: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular__website_message_ids
 #: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular_category__website_message_ids
 #: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular_offering__website_message_ids
@@ -2637,4 +2718,15 @@ msgid ""
 "Which billing route this fee line came from: Charged to Enrollment (an "
 "addendum on the student's enrollment payment term) or Separate Invoice (the "
 "participant's own standalone payment term)."
+msgstr ""
+
+#. module: ssi_school_extracurricular
+#: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_offering__state
+#: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_participant__state
+msgid ""
+"Workflow status of the document\n"
+"\n"
+"* 'draft' is the only base state provided by this mixin.\n"
+"* Other states (e.g. confirmed, done, cancel) are added by derivative mixin\n"
+"  modules (such as confirm/done/cancel mixins) via 'selection_add'."
 msgstr ""
