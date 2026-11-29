@@ -222,6 +222,46 @@ class SchoolExtracurricularParticipant(models.Model):
             "applicable. Left empty while the student is still active."
         ),
     )
+    predicate = fields.Selection(
+        string="Predicate",
+        selection=[
+            ("very_good", "Very Good"),
+            ("good", "Good"),
+            ("fair", "Fair"),
+            ("poor", "Poor"),
+        ],
+        required=False,
+        readonly=True,
+        states={
+            "open": [
+                ("readonly", False),
+            ],
+            "done": [
+                ("readonly", False),
+            ],
+        },
+        help=(
+            "The coach's assessment of this student in the "
+            "extracurricular activity. Filled in by the teacher in "
+            "charge while the participation is open or done."
+        ),
+    )
+    note = fields.Text(
+        string="Coach Note",
+        readonly=True,
+        states={
+            "open": [
+                ("readonly", False),
+            ],
+            "done": [
+                ("readonly", False),
+            ],
+        },
+        help=(
+            "Additional remarks from the coach about this student. "
+            "Can be written while the participation is open or done."
+        ),
+    )
     billing_mode = fields.Selection(
         string="Billing Mode",
         selection=[

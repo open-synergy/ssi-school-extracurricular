@@ -925,5 +925,126 @@ odoo.define(
                 },
             ]
         );
+
+        // IK: docs/school_extracurricular_offering/15-assess-participants.md
+        tour.register(
+            "ssi_school_extracurricular_school_extracurricular_offering_assess_participants",
+            {
+                test: true,
+                url: "/web",
+            },
+            [
+                // Flow 1 — Open the School > Extracurricular > Extracurricular Offerings menu.
+                tour.stepUtils.showAppsMenuItem(),
+                {
+                    content: "Open the School app",
+                    trigger: '.o_app[data-menu-xmlid="ssi_school.menu_school_root"]',
+                },
+                {
+                    content: "Open the Extracurricular menu",
+                    trigger:
+                        ".o_menu_sections " +
+                        '[data-menu-xmlid="ssi_school_extracurricular.menu_extracurricular_root"]',
+                },
+                {
+                    content: "Open the Extracurricular Offerings menu",
+                    trigger:
+                        ".o_menu_sections " +
+                        '[data-menu-xmlid="ssi_school_extracurricular.menu_extracurricular_offering"]',
+                },
+                {
+                    content: "Extracurricular Offerings list is displayed",
+                    trigger:
+                        ".o_control_panel .breadcrumb-item.active:contains(Extracurricular Offerings)",
+                    extra_trigger: ".o_list_view",
+                    run: function () {
+                        // Assertion only; do not trigger the default click action.
+                    },
+                },
+
+                // Flow 2 — Find and open the Offering whose Participants you coach.
+                {
+                    content: "Open the Offering to assess",
+                    trigger:
+                        ".o_data_row:contains(TOUR-OFFERING-ASSESS) .o_data_cell:first",
+                },
+                {
+                    content: "Record form is open",
+                    trigger: ".o_form_view",
+                    run: function () {
+                        // Assertion only; do not trigger the default click action.
+                    },
+                },
+
+                // Flow 3 — Click the Edit button.
+                {
+                    content: "Click the Edit button",
+                    trigger: ".o_form_button_edit",
+                },
+                {
+                    content: "Form is now editable",
+                    trigger: ".o_form_view.o_form_editable",
+                    run: function () {
+                        // Assertion only; do not trigger the default click action.
+                    },
+                },
+
+                // Flow 4 — Open the Participants tab.
+                {
+                    content: "Open the Participants tab",
+                    trigger: ".o_notebook .nav-link:contains(Participants)",
+                    extra_trigger: ".o_form_view.o_form_editable",
+                },
+
+                // Flow 5 — Click the Participant row to assess.
+                {
+                    content: "Open the Participant to assess",
+                    trigger:
+                        ".o_field_widget[name='participant_ids'] .o_data_row:contains(TOUR-OFFERING-ASSESS-STUDENT) .o_data_cell:first",
+                },
+
+                // Flow 6 — Select the Predicate.
+                {
+                    content: "Select the Predicate",
+                    trigger: "select.o_field_widget[name='predicate']",
+                    run: "text Good",
+                },
+
+                // Flow 7 — Fill in the Coach Note.
+                {
+                    content: "Fill in the Coach Note",
+                    trigger: "textarea.o_field_widget[name='note']",
+                    run: "text TOUR-OFFERING-ASSESS-NOTE",
+                },
+
+                // Flow 8 — Click Save on the dialog.
+                {
+                    content: "Save the Participant dialog",
+                    trigger: ".modal-footer .btn-primary:first",
+                },
+
+                // Flow 9 — Click Save on the Offering.
+                {
+                    content: "Save the Offering",
+                    trigger: ".o_form_button_save",
+                    extra_trigger: "body:not(:has(.modal))",
+                },
+                {
+                    content: "Record is saved",
+                    trigger: ".o_form_view.o_form_readonly",
+                    run: function () {
+                        // Assertion only; do not trigger the default click action.
+                    },
+                },
+                {
+                    content: "The Participant row shows the Coach Note",
+                    trigger:
+                        ".o_field_widget[name='participant_ids'] .o_data_row:contains(TOUR-OFFERING-ASSESS-NOTE)",
+                    run: function () {
+                        // Assertion only; do not trigger the default click action.
+                    },
+                },
+            ]
+        );
     }
 );

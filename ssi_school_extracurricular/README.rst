@@ -29,6 +29,7 @@ Work Instruction
 * `Cancel Extracurricular Offering <docs/school_extracurricular_offering/index.html>`_
 * `Restart Extracurricular Offering <docs/school_extracurricular_offering/index.html>`_
 * `Reset Document Number - Extracurricular Offering <docs/school_extracurricular_offering/index.html>`_
+* `Assess Extracurricular Participants <docs/school_extracurricular_offering/index.html>`_
 * `Create Extracurricular Participant <docs/school_extracurricular_participant/index.html>`_
 * `Edit Extracurricular Participant <docs/school_extracurricular_participant/index.html>`_
 * `Delete Extracurricular Participant <docs/school_extracurricular_participant/index.html>`_

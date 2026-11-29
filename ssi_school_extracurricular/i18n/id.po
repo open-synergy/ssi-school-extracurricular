@@ -2702,3 +2702,61 @@ msgstr "Riwayat komunikasi situs web"
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_fee_analysis__billing_route
 msgid "Which billing route this fee line came from: Charged to Enrollment (an addendum on the student's enrollment payment term) or Separate Invoice (the participant's own standalone payment term)."
 msgstr "Rute penagihan asal baris biaya ini: Dibebankan ke Pendaftaran (adendum pada termin pembayaran pendaftaran siswa) atau Faktur Terpisah (termin pembayaran mandiri milik peserta)."
+
+#. module: ssi_school_extracurricular
+#: model:res.groups,name:ssi_school_extracurricular.school_extracurricular_offering_all_group
+#: model:res.groups,name:ssi_school_extracurricular.school_extracurricular_participant_all_group
+msgid "All"
+msgstr "Semua"
+
+#. module: ssi_school_extracurricular
+#: model:res.groups,name:ssi_school_extracurricular.school_extracurricular_offering_company_child_group
+#: model:res.groups,name:ssi_school_extracurricular.school_extracurricular_participant_company_child_group
+msgid "Company and All Child Companies"
+msgstr "Perusahaan dan Semua Anak Perusahaan"
+
+#. module: ssi_school_extracurricular
+#: model:res.groups,name:ssi_school_extracurricular.school_extracurricular_offering_teacher_group
+#: model:res.groups,name:ssi_school_extracurricular.school_extracurricular_participant_teacher_group
+msgid "Teacher in Charge"
+msgstr "Guru Pembina"
+
+#. module: ssi_school_extracurricular
+#: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular_participant__note
+msgid "Coach Note"
+msgstr "Catatan Pembina"
+
+#. module: ssi_school_extracurricular
+#: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular_participant__predicate
+msgid "Predicate"
+msgstr "Predikat"
+
+#. module: ssi_school_extracurricular
+#: model:ir.model.fields.selection,name:ssi_school_extracurricular.selection__school_extracurricular_participant__predicate__very_good
+msgid "Very Good"
+msgstr "Sangat Baik"
+
+#. module: ssi_school_extracurricular
+#: model:ir.model.fields.selection,name:ssi_school_extracurricular.selection__school_extracurricular_participant__predicate__good
+msgid "Good"
+msgstr "Baik"
+
+#. module: ssi_school_extracurricular
+#: model:ir.model.fields.selection,name:ssi_school_extracurricular.selection__school_extracurricular_participant__predicate__fair
+msgid "Fair"
+msgstr "Cukup"
+
+#. module: ssi_school_extracurricular
+#: model:ir.model.fields.selection,name:ssi_school_extracurricular.selection__school_extracurricular_participant__predicate__poor
+msgid "Poor"
+msgstr "Kurang"
+
+#. module: ssi_school_extracurricular
+#: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_participant__note
+msgid "Additional remarks from the coach about this student. Can be written while the participation is open or done."
+msgstr "Catatan tambahan dari pembina tentang siswa ini. Dapat ditulis selama partisipasi berstatus terbuka atau selesai."
+
+#. module: ssi_school_extracurricular
+#: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_participant__predicate
+msgid "The coach's assessment of this student in the extracurricular activity. Filled in by the teacher in charge while the participation is open or done."
+msgstr "Penilaian pembina terhadap siswa ini dalam kegiatan ekstrakurikuler. Diisi oleh guru pembina selama partisipasi berstatus terbuka atau selesai."
