@@ -2760,3 +2760,46 @@ msgstr "Catatan tambahan dari pembina tentang siswa ini. Dapat ditulis selama pa
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_participant__predicate
 msgid "The coach's assessment of this student in the extracurricular activity. Filled in by the teacher in charge while the participation is open or done."
 msgstr "Penilaian pembina terhadap siswa ini dalam kegiatan ekstrakurikuler. Diisi oleh guru pembina selama partisipasi berstatus terbuka atau selesai."
+
+#. module: ssi_school_extracurricular
+#: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_offering__note
+msgid ""
+"Free-form note attached to the document, used for any additional remarks or "
+"information related to the transaction."
+msgstr ""
+"Catatan bebas yang dilampirkan pada dokumen, dipakai untuk keterangan atau "
+"informasi tambahan terkait transaksi."
+
+#. module: ssi_school_extracurricular
+#: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_offering__company_partner_id
+#: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_participant__company_partner_id
+msgid ""
+"Partner (res.partner) linked to the document's company\n"
+"\n"
+"* Automatically follows 'company_id.partner_id'.\n"
+"* Used for reporting/printing documents that require the company-level\n"
+"  partner instead of the responsible user's partner."
+msgstr ""
+"Mitra (res.partner) yang terhubung dengan perusahaan pemilik dokumen\n"
+"\n"
+"* Otomatis mengikuti 'company_id.partner_id'.\n"
+"* Dipakai untuk pelaporan/pencetakan dokumen yang memerlukan mitra tingkat "
+"perusahaan\n"
+"  alih-alih mitra milik pengguna penanggung jawab."
+
+#. module: ssi_school_extracurricular
+#: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_offering__state
+#: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_participant__state
+msgid ""
+"Workflow status of the document\n"
+"\n"
+"* 'draft' is the only base state provided by this mixin.\n"
+"* Other states (e.g. confirmed, done, cancel) are added by derivative mixin\n"
+"  modules (such as confirm/done/cancel mixins) via 'selection_add'."
+msgstr ""
+"Status alur kerja dokumen\n"
+"\n"
+"* 'draft' adalah satu-satunya status dasar yang disediakan mixin ini.\n"
+"* Status lain (mis. dikonfirmasi, selesai, batal) ditambahkan oleh modul "
+"mixin turunan\n"
+"  (seperti mixin konfirmasi/selesai/batal) melalui 'selection_add'."
