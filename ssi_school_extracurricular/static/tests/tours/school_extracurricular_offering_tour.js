@@ -996,38 +996,33 @@ odoo.define(
                     extra_trigger: ".o_form_view.o_form_editable",
                 },
 
-                // Flow 5 — Click the Participant row to assess.
+                // Flow 5 — Click the Predicate cell of the Participant row.
                 {
-                    content: "Open the Participant to assess",
+                    content: "Click the Predicate cell of the Participant row",
                     trigger:
-                        ".o_field_widget[name='participant_ids'] .o_data_row:contains(TOUR-OFFERING-ASSESS-STUDENT) .o_data_cell:first",
+                        ".o_field_widget[name='participant_ids'] .o_data_row:contains(TOUR-OFFERING-ASSESS-STUDENT) .o_data_cell:eq(3)",
                 },
 
                 // Flow 6 — Select the Predicate.
                 {
                     content: "Select the Predicate",
-                    trigger: "select.o_field_widget[name='predicate']",
+                    trigger:
+                        ".o_field_widget[name='participant_ids'] .o_selected_row select.o_field_widget[name='predicate']",
                     run: "text Good",
                 },
 
-                // Flow 7 — Fill in the Coach Note.
+                // Flow 7 — Fill in the Coach Note on the same row.
                 {
                     content: "Fill in the Coach Note",
-                    trigger: "textarea.o_field_widget[name='note']",
+                    trigger:
+                        ".o_field_widget[name='participant_ids'] .o_selected_row textarea.o_field_widget[name='note']",
                     run: "text TOUR-OFFERING-ASSESS-NOTE",
                 },
 
-                // Flow 8 — Click Save on the dialog.
-                {
-                    content: "Save the Participant dialog",
-                    trigger: ".modal-footer .btn-primary:first",
-                },
-
-                // Flow 9 — Click Save on the Offering.
+                // Flow 8 — Click Save on the Offering.
                 {
                     content: "Save the Offering",
                     trigger: ".o_form_button_save",
-                    extra_trigger: "body:not(:has(.modal))",
                 },
                 {
                     content: "Record is saved",

@@ -169,6 +169,17 @@ scenarios:
             type: "value"
             expected: "draft"
 
+      - step: "Assert display fields student_code and grade_class_id"
+        action: "assert"
+        target: "participant_wf"
+        asserts:
+          student_code:
+            type: "value"
+            expected: "EXTPAR-ST-WF"
+          grade_class_id:
+            type: "m2o"
+            expected: "REC: grade_class_wf"
+
       - step: "Assert school_id populated from offering"
         action: "assert"
         target: "participant_wf"
@@ -2591,3 +2602,295 @@ scenarios:
           state:
             type: "value"
             expected: "open"
+
+  - name: "Participant assessed through offering participant lines"
+    steps:
+      - step: "Setup - create grade type"
+        action: "create"
+        model: "school_grade_type"
+        save_as: "grade_type_as"
+        values:
+          name: "Grade Type Participant AS"
+          code: "EXTPAR-GT-AS"
+
+      - step: "Setup - create school"
+        action: "create"
+        model: "school"
+        save_as: "school_as"
+        values:
+          name: "School Participant AS"
+          code: "EXTPAR-SCH-AS"
+          grade_type_id: "REC: grade_type_as.id"
+
+      - step: "Setup - create category"
+        action: "create"
+        model: "school_extracurricular_category"
+        save_as: "category_as"
+        values:
+          name: "Category Participant AS"
+          code: "EXTPAR-CAT-AS"
+
+      - step: "Setup - create extracurricular"
+        action: "create"
+        model: "school_extracurricular"
+        save_as: "extracurricular_as"
+        values:
+          name: "Futsal Club Participant AS"
+          code: "EXTPAR-EXT-AS"
+          category_id: "REC: category_as.id"
+          school_id: "REC: school_as.id"
+
+      - step: "Setup - create academic year"
+        action: "create"
+        model: "school_academic_year"
+        save_as: "academic_year_as"
+        values:
+          name: "AY Participant AS"
+          code: "EXTPAR-AY-AS"
+          date_start: 2026-07-01
+          date_end: 2027-06-30
+
+      - step: "Setup - create academic term"
+        action: "create"
+        model: "school_academic_term"
+        save_as: "academic_term_as"
+        values:
+          name: "Term Participant AS"
+          code: "EXTPAR-TERM-AS"
+          date_start: 2026-07-01
+          date_end: 2026-12-31
+          year_id: "REC: academic_year_as.id"
+
+      - step: "Setup - create employee for teacher"
+        action: "create"
+        model: "hr.employee"
+        save_as: "employee_as"
+        values:
+          name: "Teacher Employee Participant AS"
+
+      - step: "Setup - create teacher"
+        action: "create"
+        model: "school_teacher"
+        save_as: "teacher_as"
+        values:
+          name: "Teacher Participant AS"
+          code: "EXTPAR-TCH-AS"
+          employee_id: "REC: employee_as.id"
+
+      - step: "Setup - create offering product"
+        action: "create"
+        model: "product.product"
+        save_as: "product_as"
+        values:
+          name: "Extracurricular Fee Participant AS"
+
+      - step: "Setup - create offering"
+        action: "create"
+        model: "school_extracurricular_offering"
+        save_as: "offering_as"
+        values:
+          extracurricular_id: "REC: extracurricular_as.id"
+          academic_year_id: "REC: academic_year_as.id"
+          academic_term_id: "REC: academic_term_as.id"
+          teacher_id: "REC: teacher_as.id"
+          date_start: 2026-07-01
+          date_end: 2026-12-31
+          product_id: "REC: product_as.id"
+          price_unit: 150000.0
+
+      - step: "Setup - create grade"
+        action: "create"
+        model: "school_grade"
+        save_as: "grade_as"
+        values:
+          name: "Grade Participant AS"
+          code: "EXTPAR-GR-AS"
+          type_id: "REC: grade_type_as.id"
+
+      - step: "Setup - create grade class"
+        action: "create"
+        model: "school_grade_class"
+        save_as: "grade_class_as"
+        values:
+          name: "Grade Class Participant AS"
+          code: "EXTPAR-GC-AS"
+          school_id: "REC: school_as.id"
+          grade_id: "REC: grade_as.id"
+
+      - step: "Setup - create student contact"
+        action: "create"
+        model: "res.partner"
+        save_as: "contact_as"
+        values:
+          name: "Student Contact Participant AS"
+
+      - step: "Setup - create student"
+        action: "create"
+        model: "school_student"
+        save_as: "student_as"
+        values:
+          name: "Student Participant AS"
+          code: "EXTPAR-ST-AS"
+          contact_id: "REC: contact_as.id"
+          school_id: "REC: school_as.id"
+
+      - step: "Setup - create enrollment"
+        action: "create"
+        model: "school_enrollment"
+        save_as: "enrollment_as"
+        values:
+          academic_year_id: "REC: academic_year_as.id"
+          academic_term_id: "REC: academic_term_as.id"
+          school_id: "REC: school_as.id"
+          grade_id: "REC: grade_as.id"
+          grade_class_id: "REC: grade_class_as.id"
+          student_id: "REC: student_as.id"
+
+      - step: "Create participant"
+        action: "create"
+        model: "school_extracurricular_participant"
+        save_as: "participant_as"
+        values:
+          offering_id: "REC: offering_as.id"
+          student_id: "REC: student_as.id"
+          enrollment_id: "REC: enrollment_as.id"
+          billing_mode: "enrollment"
+          product_id: "REC: product_as.id"
+          uom_quantity: 1.0
+          price_unit: 600000.0
+
+      - step: "Assert participant created in draft"
+        action: "assert"
+        target: "participant_as"
+        asserts:
+          id:
+            type: "value"
+            operator: "is_truthy"
+          state:
+            type: "value"
+            expected: "draft"
+
+      - step: "Assert display fields student_code and grade_class_id"
+        action: "assert"
+        target: "participant_as"
+        asserts:
+          student_code:
+            type: "value"
+            expected: "EXTPAR-ST-AS"
+          grade_class_id:
+            type: "m2o"
+            expected: "REC: grade_class_as"
+
+      - step: "Assert school_id populated from offering"
+        action: "assert"
+        target: "participant_as"
+        asserts:
+          school_id:
+            type: "m2o"
+            expected: "REC: school_as"
+
+      - step: "Assert academic_term_id populated from offering"
+        action: "assert"
+        target: "participant_as"
+        asserts:
+          academic_term_id:
+            type: "m2o"
+            expected: "REC: academic_term_as"
+
+      - step: "Assert currency_id populated from offering"
+        action: "assert"
+        target: "participant_as"
+        asserts:
+          currency_id:
+            type: "m2o"
+            expected: "REC: offering_as.currency_id"
+
+      - step: "Assert amount computed without tax"
+        action: "assert"
+        target: "participant_as"
+        asserts:
+          amount_untaxed:
+            type: "value"
+            expected: 600000.0
+          amount_tax:
+            type: "value"
+            expected: 0.0
+          amount_total:
+            type: "value"
+            expected: 600000.0
+
+      - step: "Setup - get revenue account type"
+        action: "ref"
+        xml_id: "account.data_account_type_revenue"
+        save_as: "revenue_type_as"
+
+      - step: "Setup - create income account"
+        action: "create"
+        model: "account.account"
+        save_as: "income_account_as"
+        values:
+          name: "Extracurricular Income AS"
+          code: "EXTPAR-INC-AS"
+          user_type_id: "REC: revenue_type_as.id"
+
+      - step: "Setup - create payment term to allocate the fee to"
+        action: "create"
+        model: "school_enrollment_payment_term"
+        save_as: "term_as"
+        values:
+          enrollment_id: "REC: enrollment_as.id"
+          name: "Term Participant AS"
+
+      - step: "Allocate the participant's fee to the payment term"
+        action: "create"
+        model: "school_extracurricular_participant_allocation"
+        save_as: "allocation_as"
+        values:
+          participant_id: "REC: participant_as.id"
+          payment_term_id: "REC: term_as.id"
+          product_id: "REC: product_as.id"
+          name: "Extracurricular Fee Participant AS"
+          account_id: "REC: income_account_as.id"
+          uom_quantity: 1.0
+          price_unit: 600000.0
+
+      - step: "Confirm participant"
+        action: "call"
+        target: "participant_as"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve participant"
+        action: "call"
+        target: "participant_as"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+          open_ok:
+            type: "value"
+            expected: false
+
+      - step: "Assess the participant through the offering participant line"
+        action: "write"
+        target: "offering_as"
+        values:
+          participant_ids:
+            - [1, "REC: participant_as.id", {predicate: "good", note: "Tour note AS"}]
+
+      - step: "Assert predicate and note stored on the participant"
+        action: "assert"
+        target: "participant_as"
+        asserts:
+          predicate:
+            type: "value"
+            expected: "good"
+          note:
+            type: "value"
+            expected: "Tour note AS"

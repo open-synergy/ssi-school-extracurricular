@@ -185,6 +185,29 @@ class SchoolExtracurricularParticipant(models.Model):
             "correct billing enrollment."
         ),
     )
+    student_code = fields.Char(
+        string="Student ID",
+        related="student_id.code",
+        compute_sudo=True,
+        readonly=True,
+        store=False,
+        help=(
+            "The student's identification number (NIS), shown for "
+            "display next to the participant."
+        ),
+    )
+    grade_class_id = fields.Many2one(
+        string="Grade Class",
+        comodel_name="school_grade_class",
+        related="enrollment_id.grade_class_id",
+        compute_sudo=True,
+        readonly=True,
+        store=False,
+        help=(
+            "The homeroom class of the participant's enrollment, "
+            "shown for display next to the participant."
+        ),
+    )
     partner_id = fields.Many2one(
         string="Contact",
         comodel_name="res.partner",
