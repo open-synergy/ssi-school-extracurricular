@@ -142,16 +142,18 @@
                             name="participant_ids"
                             context="{'form_view_ref': 'ssi_school_extracurricular.school_extracurricular_participant_view_form'}"
                         >
-                        <tree>
-                            <field name="student_id" />
-                            <field name="group_id" />
-                            <field name="enrollment_id" />
-                            <field name="date_join" />
-                            <field name="date_leave" />
-                            <field name="amount_total" />
+                        <tree editable="bottom" create="0" delete="0">
+                            <field name="student_code" />
+                            <field name="student_id" readonly="1" />
+                            <field name="grade_class_id" />
                             <field name="predicate" />
-                            <field name="note" />
-                            <field name="state" />
+                            <field name="note" optional="show" />
+                            <field name="state" optional="show" />
+                            <field name="group_id" optional="hide" readonly="1" />
+                            <field name="enrollment_id" optional="hide" readonly="1" />
+                            <field name="date_join" optional="hide" readonly="1" />
+                            <field name="date_leave" optional="hide" readonly="1" />
+                            <field name="amount_total" optional="hide" />
                         </tree>
                     </field>
                 </page>
