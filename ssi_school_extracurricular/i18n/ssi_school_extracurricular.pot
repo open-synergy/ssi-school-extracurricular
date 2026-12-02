@@ -1137,6 +1137,11 @@ msgid "Good"
 msgstr ""
 
 #. module: ssi_school_extracurricular
+#: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular_participant__grade_class_id
+msgid "Grade Class"
+msgstr ""
+
+#. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular__allowed_grade_ids
 msgid ""
 "Grades allowed to join this extracurricular activity. Leave empty to allow "
@@ -1959,6 +1964,11 @@ msgid "Student"
 msgstr ""
 
 #. module: ssi_school_extracurricular
+#: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular_participant__student_code
+msgid "Student ID"
+msgstr ""
+
+#. module: ssi_school_extracurricular
 #: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_enrollment_payment_term_extra_detail__price_tax
 #: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular_fee_analysis__price_tax
 #: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular_participant_allocation__price_tax
@@ -2306,6 +2316,13 @@ msgid ""
 msgstr ""
 
 #. module: ssi_school_extracurricular
+#: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_participant__grade_class_id
+msgid ""
+"The homeroom class of the participant's enrollment, shown for display next "
+"to the participant."
+msgstr ""
+
+#. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_enrollment_revenue_recognition_line__extra_detail_id
 msgid ""
 "The invoiced addendum fee line (Route A, charged to enrollment) this "
@@ -2434,6 +2451,13 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_participant__partner_id
 msgid ""
 "The student's contact, automatically populated from the selected Student."
+msgstr ""
+
+#. module: ssi_school_extracurricular
+#: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_participant__student_code
+msgid ""
+"The student's identification number (NIS), shown for display next to the "
+"participant."
 msgstr ""
 
 #. module: ssi_school_extracurricular
