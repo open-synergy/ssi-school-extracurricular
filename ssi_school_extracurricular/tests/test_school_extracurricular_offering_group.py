@@ -12,5 +12,5 @@ class TestSchoolExtracurricularOfferingGroup(YamlTransactionCase):
     """Scenario tests for ``school_extracurricular_offering_group``."""
 
     def test_school_extracurricular_offering_group(self):
-        """Run the quota, count, and negative scenarios for Groups."""
+        """Run the quota, count, format, and negative scenarios for Groups."""
         self.run_yaml_scenario("test_data_school_extracurricular_offering_group.yaml")

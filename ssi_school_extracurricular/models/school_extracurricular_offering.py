@@ -9,6 +9,14 @@ from odoo.exceptions import ValidationError
 
 from odoo.addons.ssi_decorator import ssi_decorator
 
+ACTIVITY_FORMAT_SELECTION = [
+    ("individual", "Individual"),
+    ("group", "Group"),
+    ("classical", "Classical"),
+    ("combined", "Combined"),
+    ("field", "Field Activity"),
+]
+
 
 class SchoolExtracurricularOffering(models.Model):
     """Represents one semester's opening of an extracurricular activity.
@@ -148,6 +156,20 @@ class SchoolExtracurricularOffering(models.Model):
         help=(
             "The academic term this offering is opened for. Must belong "
             "to the selected Academic Year."
+        ),
+    )
+    activity_format = fields.Selection(
+        string="Activity Format",
+        selection=ACTIVITY_FORMAT_SELECTION,
+        readonly=True,
+        states={
+            "draft": [
+                ("readonly", False),
+            ],
+        },
+        help=(
+            "The format in which the activity is run. New groups of "
+            "this offering take it over unless they set their own."
         ),
     )
     teacher_id = fields.Many2one(

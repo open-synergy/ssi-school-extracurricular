@@ -1574,3 +1574,183 @@ scenarios:
           offering_id: "REC: offering_gd.id"
           name: "Group GD 2"
           code: "G1"
+
+  - name: "Extracurricular Offering Group - groups take over the activity format"
+    steps:
+      - step: "Setup - create grade type"
+        action: "create"
+        model: "school_grade_type"
+        save_as: "grade_type_af"
+        values:
+          name: "Grade Type Group AF"
+          code: "EXTGRP-GT-AF"
+
+      - step: "Setup - create school"
+        action: "create"
+        model: "school"
+        save_as: "school_af"
+        values:
+          name: "School Group AF"
+          code: "EXTGRP-SCH-AF"
+          grade_type_id: "REC: grade_type_af.id"
+
+      - step: "Setup - create category"
+        action: "create"
+        model: "school_extracurricular_category"
+        save_as: "category_af"
+        values:
+          name: "Category Group AF"
+          code: "EXTGRP-CAT-AF"
+
+      - step: "Setup - create extracurricular"
+        action: "create"
+        model: "school_extracurricular"
+        save_as: "extracurricular_af"
+        values:
+          name: "Futsal Club Group AF"
+          code: "EXTGRP-EXT-AF"
+          category_id: "REC: category_af.id"
+          school_id: "REC: school_af.id"
+
+      - step: "Setup - create academic year"
+        action: "create"
+        model: "school_academic_year"
+        save_as: "academic_year_af"
+        values:
+          name: "AY Group AF"
+          code: "EXTGRP-AY-AF"
+          date_start: 2026-07-01
+          date_end: 2027-06-30
+
+      - step: "Setup - create academic term"
+        action: "create"
+        model: "school_academic_term"
+        save_as: "academic_term_af"
+        values:
+          name: "Term Group AF"
+          code: "EXTGRP-TERM-AF"
+          date_start: 2026-07-01
+          date_end: 2026-12-31
+          year_id: "REC: academic_year_af.id"
+
+      - step: "Setup - create employee for teacher"
+        action: "create"
+        model: "hr.employee"
+        save_as: "employee_af"
+        values:
+          name: "Teacher Employee Group AF"
+
+      - step: "Setup - create teacher"
+        action: "create"
+        model: "school_teacher"
+        save_as: "teacher_af"
+        values:
+          name: "Teacher Group AF"
+          code: "EXTGRP-TCH-AF"
+          employee_id: "REC: employee_af.id"
+
+      - step: "Setup - create offering product"
+        action: "create"
+        model: "product.product"
+        save_as: "product_af"
+        values:
+          name: "Extracurricular Fee Group AF"
+
+      - step: "Create a combined Offering"
+        action: "create"
+        model: "school_extracurricular_offering"
+        save_as: "offering_af"
+        values:
+          extracurricular_id: "REC: extracurricular_af.id"
+          academic_year_id: "REC: academic_year_af.id"
+          academic_term_id: "REC: academic_term_af.id"
+          teacher_id: "REC: teacher_af.id"
+          date_start: 2026-07-01
+          date_end: 2026-12-31
+          product_id: "REC: product_af.id"
+          price_unit: 150000.0
+          activity_format: "combined"
+        asserts:
+          activity_format:
+            type: "value"
+            expected: "combined"
+
+      - step: "Create a Group without a format - takes the Offering's"
+        action: "create"
+        model: "school_extracurricular_offering_group"
+        save_as: "group_af"
+        values:
+          offering_id: "REC: offering_af.id"
+          name: "Group AF 1"
+        asserts:
+          activity_format:
+            type: "value"
+            expected: "combined"
+
+      - step: "Change the Group format to Field Activity"
+        action: "write"
+        target: "group_af"
+        values:
+          activity_format: "field"
+        asserts:
+          activity_format:
+            type: "value"
+            expected: "field"
+
+      - step: "The Offering keeps its own format"
+        action: "assert"
+        target: "offering_af"
+        asserts:
+          activity_format:
+            type: "value"
+            expected: "combined"
+
+      - step: "Create an Offering without a format"
+        action: "create"
+        model: "school_extracurricular_offering"
+        save_as: "offering_af_empty"
+        values:
+          extracurricular_id: "REC: extracurricular_af.id"
+          academic_year_id: "REC: academic_year_af.id"
+          academic_term_id: "REC: academic_term_af.id"
+          teacher_id: "REC: teacher_af.id"
+          date_start: 2026-07-01
+          date_end: 2026-12-31
+          product_id: "REC: product_af.id"
+          price_unit: 150000.0
+        asserts:
+          activity_format:
+            type: "value"
+            operator: "is_falsy"
+
+      - step: "Create a Group on the empty Offering - stays empty"
+        action: "create"
+        model: "school_extracurricular_offering_group"
+        save_as: "group_af_empty"
+        values:
+          offering_id: "REC: offering_af_empty.id"
+          name: "Group AF 2"
+        asserts:
+          activity_format:
+            type: "value"
+            operator: "is_falsy"
+
+      - step: "Search Offerings by activity format"
+        action: "search"
+        model: "school_extracurricular_offering"
+        domain:
+          - ["activity_format", "=", "combined"]
+          - ["extracurricular_id", "=", "REC: extracurricular_af.id"]
+        save_as: "offering_af_found"
+        expect_count: 1
+
+      - step: "The search returns the combined Offering"
+        action: "assert"
+        target: "offering_af_found"
+        asserts:
+          activity_format:
+            type: "value"
+            expected: "combined"
+          teacher_id:
+            type: "m2o"
+            expected: "REC: teacher_af"

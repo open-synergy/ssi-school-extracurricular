@@ -5,6 +5,8 @@
 from odoo import _, api, fields, models
 from odoo.exceptions import ValidationError
 
+from .school_extracurricular_offering import ACTIVITY_FORMAT_SELECTION
+
 
 class SchoolExtracurricularOfferingGroup(models.Model):
     """Represents one batch of participants within an Offering.
@@ -57,6 +59,16 @@ class SchoolExtracurricularOfferingGroup(models.Model):
             "group. A value of 0 means there is no upper limit."
         ),
     )
+    activity_format = fields.Selection(
+        string="Activity Format",
+        selection=ACTIVITY_FORMAT_SELECTION,
+        help=(
+            "The format in which this group's activity is run. When a "
+            "group is created without one, it takes the Offering's "
+            "Activity Format; later changes to the Offering do not "
+            "change existing groups."
+        ),
+    )
     teacher_ids = fields.Many2many(
         string="Teachers",
         comodel_name="school_teacher",
@@ -87,6 +99,29 @@ class SchoolExtracurricularOfferingGroup(models.Model):
         default=True,
         help="Set to false to archive this group without deleting it.",
     )
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        """Create groups, taking over the Offering's Activity Format.
+
+        A group whose values carry no ``activity_format`` key takes
+        the Activity Format of its Offering. An explicit value, even
+        an empty one, is kept as given.
+
+        :param vals_list: list of value dictionaries of the new groups
+        :return: the created groups
+        :rtype: recordset
+        """
+        offering_model = self.env["school_extracurricular_offering"]
+        for vals in vals_list:
+            if "activity_format" in vals:
+                continue
+            offering_id = vals.get("offering_id") or self.env.context.get(
+                "default_offering_id"
+            )
+            offering = offering_model.browse(offering_id)
+            vals["activity_format"] = offering.activity_format
+        return super().create(vals_list)
 
     @api.depends(
         "participant_ids.state",

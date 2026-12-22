@@ -18,7 +18,8 @@
 2. Find and open the record to edit.
 3. Change the required fields.
    - On the **Groups** tab: add, edit, or remove **Group** lines the same way as in
-     `01-create`.
+     `01-create`, including the **Activity Format** of each Group. Changing the
+     offering's **Activity Format** does not change existing Groups.
 4. Click **Save**.
 
 ## Post-Condition

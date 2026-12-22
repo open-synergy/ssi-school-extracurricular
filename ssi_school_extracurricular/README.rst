@@ -9,6 +9,11 @@ School Extracurricular
 Master data for extracurricular activities offered by a school: categories
 and the extracurricular catalog itself.
 
+Each Extracurricular Offering and each of its Groups can record an activity
+format (individual, group, classical, combined, or field activity). A new
+Group takes over the format of its Offering unless it sets its own, and the
+Offering list can be searched and grouped by format.
+
 
 Work Instruction
 ================
