@@ -381,6 +381,13 @@ msgid "Activity Exception Decoration"
 msgstr ""
 
 #. module: ssi_school_extracurricular
+#: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular_offering__activity_format
+#: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular_offering_group__activity_format
+#: model_terms:ir.ui.view,arch_db:ssi_school_extracurricular.school_extracurricular_offering_view_search
+msgid "Activity Format"
+msgstr ""
+
+#. module: ssi_school_extracurricular
 #: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular__activity_state
 #: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular_category__activity_state
 #: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular_offering__activity_state
@@ -662,6 +669,12 @@ msgid "Charged to Enrollment"
 msgstr ""
 
 #. module: ssi_school_extracurricular
+#: model:ir.model.fields.selection,name:ssi_school_extracurricular.selection__school_extracurricular_offering__activity_format__classical
+#: model:ir.model.fields.selection,name:ssi_school_extracurricular.selection__school_extracurricular_offering_group__activity_format__classical
+msgid "Classical"
+msgstr ""
+
+#. module: ssi_school_extracurricular
 #: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular_participant__note
 msgid "Coach Note"
 msgstr ""
@@ -671,6 +684,12 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular_category__code
 #: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular_offering_group__code
 msgid "Code"
+msgstr ""
+
+#. module: ssi_school_extracurricular
+#: model:ir.model.fields.selection,name:ssi_school_extracurricular.selection__school_extracurricular_offering__activity_format__combined
+#: model:ir.model.fields.selection,name:ssi_school_extracurricular.selection__school_extracurricular_offering_group__activity_format__combined
+msgid "Combined"
 msgstr ""
 
 #. module: ssi_school_extracurricular
@@ -1073,6 +1092,12 @@ msgid "Fee Analysis"
 msgstr ""
 
 #. module: ssi_school_extracurricular
+#: model:ir.model.fields.selection,name:ssi_school_extracurricular.selection__school_extracurricular_offering__activity_format__field
+#: model:ir.model.fields.selection,name:ssi_school_extracurricular.selection__school_extracurricular_offering_group__activity_format__field
+msgid "Field Activity"
+msgstr ""
+
+#. module: ssi_school_extracurricular
 #: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_enrollment_payment_term_extra_detail__final_account_id
 #: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular_participant_allocation__final_account_id
 #: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular_payment_term_detail__final_account_id
@@ -1150,6 +1175,8 @@ msgstr ""
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular_participant__group_id
+#: model:ir.model.fields.selection,name:ssi_school_extracurricular.selection__school_extracurricular_offering__activity_format__group
+#: model:ir.model.fields.selection,name:ssi_school_extracurricular.selection__school_extracurricular_offering_group__activity_format__group
 msgid "Group"
 msgstr ""
 
@@ -1256,6 +1283,12 @@ msgstr ""
 msgid ""
 "If enabled, this billing term is managed manually and does not require a "
 "customer invoice."
+msgstr ""
+
+#. module: ssi_school_extracurricular
+#: model:ir.model.fields.selection,name:ssi_school_extracurricular.selection__school_extracurricular_offering__activity_format__individual
+#: model:ir.model.fields.selection,name:ssi_school_extracurricular.selection__school_extracurricular_offering_group__activity_format__individual
+msgid "Individual"
 msgstr ""
 
 #. module: ssi_school_extracurricular
@@ -2313,6 +2346,21 @@ msgstr ""
 msgid ""
 "The fee charged to this student, before tax. Defaults from the selected "
 "Offering's Price Unit, but may be changed."
+msgstr ""
+
+#. module: ssi_school_extracurricular
+#: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_offering__activity_format
+msgid ""
+"The format in which the activity is run. New groups of this offering take it"
+" over unless they set their own."
+msgstr ""
+
+#. module: ssi_school_extracurricular
+#: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_offering_group__activity_format
+msgid ""
+"The format in which this group's activity is run. When a group is created "
+"without one, it takes the Offering's Activity Format; later changes to the "
+"Offering do not change existing groups."
 msgstr ""
 
 #. module: ssi_school_extracurricular
