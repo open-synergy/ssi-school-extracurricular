@@ -26,6 +26,8 @@
    - **Academic Year** _(required)_: The academic year this offering runs in.
    - **Academic Term** _(required)_: The academic term this offering runs in. Must
      belong to the selected Academic Year.
+   - **Activity Format** _(optional)_: The format in which the activity is run:
+     Individual, Group, Classical, Combined, or Field Activity.
    - **Teacher** _(required if **External Coach** is empty)_: The coach/teacher in
      charge of this term's offering, when the coach is a school employee.
    - **External Coach** _(required if **Teacher** is empty)_: The external coach (person
@@ -52,9 +54,11 @@
      offering into batches, each with its own quota and coach(es) -- useful when one
      activity runs as several classes (e.g. "Mini Soccer 1", "Mini Soccer 2"). Leave
      this tab empty when the offering runs as a single batch. Each Group line requires
-     **Name** _(required)_; **Code**, **Teachers**, and **Maximum Quota** are optional.
-     A Group's **Maximum Quota** of 0 means no upper limit for that Group, independent
-     of the offering's own Maximum Quota.
+     **Name** _(required)_; **Code**, **Activity Format**, **Teachers**, and **Maximum
+     Quota** are optional. A new Group line takes over the offering's **Activity
+     Format**; it can be changed per Group without changing the offering's own. A
+     Group's **Maximum Quota** of 0 means no upper limit for that Group, independent of
+     the offering's own Maximum Quota.
 4. Click **Save**.
 
 ## Post-Condition

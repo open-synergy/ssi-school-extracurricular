@@ -20,6 +20,7 @@
                 <field name="academic_term_id" />
                 <field name="teacher_id" />
                 <field name="coach_partner_id" />
+                <field name="activity_format" />
                 <group expand="0" string="Group By">
                     <filter
                             name="group_by_extracurricular_id"
@@ -35,6 +36,11 @@
                             name="group_by_academic_term_id"
                             string="Academic Term"
                             context="{'group_by': 'academic_term_id'}"
+                        />
+                    <filter
+                            name="group_by_activity_format"
+                            string="Activity Format"
+                            context="{'group_by': 'activity_format'}"
                         />
                 </group>
             </xpath>
@@ -74,6 +80,7 @@
                 <field name="extracurricular_id" />
                 <field name="category_id" />
                 <field name="school_id" />
+                <field name="activity_format" />
             </xpath>
             <xpath expr="//group[@name='header_right']" position="inside">
                 <field name="academic_year_id" />
@@ -115,11 +122,15 @@
                     </group>
                 </page>
                 <page name="group" string="Groups">
-                    <field name="group_ids">
+                    <field
+                            name="group_ids"
+                            context="{'default_activity_format': activity_format}"
+                        >
                         <tree editable="bottom">
                             <field name="sequence" widget="handle" />
                             <field name="name" />
                             <field name="code" />
+                            <field name="activity_format" />
                             <field name="teacher_ids" widget="many2many_tags" />
                             <field name="quota_max" />
                             <field name="participant_count" />
@@ -129,6 +140,7 @@
                                 <field name="name" />
                                 <field name="code" />
                                 <field name="sequence" />
+                                <field name="activity_format" />
                                 <field name="teacher_ids" widget="many2many_tags" />
                                 <field name="quota_max" />
                                 <field name="participant_count" />

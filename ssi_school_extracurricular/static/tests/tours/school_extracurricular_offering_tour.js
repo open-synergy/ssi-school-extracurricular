@@ -59,8 +59,8 @@ odoo.define(
                 },
 
                 // Flow 3 — Fill in the required fields (Extracurricular, Academic Year,
-                // Academic Term, Teacher or External Coach, Start Date, End Date,
-                // Price Unit).
+                // Academic Term, Activity Format, Teacher or External Coach, Start
+                // Date, End Date, Price Unit).
                 {
                     content: "Select the Extracurricular",
                     trigger: ".o_field_many2one[name='extracurricular_id'] input",
@@ -93,6 +93,11 @@ odoo.define(
                     trigger:
                         ".ui-autocomplete .ui-menu-item a:contains(TOUR-OFFERING-TERM)",
                     in_modal: false,
+                },
+                {
+                    content: "Select the Activity Format",
+                    trigger: "select.o_field_widget[name='activity_format']",
+                    run: "text Combined",
                 },
                 {
                     content: "Select the Teacher",
