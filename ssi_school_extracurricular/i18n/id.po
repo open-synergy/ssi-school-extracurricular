@@ -2161,12 +2161,12 @@ msgstr "Baris biaya adendum yang dibuat pada termin pembayaran dari alokasi ini,
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_participant__group_id
 msgid "The batch of the selected Offering this participant is placed in. Must belong to the same Offering. Left empty, this participant is not placed in any batch."
-msgstr "Angkatan dari Penyelenggaraan yang dipilih tempat peserta ini ditempatkan. Harus termasuk dalam Penyelenggaraan yang sama. Bila dikosongkan, peserta ini tidak ditempatkan pada angkatan mana pun."
+msgstr "Kelompok pada Penyelenggaraan yang dipilih tempat peserta ini ditempatkan. Harus termasuk dalam Penyelenggaraan yang sama. Bila dikosongkan, peserta ini tidak ditempatkan pada kelompok mana pun."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_offering__group_ids
 msgid "The batches this offering is divided into, each with its own quota and coach(es). Left empty, this offering runs as a single batch."
-msgstr "Angkatan-angkatan tempat penyelenggaraan ini dibagi, masing-masing dengan kuota dan pelatihnya sendiri. Bila dikosongkan, penyelenggaraan ini berjalan sebagai satu angkatan."
+msgstr "Kelompok-kelompok yang membagi penyelenggaraan ini, masing-masing dengan kuota dan pelatihnya sendiri. Bila dikosongkan, penyelenggaraan ini berjalan sebagai satu kelompok."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_participant__uom_quantity
@@ -2374,7 +2374,7 @@ msgstr "Format pelaksanaan kegiatan kelompok ini. Bila kelompok dibuat tanpa for
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_participant__grade_class_id
 msgid "The homeroom class of the participant's enrollment, shown for display next to the participant."
-msgstr "Kelas wali dari pendaftaran peserta, ditampilkan di samping peserta."
+msgstr "Rombel dari pendaftaran peserta, ditampilkan di samping peserta."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_enrollment_revenue_recognition_line__extra_detail_id
@@ -2444,7 +2444,7 @@ msgstr "Produk/jenis biaya yang ditagihkan pada baris ini."
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_offering__school_id
 msgid "The school offering this extracurricular activity, automatically populated from the selected Extracurricular."
-msgstr "Penyelenggaraan sekolah untuk kegiatan ekstrakurikuler ini, terisi otomatis dari Ekstrakurikuler yang dipilih."
+msgstr "Sekolah yang menyelenggarakan kegiatan ekstrakurikuler ini, terisi otomatis dari Ekstrakurikuler yang dipilih."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_fee_analysis__school_id
@@ -2454,7 +2454,7 @@ msgstr "Sekolah penyelenggara dari penyelenggaraan yang diikuti peserta."
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_participant__school_id
 msgid "The school running this offering, automatically populated from the selected Offering."
-msgstr "Sekolah penyelenggara penyelenggaraan ini, terisi otomatis dari Penyelenggaraan yang dipilih."
+msgstr "Sekolah penyelenggara dari Penyelenggaraan ini, terisi otomatis dari Penyelenggaraan yang dipilih."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular__school_id
@@ -2519,7 +2519,7 @@ msgstr "Penyelenggaraan periode yang diikuti peserta."
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_offering_group__offering_id
 msgid "The term's offering this group is a batch of."
-msgstr "Penyelenggaraan periode yang menjadi induk angkatan kelompok ini."
+msgstr "Penyelenggaraan periode yang menjadi induk kelompok ini."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_participant__offering_id
