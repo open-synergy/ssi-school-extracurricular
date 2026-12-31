@@ -2516,6 +2516,7 @@ scenarios:
           offering_id: "REC: offering_t10.id"
           student_id: "REC: student_t10.id"
           enrollment_id: "REC: enrollment_t10.id"
+          date_join: 2026-07-01
           billing_mode: "enrollment"
           product_id: "REC: product_offering_t10.id"
           uom_quantity: 1.0
@@ -2851,6 +2852,7 @@ scenarios:
           offering_id: "REC: offering_t11.id"
           student_id: "REC: student_t11.id"
           enrollment_id: "REC: enrollment_t11.id"
+          date_join: 2026-07-01
           billing_mode: "enrollment"
           product_id: "REC: product_offering_t11.id"
           uom_quantity: 1.0
@@ -3086,6 +3088,7 @@ scenarios:
           offering_id: "REC: offering_t12.id"
           student_id: "REC: student_t12.id"
           enrollment_id: "REC: enrollment_t12.id"
+          date_join: 2026-07-01
           billing_mode: "free"
           product_id: "REC: product_offering_t12.id"
           price_unit: 0.0
@@ -3352,6 +3355,7 @@ scenarios:
           offering_id: "REC: offering_t13.id"
           student_id: "REC: student_t13.id"
           enrollment_id: "REC: enrollment_t13.id"
+          date_join: 2026-07-01
           billing_mode: "enrollment"
           product_id: "REC: product_offering_t13.id"
           uom_quantity: 1.0
