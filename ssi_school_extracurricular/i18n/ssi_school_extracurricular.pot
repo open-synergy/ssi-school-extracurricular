@@ -20,6 +20,18 @@ msgid ""
 "\n"
 "Context: Cancel extracurricular participant\n"
 "Database ID: %(id)s\n"
+"Problem: An addendum fee line on the payment term is already invoiced\n"
+"Solution: Use Terminate instead, so only the not-yet-invoiced fee\n"
+"lines after the Leave Date are removed\n"
+msgstr ""
+
+#. module: ssi_school_extracurricular
+#: code:addons/ssi_school_extracurricular/models/school_extracurricular_participant.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Cancel extracurricular participant\n"
+"Database ID: %(id)s\n"
 "Problem: An addendum fee line on the payment term is already locked\n"
 "Solution: The enrollment has already been opened around this fee;\n"
 "it can no longer be cancelled through this document\n"
@@ -219,7 +231,7 @@ msgid ""
 "Context: Set extracurricular participant allocation\n"
 "Database ID: %s\n"
 "Problem: Payment term '%s' is already %s\n"
-"Solution: Select a Payment Term that has not been invoiced or paid yet\n"
+"Solution: Select a Payment Term that is not invoiced, paid, voided or cancelled\n"
 msgstr ""
 
 #. module: ssi_school_extracurricular
@@ -263,10 +275,34 @@ msgstr ""
 #, python-format
 msgid ""
 "\n"
+"Context: Set extracurricular participant enrollment\n"
+"Database ID: %s\n"
+"Problem: Grade '%s' is not allowed to join Extracurricular '%s'\n"
+"Solution: Select an Enrollment of an allowed grade, or add the grade\n"
+"to the Allowed Grades of the Extracurricular\n"
+msgstr ""
+
+#. module: ssi_school_extracurricular
+#: code:addons/ssi_school_extracurricular/models/school_extracurricular_participant.py:0
+#, python-format
+msgid ""
+"\n"
 "Context: Set extracurricular participant group\n"
 "Database ID: %s\n"
 "Problem: Group '%s' does not belong to Offering '%s'\n"
 "Solution: Select a Group that belongs to the selected Offering\n"
+msgstr ""
+
+#. module: ssi_school_extracurricular
+#: code:addons/ssi_school_extracurricular/models/school_extracurricular_participant.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Terminate extracurricular participant\n"
+"Database ID: %(id)s\n"
+"Problem: Leave Date is empty or earlier than Join Date\n"
+"Solution: Fill in a Leave Date on or after the Join Date before\n"
+"terminating\n"
 msgstr ""
 
 #. module: ssi_school_extracurricular
@@ -619,6 +655,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular_offering__open_ok
 #: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular_participant__open_ok
 msgid "Can Start"
+msgstr ""
+
+#. module: ssi_school_extracurricular
+#: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular_participant__terminate_ok
+msgid "Can Terminate"
 msgstr ""
 
 #. module: ssi_school_extracurricular
@@ -986,6 +1027,8 @@ msgstr ""
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_enrollment_payment_term__extra_detail_ids
+#: model_terms:ir.ui.view,arch_db:ssi_school_extracurricular.school_enrollment_payment_term_view_form_embedded_inherit
+#: model_terms:ir.ui.view,arch_db:ssi_school_extracurricular.school_enrollment_payment_term_view_form_inherit
 msgid "Extracurricular Addendum"
 msgstr ""
 
@@ -1380,12 +1423,6 @@ msgid "Main Attachment"
 msgstr ""
 
 #. module: ssi_school_extracurricular
-#: model:res.groups,name:ssi_school_extracurricular.school_extracurricular_offering_manager_group
-#: model:res.groups,name:ssi_school_extracurricular.school_extracurricular_participant_manager_group
-msgid "Manager"
-msgstr ""
-
-#. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_offering__manual_number_ok
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_participant__manual_number_ok
 msgid ""
@@ -1570,12 +1607,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular_participant__offering_id
 #: model_terms:ir.ui.view,arch_db:ssi_school_extracurricular.school_extracurricular_participant_view_search
 msgid "Offering"
-msgstr ""
-
-#. module: ssi_school_extracurricular
-#: model:res.groups,name:ssi_school_extracurricular.school_extracurricular_offering_officer_group
-#: model:res.groups,name:ssi_school_extracurricular.school_extracurricular_participant_officer_group
-msgid "Officer"
 msgstr ""
 
 #. module: ssi_school_extracurricular
@@ -2058,6 +2089,19 @@ msgid "Term"
 msgstr ""
 
 #. module: ssi_school_extracurricular
+#: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular_participant__terminate_reason_id
+msgid "Terminate Reason"
+msgstr ""
+
+#. module: ssi_school_extracurricular
+#: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_participant__terminate_ok
+msgid ""
+"Terminate policy\n"
+"\n"
+"* If active user can see and execute 'Terminate' button"
+msgstr ""
+
+#. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_participant__enrollment_id
 msgid ""
 "The Student's enrollment for the same academic term as the Offering. "
@@ -2243,7 +2287,9 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_participant__date_leave
 msgid ""
 "The date this student stopped participating, if applicable. Left empty while"
-" the student is still active."
+" the student is still active. Also used as the cutoff date for Terminate: "
+"addendum fee lines billed after this date are removed when the participant "
+"is terminated."
 msgstr ""
 
 #. module: ssi_school_extracurricular
@@ -2576,6 +2622,12 @@ msgid "Total Amount"
 msgstr ""
 
 #. module: ssi_school_extracurricular
+#: model_terms:ir.ui.view,arch_db:ssi_school_extracurricular.school_enrollment_payment_term_view_tree_inherit
+#: model_terms:ir.ui.view,arch_db:ssi_school_extracurricular.school_enrollment_view_form_inherit
+msgid "Total Extra"
+msgstr ""
+
+#. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_fee_analysis__price_total
 msgid "Total amount (including tax) of the fee line."
 msgstr ""
@@ -2764,8 +2816,20 @@ msgid "Users that can approve/reject document"
 msgstr ""
 
 #. module: ssi_school_extracurricular
+#: model:res.groups,name:ssi_school_extracurricular.school_extracurricular_offering_manager_group
+#: model:res.groups,name:ssi_school_extracurricular.school_extracurricular_participant_manager_group
+msgid "Validator"
+msgstr ""
+
+#. module: ssi_school_extracurricular
 #: model:ir.model.fields.selection,name:ssi_school_extracurricular.selection__school_extracurricular_participant__predicate__very_good
 msgid "Very Good"
+msgstr ""
+
+#. module: ssi_school_extracurricular
+#: model:res.groups,name:ssi_school_extracurricular.school_extracurricular_offering_viewer_group
+#: model:res.groups,name:ssi_school_extracurricular.school_extracurricular_participant_viewer_group
+msgid "Viewer"
 msgstr ""
 
 #. module: ssi_school_extracurricular
