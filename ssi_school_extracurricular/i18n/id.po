@@ -7,12 +7,38 @@ msgstr ""
 "Project-Id-Version: Odoo Server 14.0\n"
 "Report-Msgid-Bugs-To: \n"
 "Last-Translator: \n"
-"Language-Team: \n"
+"Language-Team: Indonesian <https://tutur.undagi.io/projects/ssi-school-"
+"extracurricular-14/ssi_school_extracurricular/id/>\n"
 "Language: id\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: ssi_school_extracurricular
+#: code:addons/ssi_school_extracurricular/models/school_extracurricular_participant.py:0
+#, fuzzy, python-format
+#| msgid ""
+#| "\n"
+#| "Context: Cancel extracurricular participant\n"
+#| "Database ID: %(id)s\n"
+#| "Problem: An addendum fee line on the payment term is already locked\n"
+#| "Solution: The enrollment has already been opened around this fee;\n"
+#| "it can no longer be cancelled through this document\n"
+msgid ""
+"\n"
+"Context: Cancel extracurricular participant\n"
+"Database ID: %(id)s\n"
+"Problem: An addendum fee line on the payment term is already invoiced\n"
+"Solution: Use Terminate instead, so only the not-yet-invoiced fee\n"
+"lines after the Leave Date are removed\n"
+msgstr ""
+"\n"
+"Konteks: Batalkan peserta ekstrakurikuler\n"
+"ID Basis Data: %(id)s\n"
+"Masalah: Baris biaya adendum pada termin pembayaran sudah terkunci\n"
+"Solusi: Pendaftaran sudah dibuka terkait biaya ini; peserta tidak\n"
+"lagi dapat dibatalkan melalui dokumen ini\n"
 
 #. module: ssi_school_extracurricular
 #: code:addons/ssi_school_extracurricular/models/school_extracurricular_participant.py:0
@@ -316,13 +342,20 @@ msgstr ""
 
 #. module: ssi_school_extracurricular
 #: code:addons/ssi_school_extracurricular/models/school_extracurricular_participant_allocation.py:0
-#, python-format
+#, fuzzy, python-format
+#| msgid ""
+#| "\n"
+#| "Context: Set extracurricular participant allocation\n"
+#| "Database ID: %s\n"
+#| "Problem: Payment term '%s' is already %s\n"
+#| "Solution: Select a Payment Term that has not been invoiced or paid yet\n"
 msgid ""
 "\n"
 "Context: Set extracurricular participant allocation\n"
 "Database ID: %s\n"
 "Problem: Payment term '%s' is already %s\n"
-"Solution: Select a Payment Term that has not been invoiced or paid yet\n"
+"Solution: Select a Payment Term that is not invoiced, paid, voided or "
+"cancelled\n"
 msgstr ""
 "\n"
 "Konteks: Atur alokasi peserta ekstrakurikuler\n"
@@ -386,6 +419,29 @@ msgstr ""
 
 #. module: ssi_school_extracurricular
 #: code:addons/ssi_school_extracurricular/models/school_extracurricular_participant.py:0
+#, fuzzy, python-format
+#| msgid ""
+#| "\n"
+#| "Context: Set extracurricular participant enrollment\n"
+#| "Database ID: %s\n"
+#| "Problem: Enrollment '%s' does not belong to Student '%s'\n"
+#| "Solution: Select an Enrollment that belongs to the selected Student\n"
+msgid ""
+"\n"
+"Context: Set extracurricular participant enrollment\n"
+"Database ID: %s\n"
+"Problem: Grade '%s' is not allowed to join Extracurricular '%s'\n"
+"Solution: Select an Enrollment of an allowed grade, or add the grade\n"
+"to the Allowed Grades of the Extracurricular\n"
+msgstr ""
+"\n"
+"Konteks: Atur pendaftaran peserta ekstrakurikuler\n"
+"ID Basis Data: %s\n"
+"Masalah: Pendaftaran '%s' bukan milik Siswa '%s'\n"
+"Solusi: Pilih Pendaftaran yang dimiliki oleh Siswa yang dipilih\n"
+
+#. module: ssi_school_extracurricular
+#: code:addons/ssi_school_extracurricular/models/school_extracurricular_participant.py:0
 #, python-format
 msgid ""
 "\n"
@@ -399,6 +455,29 @@ msgstr ""
 "ID Basis Data: %s\n"
 "Masalah: Kelompok '%s' bukan bagian dari Penyelenggaraan '%s'\n"
 "Solusi: Pilih Kelompok yang termasuk dalam Penyelenggaraan yang dipilih\n"
+
+#. module: ssi_school_extracurricular
+#: code:addons/ssi_school_extracurricular/models/school_extracurricular_participant.py:0
+#, fuzzy, python-format
+#| msgid ""
+#| "\n"
+#| "Context: Set extracurricular offering period\n"
+#| "Database ID: %s\n"
+#| "Problem: End Date '%s' is earlier than Start Date '%s'\n"
+#| "Solution: Select an End Date that is not earlier than the Start Date\n"
+msgid ""
+"\n"
+"Context: Terminate extracurricular participant\n"
+"Database ID: %(id)s\n"
+"Problem: Leave Date is empty or earlier than Join Date\n"
+"Solution: Fill in a Leave Date on or after the Join Date before\n"
+"terminating\n"
+msgstr ""
+"\n"
+"Konteks: Atur periode penyelenggaraan ekstrakurikuler\n"
+"ID Basis Data: %s\n"
+"Masalah: Tanggal Selesai '%s' lebih awal dari Tanggal Mulai '%s'\n"
+"Solusi: Pilih Tanggal Selesai yang tidak lebih awal dari Tanggal Mulai\n"
 
 #. module: ssi_school_extracurricular
 #: code:addons/ssi_school_extracurricular/models/school_enrollment_payment_term_extra_detail.py:0
@@ -464,8 +543,13 @@ msgstr "Akuntansi"
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_offering__receivable_journal_id
-msgid "Accounting journal used when invoicing this offering's fee separately. Required by the create due invoice wizard, ignored for other Billing Modes."
-msgstr "Jurnal akuntansi yang dipakai saat memfakturkan biaya penyelenggaraan ini secara terpisah. Wajib diisi oleh wizard buat faktur jatuh tempo, diabaikan untuk Mode Penagihan lainnya."
+msgid ""
+"Accounting journal used when invoicing this offering's fee separately. "
+"Required by the create due invoice wizard, ignored for other Billing Modes."
+msgstr ""
+"Jurnal akuntansi yang dipakai saat memfakturkan biaya penyelenggaraan ini "
+"secara terpisah. Wajib diisi oleh wizard buat faktur jatuh tempo, diabaikan "
+"untuk Mode Penagihan lainnya."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular__message_needaction
@@ -541,8 +625,27 @@ msgstr "Ikon Jenis Aktivitas"
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_enrollment_payment_term__extra_detail_ids
-msgid "Addendum fee lines billed through this payment term from extracurricular participants."
-msgstr "Baris biaya adendum dari peserta ekstrakurikuler yang ditagihkan melalui termin pembayaran ini."
+msgid ""
+"Addendum fee lines billed through this payment term from extracurricular "
+"participants."
+msgstr ""
+"Baris biaya adendum dari peserta ekstrakurikuler yang ditagihkan melalui "
+"termin pembayaran ini."
+
+#. module: ssi_school_extracurricular
+#: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_participant__note
+msgid ""
+"Additional remarks from the coach about this student. Can be written while "
+"the participation is open or done."
+msgstr ""
+"Catatan tambahan dari pembina tentang siswa ini. Dapat ditulis selama "
+"partisipasi berstatus terbuka atau selesai."
+
+#. module: ssi_school_extracurricular
+#: model:res.groups,name:ssi_school_extracurricular.school_extracurricular_offering_all_group
+#: model:res.groups,name:ssi_school_extracurricular.school_extracurricular_participant_all_group
+msgid "All"
+msgstr "Semua"
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular_participant__allocation_ids
@@ -591,8 +694,16 @@ msgstr "Akun Analitik"
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_offering__analytic_account_id
-msgid "Analytic account carrying this offering's cost dimension (e.g. coach honorarium). Left empty, the offering derives no cost analytics of its own; documents that require one, such as an Outsource Work honorarium, raise their own error when it is missing."
-msgstr "Akun analitik yang membawa dimensi biaya penyelenggaraan ini (mis. honorarium pelatih). Bila dikosongkan, penyelenggaraan tidak menurunkan analitik biaya sendiri; dokumen yang membutuhkannya, seperti honorarium Pekerjaan Alih Daya, akan menampilkan galatnya sendiri bila akun ini kosong."
+msgid ""
+"Analytic account carrying this offering's cost dimension (e.g. coach "
+"honorarium). Left empty, the offering derives no cost analytics of its own; "
+"documents that require one, such as an Outsource Work honorarium, raise "
+"their own error when it is missing."
+msgstr ""
+"Akun analitik yang membawa dimensi biaya penyelenggaraan ini (mis. "
+"honorarium pelatih). Bila dikosongkan, penyelenggaraan tidak menurunkan "
+"analitik biaya sendiri; dokumen yang membutuhkannya, seperti honorarium "
+"Pekerjaan Alih Daya, akan menampilkan galatnya sendiri bila akun ini kosong."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_offering__approval_template_id
@@ -645,8 +756,12 @@ msgstr "Konfirmasi Otomatis Faktur Pelanggan"
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_enrollment_payment_term_extra_detail__locked
-msgid "Automatically set to True when the enrollment is opened. Locked addendum fee lines can no longer be edited or deleted."
-msgstr "Diatur otomatis menjadi True saat pendaftaran dibuka. Baris biaya adendum yang terkunci tidak dapat lagi diubah atau dihapus."
+msgid ""
+"Automatically set to True when the enrollment is opened. Locked addendum fee "
+"lines can no longer be edited or deleted."
+msgstr ""
+"Diatur otomatis menjadi True saat pendaftaran dibuka. Baris biaya adendum "
+"yang terkunci tidak dapat lagi diubah atau dihapus."
 
 #. module: ssi_school_extracurricular
 #: model_terms:ir.ui.view,arch_db:ssi_school_extracurricular.school_extracurricular_offering_view_form
@@ -678,8 +793,16 @@ msgstr "Pengaturan Penagihan"
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_payment_term__state
-msgid "Billing status: Draft = participant still draft/confirm, Uninvoiced = participant open/done but no customer invoice yet, Invoiced = customer invoice created, Manually Controlled = managed manually, Cancelled = participant cancelled/rejected."
-msgstr "Status penagihan: Draf = peserta masih draf/konfirmasi, Belum Ditagih = peserta terbuka/selesai tetapi belum ada faktur pelanggan, Difaktur = faktur pelanggan sudah dibuat, Dikendalikan Manual = dikelola secara manual, Dibatalkan = peserta dibatalkan/ditolak."
+msgid ""
+"Billing status: Draft = participant still draft/confirm, Uninvoiced = "
+"participant open/done but no customer invoice yet, Invoiced = customer "
+"invoice created, Manually Controlled = managed manually, Cancelled = "
+"participant cancelled/rejected."
+msgstr ""
+"Status penagihan: Draf = peserta masih draf/konfirmasi, Belum Ditagih = "
+"peserta terbuka/selesai tetapi belum ada faktur pelanggan, Difaktur = faktur "
+"pelanggan sudah dibuat, Dikendalikan Manual = dikelola secara manual, "
+"Dibatalkan = peserta dibatalkan/ditolak."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular_offering__approve_ok
@@ -734,6 +857,11 @@ msgstr "Dapat Memulai Ulang Persetujuan"
 #: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular_participant__open_ok
 msgid "Can Start"
 msgstr "Dapat Memulai"
+
+#. module: ssi_school_extracurricular
+#: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular_participant__terminate_ok
+msgid "Can Terminate"
+msgstr ""
 
 #. module: ssi_school_extracurricular
 #: model_terms:ir.ui.view,arch_db:ssi_school_extracurricular.school_extracurricular_create_due_invoice_view_form
@@ -792,6 +920,11 @@ msgid "Classical"
 msgstr "Klasikal"
 
 #. module: ssi_school_extracurricular
+#: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular_participant__note
+msgid "Coach Note"
+msgstr "Catatan Pembina"
+
+#. module: ssi_school_extracurricular
 #: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular__code
 #: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular_category__code
 #: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular_offering_group__code
@@ -818,6 +951,12 @@ msgstr "Perusahaan"
 #: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular_participant__company_partner_id
 msgid "Company Partner"
 msgstr "Mitra Perusahaan"
+
+#. module: ssi_school_extracurricular
+#: model:res.groups,name:ssi_school_extracurricular.school_extracurricular_offering_company_child_group
+#: model:res.groups,name:ssi_school_extracurricular.school_extracurricular_participant_company_child_group
+msgid "Company and All Child Companies"
+msgstr "Perusahaan dan Semua Anak Perusahaan"
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_offering__company_id
@@ -924,8 +1063,14 @@ msgstr "Jenis Faktur Pelanggan"
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_offering__customer_invoice_type_id
-msgid "Customer invoice type used when invoicing this offering's fee separately (Billing Mode 'Separate Invoice'). Required by the create due invoice wizard, ignored for other Billing Modes."
-msgstr "Jenis faktur pelanggan yang dipakai saat memfakturkan biaya penyelenggaraan ini secara terpisah (Mode Penagihan 'Faktur Terpisah'). Wajib diisi oleh wizard buat faktur jatuh tempo, diabaikan untuk Mode Penagihan lainnya."
+msgid ""
+"Customer invoice type used when invoicing this offering's fee separately "
+"(Billing Mode 'Separate Invoice'). Required by the create due invoice "
+"wizard, ignored for other Billing Modes."
+msgstr ""
+"Jenis faktur pelanggan yang dipakai saat memfakturkan biaya penyelenggaraan "
+"ini secara terpisah (Mode Penagihan 'Faktur Terpisah'). Wajib diisi oleh "
+"wizard buat faktur jatuh tempo, diabaikan untuk Mode Penagihan lainnya."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular_offering__date
@@ -940,17 +1085,24 @@ msgstr "Tanggal yang dipakai sebagai Tanggal faktur pelanggan yang dihasilkan."
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular__teacher_id
 msgid "Default coach/teacher in charge of this extracurricular activity."
-msgstr "Pelatih/guru bawaan yang bertanggung jawab atas kegiatan ekstrakurikuler ini."
+msgstr ""
+"Pelatih/guru bawaan yang bertanggung jawab atas kegiatan ekstrakurikuler ini."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular__coach_partner_id
-msgid "Default external coach (person or institution, not a school employee) in charge of this extracurricular activity."
-msgstr "Pelatih eksternal bawaan (perorangan atau lembaga, bukan karyawan sekolah) yang bertanggung jawab atas kegiatan ekstrakurikuler ini."
+msgid ""
+"Default external coach (person or institution, not a school employee) in "
+"charge of this extracurricular activity."
+msgstr ""
+"Pelatih eksternal bawaan (perorangan atau lembaga, bukan karyawan sekolah) "
+"yang bertanggung jawab atas kegiatan ekstrakurikuler ini."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular__product_id
 msgid "Default product used to bill the fee of this extracurricular activity."
-msgstr "Produk bawaan yang dipakai untuk menagihkan biaya kegiatan ekstrakurikuler ini."
+msgstr ""
+"Produk bawaan yang dipakai untuk menagihkan biaya kegiatan ekstrakurikuler "
+"ini."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_enrollment_payment_term_extra_detail__name
@@ -992,7 +1144,9 @@ msgstr "Nama Tampilan"
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_category__sequence
 msgid "Display order of the category. Lower values appear first in the list."
-msgstr "Urutan tampilan kategori. Nilai yang lebih kecil muncul lebih dahulu dalam daftar."
+msgstr ""
+"Urutan tampilan kategori. Nilai yang lebih kecil muncul lebih dahulu dalam "
+"daftar."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_offering__done_ok
@@ -1028,8 +1182,14 @@ msgstr "Pendaftaran"
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_participant__allocation_ids
-msgid "Enrollment payment term(s) this participant's fee is allocated to. Required to open a participant whose Billing Mode is Charged to Enrollment; ignored otherwise."
-msgstr "Termin pembayaran pendaftaran yang menjadi tujuan alokasi biaya peserta ini. Wajib diisi untuk membuka peserta yang Mode Penagihannya Dibebankan ke Pendaftaran; diabaikan untuk mode lain."
+msgid ""
+"Enrollment payment term(s) this participant's fee is allocated to. Required "
+"to open a participant whose Billing Mode is Charged to Enrollment; ignored "
+"otherwise."
+msgstr ""
+"Termin pembayaran pendaftaran yang menjadi tujuan alokasi biaya peserta ini. "
+"Wajib diisi untuk membuka peserta yang Mode Penagihannya Dibebankan ke "
+"Pendaftaran; diabaikan untuk mode lain."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular_payment_term__date_due
@@ -1094,6 +1254,8 @@ msgstr "Ekstrakurikuler - Konfigurator"
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_enrollment_payment_term__extra_detail_ids
+#: model_terms:ir.ui.view,arch_db:ssi_school_extracurricular.school_enrollment_payment_term_view_form_embedded_inherit
+#: model_terms:ir.ui.view,arch_db:ssi_school_extracurricular.school_enrollment_payment_term_view_form_inherit
 msgid "Extracurricular Addendum"
 msgstr "Adendum Ekstrakurikuler"
 
@@ -1184,6 +1346,11 @@ msgid "Extracurriculars"
 msgstr "Ekstrakurikuler"
 
 #. module: ssi_school_extracurricular
+#: model:ir.model.fields.selection,name:ssi_school_extracurricular.selection__school_extracurricular_participant__predicate__fair
+msgid "Fair"
+msgstr "Cukup"
+
+#. module: ssi_school_extracurricular
 #: model_terms:ir.ui.view,arch_db:ssi_school_extracurricular.school_extracurricular_offering_view_form
 #: model_terms:ir.ui.view,arch_db:ssi_school_extracurricular.school_extracurricular_participant_view_form
 msgid "Fee"
@@ -1253,9 +1420,33 @@ msgid "Free of Charge"
 msgstr "Gratis"
 
 #. module: ssi_school_extracurricular
+#: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_offering__note
+msgid ""
+"Free-form note attached to the document, used for any additional remarks or "
+"information related to the transaction."
+msgstr ""
+"Catatan bebas yang dilampirkan pada dokumen, dipakai untuk keterangan atau "
+"informasi tambahan terkait transaksi."
+
+#. module: ssi_school_extracurricular
+#: model:ir.model.fields.selection,name:ssi_school_extracurricular.selection__school_extracurricular_participant__predicate__good
+msgid "Good"
+msgstr "Baik"
+
+#. module: ssi_school_extracurricular
+#: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular_participant__grade_class_id
+msgid "Grade Class"
+msgstr "Kelas Tingkat"
+
+#. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular__allowed_grade_ids
-msgid "Grades allowed to join this extracurricular activity. Leave empty to allow every grade, not to allow none."
-msgstr "Tingkat yang diizinkan mengikuti kegiatan ekstrakurikuler ini. Biarkan kosong untuk mengizinkan semua tingkat, bukan untuk tidak mengizinkan satu pun."
+msgid ""
+"Grades allowed to join this extracurricular activity. Leave empty to allow "
+"every grade, not to allow none."
+msgstr ""
+"Tingkat yang diizinkan mengikuti kegiatan ekstrakurikuler ini. Biarkan "
+"kosong untuk mengizinkan semua tingkat, bukan untuk tidak mengizinkan satu "
+"pun."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular_participant__group_id
@@ -1281,18 +1472,29 @@ msgstr "Grup"
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_offering__billing_frequency
-msgid "How often this offering's fee is billed: once, or on every payment term."
-msgstr "Seberapa sering biaya penyelenggaraan ini ditagih: sekali, atau pada setiap termin pembayaran."
+msgid ""
+"How often this offering's fee is billed: once, or on every payment term."
+msgstr ""
+"Seberapa sering biaya penyelenggaraan ini ditagih: sekali, atau pada setiap "
+"termin pembayaran."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_offering__billing_mode
-msgid "How this offering's fee is billed: charged to the student's enrollment, invoiced separately, or free of charge."
-msgstr "Cara biaya penyelenggaraan ini ditagih: dibebankan ke pendaftaran siswa, difaktur terpisah, atau gratis."
+msgid ""
+"How this offering's fee is billed: charged to the student's enrollment, "
+"invoiced separately, or free of charge."
+msgstr ""
+"Cara biaya penyelenggaraan ini ditagih: dibebankan ke pendaftaran siswa, "
+"difaktur terpisah, atau gratis."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_participant__billing_mode
-msgid "How this participant's fee is billed: charged to the student's enrollment, invoiced separately, or free of charge. Defaults from the selected Offering."
-msgstr "Cara biaya peserta ini ditagih: dibebankan ke pendaftaran siswa, difaktur terpisah, atau gratis. Bawaannya mengikuti Penyelenggaraan yang dipilih."
+msgid ""
+"How this participant's fee is billed: charged to the student's enrollment, "
+"invoiced separately, or free of charge. Defaults from the selected Offering."
+msgstr ""
+"Cara biaya peserta ini ditagih: dibebankan ke pendaftaran siswa, difaktur "
+"terpisah, atau gratis. Bawaannya mengikuti Penyelenggaraan yang dipilih."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,field_description:ssi_school_extracurricular.field_customer_invoice_line__id
@@ -1351,13 +1553,23 @@ msgstr "Jika dicentang, beberapa pesan mengalami kesalahan pengiriman."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_offering__auto_confirm_customer_invoice
-msgid "If enabled, the customer invoice created by the create due invoice wizard from this offering's payment terms is automatically confirmed once all its lines are created."
-msgstr "Jika diaktifkan, faktur pelanggan yang dibuat oleh wizard buat faktur jatuh tempo dari termin pembayaran penyelenggaraan ini dikonfirmasi otomatis setelah seluruh barisnya dibuat."
+msgid ""
+"If enabled, the customer invoice created by the create due invoice wizard "
+"from this offering's payment terms is automatically confirmed once all its "
+"lines are created."
+msgstr ""
+"Jika diaktifkan, faktur pelanggan yang dibuat oleh wizard buat faktur jatuh "
+"tempo dari termin pembayaran penyelenggaraan ini dikonfirmasi otomatis "
+"setelah seluruh barisnya dibuat."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_payment_term__manually_control
-msgid "If enabled, this billing term is managed manually and does not require a customer invoice."
-msgstr "Jika diaktifkan, termin penagihan ini dikelola secara manual dan tidak memerlukan faktur pelanggan."
+msgid ""
+"If enabled, this billing term is managed manually and does not require a "
+"customer invoice."
+msgstr ""
+"Jika diaktifkan, termin penagihan ini dikelola secara manual dan tidak "
+"memerlukan faktur pelanggan."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields.selection,name:ssi_school_extracurricular.selection__school_extracurricular_offering__activity_format__individual
@@ -1452,12 +1664,6 @@ msgstr "Terkunci"
 #: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular_participant__message_main_attachment_id
 msgid "Main Attachment"
 msgstr "Lampiran Utama"
-
-#. module: ssi_school_extracurricular
-#: model:res.groups,name:ssi_school_extracurricular.school_extracurricular_offering_manager_group
-#: model:res.groups,name:ssi_school_extracurricular.school_extracurricular_participant_manager_group
-msgid "Manager"
-msgstr "Manajer"
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_offering__manual_number_ok
@@ -1662,30 +1868,36 @@ msgid "Offering"
 msgstr "Penyelenggaraan"
 
 #. module: ssi_school_extracurricular
-#: model:res.groups,name:ssi_school_extracurricular.school_extracurricular_offering_officer_group
-#: model:res.groups,name:ssi_school_extracurricular.school_extracurricular_participant_officer_group
-msgid "Officer"
-msgstr "Petugas"
-
-#. module: ssi_school_extracurricular
 #: model:ir.model.fields.selection,name:ssi_school_extracurricular.selection__school_extracurricular_offering__billing_frequency__one_time
 msgid "One Time"
 msgstr "Sekali"
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_create_due_invoice__date_due_max
-msgid "Only payment terms whose Estimated Due Date is on or before this date are invoiced. Also used as the Due Date of the resulting customer invoice."
-msgstr "Hanya termin pembayaran dengan Perkiraan Tanggal Jatuh Tempo pada atau sebelum tanggal ini yang difaktur. Juga dipakai sebagai Tanggal Jatuh Tempo faktur pelanggan yang dihasilkan."
+msgid ""
+"Only payment terms whose Estimated Due Date is on or before this date are "
+"invoiced. Also used as the Due Date of the resulting customer invoice."
+msgstr ""
+"Hanya termin pembayaran dengan Perkiraan Tanggal Jatuh Tempo pada atau "
+"sebelum tanggal ini yang difaktur. Juga dipakai sebagai Tanggal Jatuh Tempo "
+"faktur pelanggan yang dihasilkan."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_offering_group__code
-msgid "Optional short code for this group. When filled, it must be unique among the groups of the same Offering."
-msgstr "Kode singkat opsional untuk kelompok ini. Bila diisi, harus unik di antara kelompok pada Penyelenggaraan yang sama."
+msgid ""
+"Optional short code for this group. When filled, it must be unique among the "
+"groups of the same Offering."
+msgstr ""
+"Kode singkat opsional untuk kelompok ini. Bila diisi, harus unik di antara "
+"kelompok pada Penyelenggaraan yang sama."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_payment_term__sequence
-msgid "Order of the payment term within the participant. Lower values appear first."
-msgstr "Urutan termin pembayaran dalam peserta. Nilai yang lebih kecil muncul lebih dahulu."
+msgid ""
+"Order of the payment term within the participant. Lower values appear first."
+msgstr ""
+"Urutan termin pembayaran dalam peserta. Nilai yang lebih kecil muncul lebih "
+"dahulu."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular_fee_analysis__participant_id
@@ -1709,6 +1921,23 @@ msgstr "Peserta"
 #: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular_fee_analysis__partner_id
 msgid "Partner"
 msgstr "Mitra"
+
+#. module: ssi_school_extracurricular
+#: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_offering__company_partner_id
+#: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_participant__company_partner_id
+msgid ""
+"Partner (res.partner) linked to the document's company\n"
+"\n"
+"* Automatically follows 'company_id.partner_id'.\n"
+"* Used for reporting/printing documents that require the company-level\n"
+"  partner instead of the responsible user's partner."
+msgstr ""
+"Mitra (res.partner) yang terhubung dengan perusahaan pemilik dokumen\n"
+"\n"
+"* Otomatis mengikuti 'company_id.partner_id'.\n"
+"* Dipakai untuk pelaporan/pencetakan dokumen yang memerlukan mitra tingkat "
+"perusahaan\n"
+"  alih-alih mitra milik pengguna penanggung jawab."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_enrollment_payment_term_extra_detail__term_id
@@ -1735,6 +1964,16 @@ msgstr "Termin Pembayaran"
 #: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular_participant__policy_template_id
 msgid "Policy Template"
 msgstr "Templat Kebijakan"
+
+#. module: ssi_school_extracurricular
+#: model:ir.model.fields.selection,name:ssi_school_extracurricular.selection__school_extracurricular_participant__predicate__poor
+msgid "Poor"
+msgstr "Kurang"
+
+#. module: ssi_school_extracurricular
+#: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular_participant__predicate
+msgid "Predicate"
+msgstr "Predikat"
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_enrollment_payment_term_extra_detail__price_subtotal
@@ -1821,8 +2060,13 @@ msgstr "Jurnal Piutang"
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_offering__receivable_account_id
-msgid "Receivable account used when invoicing this offering's fee separately. Required by the create due invoice wizard, ignored for other Billing Modes."
-msgstr "Akun piutang yang dipakai saat memfakturkan biaya penyelenggaraan ini secara terpisah. Wajib diisi oleh wizard buat faktur jatuh tempo, diabaikan untuk Mode Penagihan lainnya."
+msgid ""
+"Receivable account used when invoicing this offering's fee separately. "
+"Required by the create due invoice wizard, ignored for other Billing Modes."
+msgstr ""
+"Akun piutang yang dipakai saat memfakturkan biaya penyelenggaraan ini secara "
+"terpisah. Wajib diisi oleh wizard buat faktur jatuh tempo, diabaikan untuk "
+"Mode Penagihan lainnya."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_enrollment_payment_term__amount_tax_regular
@@ -1871,7 +2115,8 @@ msgid ""
 msgstr ""
 "Kebijakan mulai ulang persetujuan\n"
 "\n"
-"* Jika pengguna aktif dapat melihat dan menjalankan tombol 'Mulai Ulang Persetujuan'"
+"* Jika pengguna aktif dapat melihat dan menjalankan tombol 'Mulai Ulang "
+"Persetujuan'"
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_offering__restart_ok
@@ -1887,18 +2132,38 @@ msgstr ""
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_participant_allocation__final_account_id
-msgid "Revenue account this allocation is recognized to once the enrollment finishes and Revenue Recognition posts, auto-filled from the product's account configuration for Final Usage, and copied onto the addendum fee line this allocation creates. Left empty, that line is never recognized."
-msgstr "Akun pendapatan tempat alokasi ini diakui setelah pendaftaran selesai dan Pengakuan Pendapatan diposting, terisi otomatis dari konfigurasi akun produk untuk Penggunaan Akhir, dan disalin ke baris biaya adendum yang dibuat alokasi ini. Bila dikosongkan, baris tersebut tidak pernah diakui."
+msgid ""
+"Revenue account this allocation is recognized to once the enrollment "
+"finishes and Revenue Recognition posts, auto-filled from the product's "
+"account configuration for Final Usage, and copied onto the addendum fee line "
+"this allocation creates. Left empty, that line is never recognized."
+msgstr ""
+"Akun pendapatan tempat alokasi ini diakui setelah pendaftaran selesai dan "
+"Pengakuan Pendapatan diposting, terisi otomatis dari konfigurasi akun produk "
+"untuk Penggunaan Akhir, dan disalin ke baris biaya adendum yang dibuat "
+"alokasi ini. Bila dikosongkan, baris tersebut tidak pernah diakui."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_enrollment_payment_term_extra_detail__final_account_id
-msgid "Revenue account this line is recognized to once the enrollment finishes and Revenue Recognition posts. Copied from the originating allocation when this line is created. Left empty, this line is never recognized."
-msgstr "Akun pendapatan tempat baris ini diakui setelah pendaftaran selesai dan Pengakuan Pendapatan diposting. Disalin dari alokasi asal saat baris ini dibuat. Bila dikosongkan, baris ini tidak pernah diakui."
+msgid ""
+"Revenue account this line is recognized to once the enrollment finishes and "
+"Revenue Recognition posts. Copied from the originating allocation when this "
+"line is created. Left empty, this line is never recognized."
+msgstr ""
+"Akun pendapatan tempat baris ini diakui setelah pendaftaran selesai dan "
+"Pengakuan Pendapatan diposting. Disalin dari alokasi asal saat baris ini "
+"dibuat. Bila dikosongkan, baris ini tidak pernah diakui."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_payment_term_detail__final_account_id
-msgid "Revenue account this line is recognized to once the owning participant's enrollment finishes and Revenue Recognition posts. Left empty, this line is never recognized."
-msgstr "Akun pendapatan tempat baris ini diakui setelah pendaftaran peserta pemilik selesai dan Pengakuan Pendapatan diposting. Bila dikosongkan, baris ini tidak pernah diakui."
+msgid ""
+"Revenue account this line is recognized to once the owning participant's "
+"enrollment finishes and Revenue Recognition posts. Left empty, this line is "
+"never recognized."
+msgstr ""
+"Akun pendapatan tempat baris ini diakui setelah pendaftaran peserta pemilik "
+"selesai dan Pengakuan Pendapatan diposting. Bila dikosongkan, baris ini "
+"tidak pernah diakui."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular_offering__reviewer_id
@@ -2109,6 +2374,12 @@ msgid "Teacher"
 msgstr "Guru"
 
 #. module: ssi_school_extracurricular
+#: model:res.groups,name:ssi_school_extracurricular.school_extracurricular_offering_teacher_group
+#: model:res.groups,name:ssi_school_extracurricular.school_extracurricular_participant_teacher_group
+msgid "Teacher in Charge"
+msgstr "Guru Pembina"
+
+#. module: ssi_school_extracurricular
 #: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular_offering_group__teacher_ids
 msgid "Teachers"
 msgstr "Guru"
@@ -2119,14 +2390,47 @@ msgid "Term"
 msgstr "Periode"
 
 #. module: ssi_school_extracurricular
+#: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular_participant__terminate_reason_id
+#, fuzzy
+#| msgid "Cancel Reason"
+msgid "Terminate Reason"
+msgstr "Alasan Pembatalan"
+
+#. module: ssi_school_extracurricular
+#: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_participant__terminate_ok
+#, fuzzy
+#| msgid ""
+#| "Done policy\n"
+#| "\n"
+#| "* If active user can see and execute 'Done' button"
+msgid ""
+"Terminate policy\n"
+"\n"
+"* If active user can see and execute 'Terminate' button"
+msgstr ""
+"Kebijakan selesai\n"
+"\n"
+"* Jika pengguna aktif dapat melihat dan menjalankan tombol 'Selesai'"
+
+#. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_participant__enrollment_id
-msgid "The Student's enrollment for the same academic term as the Offering. Required unless Billing Mode is Charged to Admission, in which case an Admission is used instead."
-msgstr "Pendaftaran Siswa untuk periode akademik yang sama dengan Penyelenggaraan. Wajib diisi kecuali Mode Penagihan adalah Dibebankan ke Penerimaan, yang menggunakan Penerimaan sebagai gantinya."
+msgid ""
+"The Student's enrollment for the same academic term as the Offering. "
+"Required unless Billing Mode is Charged to Admission, in which case an "
+"Admission is used instead."
+msgstr ""
+"Pendaftaran Siswa untuk periode akademik yang sama dengan Penyelenggaraan. "
+"Wajib diisi kecuali Mode Penagihan adalah Dibebankan ke Penerimaan, yang "
+"menggunakan Penerimaan sebagai gantinya."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_participant__academic_term_id
-msgid "The academic term of the joined Offering, automatically populated from the selected Offering."
-msgstr "Periode akademik Penyelenggaraan yang diikuti, terisi otomatis dari Penyelenggaraan yang dipilih."
+msgid ""
+"The academic term of the joined Offering, automatically populated from the "
+"selected Offering."
+msgstr ""
+"Periode akademik Penyelenggaraan yang diikuti, terisi otomatis dari "
+"Penyelenggaraan yang dipilih."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_fee_analysis__academic_term_id
@@ -2135,13 +2439,21 @@ msgstr "Periode akademik penyelenggaraan yang diikuti."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_offering__academic_term_id
-msgid "The academic term this offering is opened for. Must belong to the selected Academic Year."
-msgstr "Periode akademik tempat penyelenggaraan ini dibuka. Harus termasuk dalam Tahun Ajaran yang dipilih."
+msgid ""
+"The academic term this offering is opened for. Must belong to the selected "
+"Academic Year."
+msgstr ""
+"Periode akademik tempat penyelenggaraan ini dibuka. Harus termasuk dalam "
+"Tahun Ajaran yang dipilih."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_participant__academic_year_id
-msgid "The academic year of the joined Offering, automatically populated from the selected Offering."
-msgstr "Tahun ajaran Penyelenggaraan yang diikuti, terisi otomatis dari Penyelenggaraan yang dipilih."
+msgid ""
+"The academic year of the joined Offering, automatically populated from the "
+"selected Offering."
+msgstr ""
+"Tahun ajaran Penyelenggaraan yang diikuti, terisi otomatis dari "
+"Penyelenggaraan yang dipilih."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_fee_analysis__academic_year_id
@@ -2155,18 +2467,33 @@ msgstr "Tahun ajaran tempat penyelenggaraan ini dibuka."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_participant_allocation__extra_detail_id
-msgid "The addendum fee line created on the payment term from this allocation, automatically populated when the participant is opened."
-msgstr "Baris biaya adendum yang dibuat pada termin pembayaran dari alokasi ini, terisi otomatis saat peserta dibuka."
+msgid ""
+"The addendum fee line created on the payment term from this allocation, "
+"automatically populated when the participant is opened."
+msgstr ""
+"Baris biaya adendum yang dibuat pada termin pembayaran dari alokasi ini, "
+"terisi otomatis saat peserta dibuka."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_participant__group_id
-msgid "The batch of the selected Offering this participant is placed in. Must belong to the same Offering. Left empty, this participant is not placed in any batch."
-msgstr "Kelompok pada Penyelenggaraan yang dipilih tempat peserta ini ditempatkan. Harus termasuk dalam Penyelenggaraan yang sama. Bila dikosongkan, peserta ini tidak ditempatkan pada kelompok mana pun."
+msgid ""
+"The batch of the selected Offering this participant is placed in. Must "
+"belong to the same Offering. Left empty, this participant is not placed in "
+"any batch."
+msgstr ""
+"Kelompok pada Penyelenggaraan yang dipilih tempat peserta ini ditempatkan. "
+"Harus termasuk dalam Penyelenggaraan yang sama. Bila dikosongkan, peserta "
+"ini tidak ditempatkan pada kelompok mana pun."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_offering__group_ids
-msgid "The batches this offering is divided into, each with its own quota and coach(es). Left empty, this offering runs as a single batch."
-msgstr "Kelompok-kelompok yang membagi penyelenggaraan ini, masing-masing dengan kuota dan pelatihnya sendiri. Bila dikosongkan, penyelenggaraan ini berjalan sebagai satu kelompok."
+msgid ""
+"The batches this offering is divided into, each with its own quota and "
+"coach(es). Left empty, this offering runs as a single batch."
+msgstr ""
+"Kelompok-kelompok yang membagi penyelenggaraan ini, masing-masing dengan "
+"kuota dan pelatihnya sendiri. Bila dikosongkan, penyelenggaraan ini berjalan "
+"sebagai satu kelompok."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_participant__uom_quantity
@@ -2197,8 +2524,12 @@ msgstr "Kategori produk yang ditagihkan."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_offering__category_id
-msgid "The category of the extracurricular activity, automatically populated from the selected Extracurricular."
-msgstr "Kategori kegiatan ekstrakurikuler, terisi otomatis dari Ekstrakurikuler yang dipilih."
+msgid ""
+"The category of the extracurricular activity, automatically populated from "
+"the selected Extracurricular."
+msgstr ""
+"Kategori kegiatan ekstrakurikuler, terisi otomatis dari Ekstrakurikuler yang "
+"dipilih."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_fee_analysis__category_id
@@ -2211,14 +2542,27 @@ msgid "The category this extracurricular activity belongs to."
 msgstr "Kategori tempat kegiatan ekstrakurikuler ini berada."
 
 #. module: ssi_school_extracurricular
+#: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_participant__predicate
+msgid ""
+"The coach's assessment of this student in the extracurricular activity. "
+"Filled in by the teacher in charge while the participation is open or done."
+msgstr ""
+"Penilaian pembina terhadap siswa ini dalam kegiatan ekstrakurikuler. Diisi "
+"oleh guru pembina selama partisipasi berstatus terbuka atau selesai."
+
+#. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_fee_analysis__teacher_id
 msgid "The coach/teacher in charge of the joined offering."
 msgstr "Pelatih/guru yang bertanggung jawab atas penyelenggaraan yang diikuti."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_offering__teacher_id
-msgid "The coach/teacher in charge of this term's offering. Exactly one of Teacher or External Coach must be filled."
-msgstr "Pelatih/guru yang bertanggung jawab atas penyelenggaraan periode ini. Tepat salah satu dari Guru atau Pelatih Eksternal harus diisi."
+msgid ""
+"The coach/teacher in charge of this term's offering. Exactly one of Teacher "
+"or External Coach must be filled."
+msgstr ""
+"Pelatih/guru yang bertanggung jawab atas penyelenggaraan periode ini. Tepat "
+"salah satu dari Guru atau Pelatih Eksternal harus diisi."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_fee_analysis__company_id
@@ -2232,28 +2576,46 @@ msgstr "Mata uang yang dipakai untuk biaya penyelenggaraan ini."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_participant__currency_id
-msgid "The currency used for this participant's fee, automatically populated from the selected Offering."
-msgstr "Mata uang yang dipakai untuk biaya peserta ini, terisi otomatis dari Penyelenggaraan yang dipilih."
+msgid ""
+"The currency used for this participant's fee, automatically populated from "
+"the selected Offering."
+msgstr ""
+"Mata uang yang dipakai untuk biaya peserta ini, terisi otomatis dari "
+"Penyelenggaraan yang dipilih."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_enrollment_payment_term_extra_detail__customer_invoice_line_id
-msgid "The customer invoice line linked to this addendum fee line, automatically populated when the customer invoice is generated."
-msgstr "Baris faktur pelanggan yang terhubung dengan baris biaya adendum ini, terisi otomatis saat faktur pelanggan dibuat."
+msgid ""
+"The customer invoice line linked to this addendum fee line, automatically "
+"populated when the customer invoice is generated."
+msgstr ""
+"Baris faktur pelanggan yang terhubung dengan baris biaya adendum ini, terisi "
+"otomatis saat faktur pelanggan dibuat."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_payment_term_detail__customer_invoice_line_id
-msgid "The customer invoice line linked to this detail, automatically populated when the customer invoice is generated."
-msgstr "Baris faktur pelanggan yang terhubung dengan detail ini, terisi otomatis saat faktur pelanggan dibuat."
+msgid ""
+"The customer invoice line linked to this detail, automatically populated "
+"when the customer invoice is generated."
+msgstr ""
+"Baris faktur pelanggan yang terhubung dengan detail ini, terisi otomatis "
+"saat faktur pelanggan dibuat."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_fee_analysis__customer_invoice_id
 msgid "The customer invoice linked to the owning payment term, if generated."
-msgstr "Faktur pelanggan yang terhubung dengan termin pembayaran pemilik, bila sudah dibuat."
+msgstr ""
+"Faktur pelanggan yang terhubung dengan termin pembayaran pemilik, bila sudah "
+"dibuat."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_payment_term__customer_invoice_id
-msgid "The customer invoice this term was consolidated into. Several terms of different participants of the same student may point to the same invoice."
-msgstr "Faktur pelanggan tempat termin ini dikonsolidasikan. Beberapa termin dari peserta berbeda milik siswa yang sama dapat menunjuk ke faktur yang sama."
+msgid ""
+"The customer invoice this term was consolidated into. Several terms of "
+"different participants of the same student may point to the same invoice."
+msgstr ""
+"Faktur pelanggan tempat termin ini dikonsolidasikan. Beberapa termin dari "
+"peserta berbeda milik siswa yang sama dapat menunjuk ke faktur yang sama."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_offering__date
@@ -2267,13 +2629,27 @@ msgstr "Tanggal siswa ini bergabung dengan penyelenggaraan ekstrakurikuler."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_participant__date_leave
-msgid "The date this student stopped participating, if applicable. Left empty while the student is still active."
-msgstr "Tanggal siswa ini berhenti berpartisipasi, bila ada. Dikosongkan selama siswa masih aktif."
+#, fuzzy
+#| msgid ""
+#| "The date this student stopped participating, if applicable. Left empty "
+#| "while the student is still active."
+msgid ""
+"The date this student stopped participating, if applicable. Left empty while "
+"the student is still active. Also used as the cutoff date for Terminate: "
+"addendum fee lines billed after this date are removed when the participant "
+"is terminated."
+msgstr ""
+"Tanggal siswa ini berhenti berpartisipasi, bila ada. Dikosongkan selama "
+"siswa masih aktif."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_offering__date_end
-msgid "The date this term's offering ends running. Must not be earlier than the Start Date."
-msgstr "Tanggal penyelenggaraan periode ini selesai berjalan. Tidak boleh lebih awal dari Tanggal Mulai."
+msgid ""
+"The date this term's offering ends running. Must not be earlier than the "
+"Start Date."
+msgstr ""
+"Tanggal penyelenggaraan periode ini selesai berjalan. Tidak boleh lebih awal "
+"dari Tanggal Mulai."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_offering__date_start
@@ -2292,13 +2668,20 @@ msgstr "Termin pembayaran pendaftaran tujuan alokasi biaya peserta ini."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_offering__coach_partner_id
-msgid "The external coach (person or institution, not a school employee) in charge of this term's offering. Exactly one of Teacher or External Coach must be filled."
-msgstr "Pelatih eksternal (perorangan atau lembaga, bukan karyawan sekolah) yang bertanggung jawab atas penyelenggaraan periode ini. Tepat salah satu dari Guru atau Pelatih Eksternal harus diisi."
+msgid ""
+"The external coach (person or institution, not a school employee) in charge "
+"of this term's offering. Exactly one of Teacher or External Coach must be "
+"filled."
+msgstr ""
+"Pelatih eksternal (perorangan atau lembaga, bukan karyawan sekolah) yang "
+"bertanggung jawab atas penyelenggaraan periode ini. Tepat salah satu dari "
+"Guru atau Pelatih Eksternal harus diisi."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_fee_analysis__coach_partner_id
 msgid "The external coach in charge of the joined offering."
-msgstr "Pelatih eksternal yang bertanggung jawab atas penyelenggaraan yang diikuti."
+msgstr ""
+"Pelatih eksternal yang bertanggung jawab atas penyelenggaraan yang diikuti."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_fee_analysis__extracurricular_id
@@ -2307,8 +2690,12 @@ msgstr "Kegiatan ekstrakurikuler yang ditagihkan."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_participant__extracurricular_id
-msgid "The extracurricular activity being joined, automatically populated from the selected Offering."
-msgstr "Kegiatan ekstrakurikuler yang diikuti, terisi otomatis dari Penyelenggaraan yang dipilih."
+msgid ""
+"The extracurricular activity being joined, automatically populated from the "
+"selected Offering."
+msgstr ""
+"Kegiatan ekstrakurikuler yang diikuti, terisi otomatis dari Penyelenggaraan "
+"yang dipilih."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_offering__extracurricular_id
@@ -2317,8 +2704,12 @@ msgstr "Kegiatan ekstrakurikuler yang dibuka pada periode ini."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_customer_invoice_line__extra_detail_id
-msgid "The extracurricular addendum fee line this invoice line was generated from, if any."
-msgstr "Baris biaya adendum ekstrakurikuler asal baris faktur ini dihasilkan, bila ada."
+msgid ""
+"The extracurricular addendum fee line this invoice line was generated from, "
+"if any."
+msgstr ""
+"Baris biaya adendum ekstrakurikuler asal baris faktur ini dihasilkan, bila "
+"ada."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_payment_term__participant_id
@@ -2354,37 +2745,62 @@ msgstr "Jumlah biaya termasuk pajak."
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_offering__price_unit
 msgid "The fee charged per student for this offering, before tax."
-msgstr "Biaya yang dikenakan per siswa untuk penyelenggaraan ini, sebelum pajak."
+msgstr ""
+"Biaya yang dikenakan per siswa untuk penyelenggaraan ini, sebelum pajak."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_participant__price_unit
-msgid "The fee charged to this student, before tax. Defaults from the selected Offering's Price Unit, but may be changed."
-msgstr "Biaya yang dikenakan kepada siswa ini, sebelum pajak. Bawaannya mengikuti Harga Satuan Penyelenggaraan yang dipilih, tetapi dapat diubah."
+msgid ""
+"The fee charged to this student, before tax. Defaults from the selected "
+"Offering's Price Unit, but may be changed."
+msgstr ""
+"Biaya yang dikenakan kepada siswa ini, sebelum pajak. Bawaannya mengikuti "
+"Harga Satuan Penyelenggaraan yang dipilih, tetapi dapat diubah."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_offering__activity_format
-msgid "The format in which the activity is run. New groups of this offering take it over unless they set their own."
-msgstr "Format pelaksanaan kegiatan. Kelompok baru pada penyelenggaraan ini mengikutinya kecuali menetapkan formatnya sendiri."
+msgid ""
+"The format in which the activity is run. New groups of this offering take it "
+"over unless they set their own."
+msgstr ""
+"Format pelaksanaan kegiatan. Kelompok baru pada penyelenggaraan ini "
+"mengikutinya kecuali menetapkan formatnya sendiri."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_offering_group__activity_format
-msgid "The format in which this group's activity is run. When a group is created without one, it takes the Offering's Activity Format; later changes to the Offering do not change existing groups."
-msgstr "Format pelaksanaan kegiatan kelompok ini. Bila kelompok dibuat tanpa format, kelompok mengambil Format Kegiatan milik Penyelenggaraan; perubahan pada Penyelenggaraan setelahnya tidak mengubah kelompok yang sudah ada."
+msgid ""
+"The format in which this group's activity is run. When a group is created "
+"without one, it takes the Offering's Activity Format; later changes to the "
+"Offering do not change existing groups."
+msgstr ""
+"Format pelaksanaan kegiatan kelompok ini. Bila kelompok dibuat tanpa format, "
+"kelompok mengambil Format Kegiatan milik Penyelenggaraan; perubahan pada "
+"Penyelenggaraan setelahnya tidak mengubah kelompok yang sudah ada."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_participant__grade_class_id
-msgid "The homeroom class of the participant's enrollment, shown for display next to the participant."
+msgid ""
+"The homeroom class of the participant's enrollment, shown for display next "
+"to the participant."
 msgstr "Rombel dari pendaftaran peserta, ditampilkan di samping peserta."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_enrollment_revenue_recognition_line__extra_detail_id
-msgid "The invoiced addendum fee line (Route A, charged to enrollment) this Recognition Line releases."
-msgstr "Baris biaya adendum yang sudah difaktur (Rute A, dibebankan ke pendaftaran) yang dilepaskan oleh Baris Pengakuan ini."
+msgid ""
+"The invoiced addendum fee line (Route A, charged to enrollment) this "
+"Recognition Line releases."
+msgstr ""
+"Baris biaya adendum yang sudah difaktur (Rute A, dibebankan ke pendaftaran) "
+"yang dilepaskan oleh Baris Pengakuan ini."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_enrollment_revenue_recognition_line__extracurricular_payment_term_detail_id
-msgid "The invoiced standalone detail line (Route B, separate invoice) this Recognition Line releases."
-msgstr "Baris detail mandiri yang sudah difaktur (Rute B, faktur terpisah) yang dilepaskan oleh Baris Pengakuan ini."
+msgid ""
+"The invoiced standalone detail line (Route B, separate invoice) this "
+"Recognition Line releases."
+msgstr ""
+"Baris detail mandiri yang sudah difaktur (Rute B, faktur terpisah) yang "
+"dilepaskan oleh Baris Pengakuan ini."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_offering_group__name
@@ -2393,18 +2809,27 @@ msgstr "Label kelompok ini, mis. 'Mini Soccer 1'."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_offering_group__quota_max
-msgid "The maximum number of participants allowed to join this group. A value of 0 means there is no upper limit."
-msgstr "Jumlah maksimum peserta yang boleh bergabung dengan kelompok ini. Nilai 0 berarti tanpa batas atas."
+msgid ""
+"The maximum number of participants allowed to join this group. A value of 0 "
+"means there is no upper limit."
+msgstr ""
+"Jumlah maksimum peserta yang boleh bergabung dengan kelompok ini. Nilai 0 "
+"berarti tanpa batas atas."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_offering__quota_max
-msgid "The maximum number of students allowed to join this offering. A value of 0 means there is no upper limit."
-msgstr "Jumlah maksimum siswa yang boleh bergabung dengan penyelenggaraan ini. Nilai 0 berarti tanpa batas atas."
+msgid ""
+"The maximum number of students allowed to join this offering. A value of 0 "
+"means there is no upper limit."
+msgstr ""
+"Jumlah maksimum siswa yang boleh bergabung dengan penyelenggaraan ini. Nilai "
+"0 berarti tanpa batas atas."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_offering__quota_min
 msgid "The minimum number of students required to run this offering."
-msgstr "Jumlah minimum siswa yang diperlukan untuk menjalankan penyelenggaraan ini."
+msgstr ""
+"Jumlah minimum siswa yang diperlukan untuk menjalankan penyelenggaraan ini."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_offering_group__participant_ids
@@ -2414,7 +2839,8 @@ msgstr "Peserta yang saat ini ditempatkan pada kelompok ini."
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_offering__pricelist_id
 msgid "The pricelist that may be used to derive this offering's fee."
-msgstr "Daftar harga yang boleh dipakai untuk menurunkan biaya penyelenggaraan ini."
+msgstr ""
+"Daftar harga yang boleh dipakai untuk menurunkan biaya penyelenggaraan ini."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_enrollment_payment_term_extra_detail__pricelist_id
@@ -2423,18 +2849,30 @@ msgstr "Daftar harga yang dipakai, otomatis diambil dari pendaftaran."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_payment_term_detail__pricelist_id
-msgid "The pricelist used, automatically taken from the participant's offering."
-msgstr "Daftar harga yang dipakai, otomatis diambil dari penyelenggaraan peserta."
+msgid ""
+"The pricelist used, automatically taken from the participant's offering."
+msgstr ""
+"Daftar harga yang dipakai, otomatis diambil dari penyelenggaraan peserta."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_offering__product_id
-msgid "The product used to bill this offering's fee. Defaults to the Extracurricular's default Product when the Extracurricular is selected, but may be changed."
-msgstr "Produk yang dipakai untuk menagihkan biaya penyelenggaraan ini. Bawaannya mengikuti Produk bawaan Ekstrakurikuler saat Ekstrakurikuler dipilih, tetapi dapat diubah."
+msgid ""
+"The product used to bill this offering's fee. Defaults to the "
+"Extracurricular's default Product when the Extracurricular is selected, but "
+"may be changed."
+msgstr ""
+"Produk yang dipakai untuk menagihkan biaya penyelenggaraan ini. Bawaannya "
+"mengikuti Produk bawaan Ekstrakurikuler saat Ekstrakurikuler dipilih, tetapi "
+"dapat diubah."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_participant__product_id
-msgid "The product used to bill this participant's fee. Defaults from the selected Offering's Product, but may be changed."
-msgstr "Produk yang dipakai untuk menagihkan biaya peserta ini. Bawaannya mengikuti Produk Penyelenggaraan yang dipilih, tetapi dapat diubah."
+msgid ""
+"The product used to bill this participant's fee. Defaults from the selected "
+"Offering's Product, but may be changed."
+msgstr ""
+"Produk yang dipakai untuk menagihkan biaya peserta ini. Bawaannya mengikuti "
+"Produk Penyelenggaraan yang dipilih, tetapi dapat diubah."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_fee_analysis__product_id
@@ -2443,8 +2881,12 @@ msgstr "Produk/jenis biaya yang ditagihkan pada baris ini."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_offering__school_id
-msgid "The school offering this extracurricular activity, automatically populated from the selected Extracurricular."
-msgstr "Sekolah yang menyelenggarakan kegiatan ekstrakurikuler ini, terisi otomatis dari Ekstrakurikuler yang dipilih."
+msgid ""
+"The school offering this extracurricular activity, automatically populated "
+"from the selected Extracurricular."
+msgstr ""
+"Sekolah yang menyelenggarakan kegiatan ekstrakurikuler ini, terisi otomatis "
+"dari Ekstrakurikuler yang dipilih."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_fee_analysis__school_id
@@ -2453,8 +2895,12 @@ msgstr "Sekolah penyelenggara dari penyelenggaraan yang diikuti peserta."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_participant__school_id
-msgid "The school running this offering, automatically populated from the selected Offering."
-msgstr "Sekolah penyelenggara dari Penyelenggaraan ini, terisi otomatis dari Penyelenggaraan yang dipilih."
+msgid ""
+"The school running this offering, automatically populated from the selected "
+"Offering."
+msgstr ""
+"Sekolah penyelenggara dari Penyelenggaraan ini, terisi otomatis dari "
+"Penyelenggaraan yang dipilih."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular__school_id
@@ -2473,8 +2919,12 @@ msgstr "Siswa yang mengikuti penyelenggaraan ekstrakurikuler ini."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_create_due_invoice__student_id
-msgid "The student whose due extracurricular payment terms will be consolidated into one invoice."
-msgstr "Siswa yang termin pembayaran ekstrakurikuler jatuh temponya akan dikonsolidasikan menjadi satu faktur."
+msgid ""
+"The student whose due extracurricular payment terms will be consolidated "
+"into one invoice."
+msgstr ""
+"Siswa yang termin pembayaran ekstrakurikuler jatuh temponya akan "
+"dikonsolidasikan menjadi satu faktur."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_fee_analysis__partner_id
@@ -2483,12 +2933,15 @@ msgstr "Mitra kontak siswa, diambil dari peserta."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_participant__partner_id
-msgid "The student's contact, automatically populated from the selected Student."
+msgid ""
+"The student's contact, automatically populated from the selected Student."
 msgstr "Kontak siswa, terisi otomatis dari Siswa yang dipilih."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_participant__student_code
-msgid "The student's identification number (NIS), shown for display next to the participant."
+msgid ""
+"The student's identification number (NIS), shown for display next to the "
+"participant."
 msgstr "Nomor induk siswa (NIS), ditampilkan di samping peserta."
 
 #. module: ssi_school_extracurricular
@@ -2503,13 +2956,22 @@ msgstr "Pajak yang dikenakan di atas Harga Satuan penyelenggaraan ini."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_participant__tax_ids
-msgid "The taxes applied on top of the Price Unit. Defaults from the selected Offering's Taxes."
-msgstr "Pajak yang dikenakan di atas Harga Satuan. Bawaannya mengikuti Pajak Penyelenggaraan yang dipilih."
+msgid ""
+"The taxes applied on top of the Price Unit. Defaults from the selected "
+"Offering's Taxes."
+msgstr ""
+"Pajak yang dikenakan di atas Harga Satuan. Bawaannya mengikuti Pajak "
+"Penyelenggaraan yang dipilih."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_offering_group__teacher_ids
-msgid "The teacher(s) coaching this group. Left empty, this does NOT mean the group has no coach -- it means the group is coached by the Offering's own Teacher."
-msgstr "Guru yang melatih kelompok ini. Bila dikosongkan, ini TIDAK berarti kelompok tidak memiliki pelatih -- melainkan kelompok dilatih oleh Guru milik Penyelenggaraan."
+msgid ""
+"The teacher(s) coaching this group. Left empty, this does NOT mean the group "
+"has no coach -- it means the group is coached by the Offering's own Teacher."
+msgstr ""
+"Guru yang melatih kelompok ini. Bila dikosongkan, ini TIDAK berarti kelompok "
+"tidak memiliki pelatih -- melainkan kelompok dilatih oleh Guru milik "
+"Penyelenggaraan."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_fee_analysis__offering_id
@@ -2533,8 +2995,12 @@ msgstr "Jumlah total pajak yang dikenakan pada biaya."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_participant__payment_term_ids
-msgid "This participant's own payment term(s), used when Billing Mode is Separate Invoice; ignored otherwise."
-msgstr "Termin pembayaran milik peserta ini, dipakai bila Mode Penagihan adalah Faktur Terpisah; diabaikan untuk mode lain."
+msgid ""
+"This participant's own payment term(s), used when Billing Mode is Separate "
+"Invoice; ignored otherwise."
+msgstr ""
+"Termin pembayaran milik peserta ini, dipakai bila Mode Penagihan adalah "
+"Faktur Terpisah; diabaikan untuk mode lain."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_enrollment_payment_term_extra_detail__price_total
@@ -2552,24 +3018,42 @@ msgid "Total Amount"
 msgstr "Jumlah Total"
 
 #. module: ssi_school_extracurricular
+#: model_terms:ir.ui.view,arch_db:ssi_school_extracurricular.school_enrollment_payment_term_view_tree_inherit
+#: model_terms:ir.ui.view,arch_db:ssi_school_extracurricular.school_enrollment_view_form_inherit
+#, fuzzy
+#| msgid "Total"
+msgid "Total Extra"
+msgstr "Total"
+
+#. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_fee_analysis__price_total
 msgid "Total amount (including tax) of the fee line."
 msgstr "Jumlah total (termasuk pajak) baris biaya."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_payment_term__amount_untaxed
-msgid "Total billing amount before tax, automatically computed from the detail lines."
-msgstr "Total jumlah penagihan sebelum pajak, dihitung otomatis dari baris detail."
+msgid ""
+"Total billing amount before tax, automatically computed from the detail "
+"lines."
+msgstr ""
+"Total jumlah penagihan sebelum pajak, dihitung otomatis dari baris detail."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_payment_term__amount_total
-msgid "Total billing amount including tax, automatically computed from the detail lines."
-msgstr "Total jumlah penagihan termasuk pajak, dihitung otomatis dari baris detail."
+msgid ""
+"Total billing amount including tax, automatically computed from the detail "
+"lines."
+msgstr ""
+"Total jumlah penagihan termasuk pajak, dihitung otomatis dari baris detail."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_enrollment_payment_term__amount_extra
-msgid "Total of the addendum fee lines, before tax, automatically computed from extra_detail_ids."
-msgstr "Total baris biaya adendum sebelum pajak, dihitung otomatis dari extra_detail_ids."
+msgid ""
+"Total of the addendum fee lines, before tax, automatically computed from "
+"extra_detail_ids."
+msgstr ""
+"Total baris biaya adendum sebelum pajak, dihitung otomatis dari "
+"extra_detail_ids."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_enrollment_payment_term__amount_tax_extra
@@ -2596,16 +3080,19 @@ msgid ""
 "* Leave '/' to automatically generate number\n"
 "* Change '/' into any number/identifier to manually assign number.\n"
 "  Manual number assignment can be done in 'Draft' state\n"
-"  Only user with 'Can Manualy Assign Number' policy can manually assign number.\n"
+"  Only user with 'Can Manualy Assign Number' policy can manually assign "
+"number.\n"
 "* Transaction with number other than '/' can not be deleted."
 msgstr ""
 "Nomor transaksi/dokumen\n"
 "\n"
 "* Pengenal unik transaksi\n"
 "* Biarkan '/' agar nomor dibuat otomatis\n"
-"* Ubah '/' menjadi nomor/pengenal apa pun untuk menetapkan nomor secara manual.\n"
+"* Ubah '/' menjadi nomor/pengenal apa pun untuk menetapkan nomor secara "
+"manual.\n"
 "  Penetapan nomor manual dapat dilakukan pada status 'Draf'\n"
-"  Hanya pengguna dengan kebijakan 'Dapat Menetapkan Nomor Secara Manual' yang dapat menetapkan nomor secara manual.\n"
+"  Hanya pengguna dengan kebijakan 'Dapat Menetapkan Nomor Secara Manual' "
+"yang dapat menetapkan nomor secara manual.\n"
 "* Transaksi dengan nomor selain '/' tidak dapat dihapus."
 
 #. module: ssi_school_extracurricular
@@ -2623,8 +3110,14 @@ msgstr "Belum Ditagih"
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_create_due_invoice__term_ids
-msgid "Uninvoiced payment terms of the selected Student whose Estimated Due Date is on or before Due Date Until. Automatically recomputed when Student or Due Date Until changes."
-msgstr "Termin pembayaran Siswa yang dipilih yang belum ditagih dan Perkiraan Tanggal Jatuh Temponya pada atau sebelum Jatuh Tempo Hingga. Dihitung ulang otomatis saat Siswa atau Jatuh Tempo Hingga berubah."
+msgid ""
+"Uninvoiced payment terms of the selected Student whose Estimated Due Date is "
+"on or before Due Date Until. Automatically recomputed when Student or Due "
+"Date Until changes."
+msgstr ""
+"Termin pembayaran Siswa yang dipilih yang belum ditagih dan Perkiraan "
+"Tanggal Jatuh Temponya pada atau sebelum Jatuh Tempo Hingga. Dihitung ulang "
+"otomatis saat Siswa atau Jatuh Tempo Hingga berubah."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular_fee_analysis__price_unit
@@ -2693,13 +3186,22 @@ msgstr "Penggunaan"
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_participant_allocation__final_usage_id
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_payment_term_detail__final_usage_id
-msgid "Usage used to auto-fill Final Account from the product's account configuration."
-msgstr "Penggunaan yang dipakai untuk mengisi otomatis Akun Akhir dari konfigurasi akun produk."
+msgid ""
+"Usage used to auto-fill Final Account from the product's account "
+"configuration."
+msgstr ""
+"Penggunaan yang dipakai untuk mengisi otomatis Akun Akhir dari konfigurasi "
+"akun produk."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_enrollment_payment_term_extra_detail__final_usage_id
-msgid "Usage used to auto-fill Final Account from the product's account configuration. Copied from the originating allocation when this line is created."
-msgstr "Penggunaan yang dipakai untuk mengisi otomatis Akun Akhir dari konfigurasi akun produk. Disalin dari alokasi asal saat baris ini dibuat."
+msgid ""
+"Usage used to auto-fill Final Account from the product's account "
+"configuration. Copied from the originating allocation when this line is "
+"created."
+msgstr ""
+"Penggunaan yang dipakai untuk mengisi otomatis Akun Akhir dari konfigurasi "
+"akun produk. Disalin dari alokasi asal saat baris ini dibuat."
 
 #. module: ssi_school_extracurricular
 #: model:res.groups,name:ssi_school_extracurricular.school_extracurricular_offering_user_group
@@ -2733,13 +3235,35 @@ msgid ""
 msgstr ""
 "Pengguna yang bertanggung jawab memeriksa dokumen\n"
 "\n"
-"* Kecuali dikonfigurasi untuk menyetujui, pemeriksa tidak sama dengan penyetuju"
+"* Kecuali dikonfigurasi untuk menyetujui, pemeriksa tidak sama dengan "
+"penyetuju"
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_offering__active_approver_user_ids
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_participant__active_approver_user_ids
 msgid "Users that can approve/reject document"
 msgstr "Pengguna yang dapat menyetujui/menolak dokumen"
+
+#. module: ssi_school_extracurricular
+#: model:res.groups,name:ssi_school_extracurricular.school_extracurricular_offering_manager_group
+#: model:res.groups,name:ssi_school_extracurricular.school_extracurricular_participant_manager_group
+#, fuzzy
+#| msgid "Need Validation"
+msgid "Validator"
+msgstr "Perlu Validasi"
+
+#. module: ssi_school_extracurricular
+#: model:ir.model.fields.selection,name:ssi_school_extracurricular.selection__school_extracurricular_participant__predicate__very_good
+msgid "Very Good"
+msgstr "Sangat Baik"
+
+#. module: ssi_school_extracurricular
+#: model:res.groups,name:ssi_school_extracurricular.school_extracurricular_offering_viewer_group
+#: model:res.groups,name:ssi_school_extracurricular.school_extracurricular_participant_viewer_group
+#, fuzzy
+#| msgid "Reviewer"
+msgid "Viewer"
+msgstr "Pemeriksa"
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular__website_message_ids
@@ -2759,97 +3283,14 @@ msgstr "Riwayat komunikasi situs web"
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_fee_analysis__billing_route
-msgid "Which billing route this fee line came from: Charged to Enrollment (an addendum on the student's enrollment payment term) or Separate Invoice (the participant's own standalone payment term)."
-msgstr "Rute penagihan asal baris biaya ini: Dibebankan ke Pendaftaran (adendum pada termin pembayaran pendaftaran siswa) atau Faktur Terpisah (termin pembayaran mandiri milik peserta)."
-
-#. module: ssi_school_extracurricular
-#: model:res.groups,name:ssi_school_extracurricular.school_extracurricular_offering_all_group
-#: model:res.groups,name:ssi_school_extracurricular.school_extracurricular_participant_all_group
-msgid "All"
-msgstr "Semua"
-
-#. module: ssi_school_extracurricular
-#: model:res.groups,name:ssi_school_extracurricular.school_extracurricular_offering_company_child_group
-#: model:res.groups,name:ssi_school_extracurricular.school_extracurricular_participant_company_child_group
-msgid "Company and All Child Companies"
-msgstr "Perusahaan dan Semua Anak Perusahaan"
-
-#. module: ssi_school_extracurricular
-#: model:res.groups,name:ssi_school_extracurricular.school_extracurricular_offering_teacher_group
-#: model:res.groups,name:ssi_school_extracurricular.school_extracurricular_participant_teacher_group
-msgid "Teacher in Charge"
-msgstr "Guru Pembina"
-
-#. module: ssi_school_extracurricular
-#: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular_participant__note
-msgid "Coach Note"
-msgstr "Catatan Pembina"
-
-#. module: ssi_school_extracurricular
-#: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular_participant__predicate
-msgid "Predicate"
-msgstr "Predikat"
-
-#. module: ssi_school_extracurricular
-#: model:ir.model.fields.selection,name:ssi_school_extracurricular.selection__school_extracurricular_participant__predicate__very_good
-msgid "Very Good"
-msgstr "Sangat Baik"
-
-#. module: ssi_school_extracurricular
-#: model:ir.model.fields.selection,name:ssi_school_extracurricular.selection__school_extracurricular_participant__predicate__good
-msgid "Good"
-msgstr "Baik"
-
-#. module: ssi_school_extracurricular
-#: model:ir.model.fields,field_description:ssi_school_extracurricular.field_school_extracurricular_participant__grade_class_id
-msgid "Grade Class"
-msgstr "Kelas Tingkat"
-
-#. module: ssi_school_extracurricular
-#: model:ir.model.fields.selection,name:ssi_school_extracurricular.selection__school_extracurricular_participant__predicate__fair
-msgid "Fair"
-msgstr "Cukup"
-
-#. module: ssi_school_extracurricular
-#: model:ir.model.fields.selection,name:ssi_school_extracurricular.selection__school_extracurricular_participant__predicate__poor
-msgid "Poor"
-msgstr "Kurang"
-
-#. module: ssi_school_extracurricular
-#: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_participant__note
-msgid "Additional remarks from the coach about this student. Can be written while the participation is open or done."
-msgstr "Catatan tambahan dari pembina tentang siswa ini. Dapat ditulis selama partisipasi berstatus terbuka atau selesai."
-
-#. module: ssi_school_extracurricular
-#: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_participant__predicate
-msgid "The coach's assessment of this student in the extracurricular activity. Filled in by the teacher in charge while the participation is open or done."
-msgstr "Penilaian pembina terhadap siswa ini dalam kegiatan ekstrakurikuler. Diisi oleh guru pembina selama partisipasi berstatus terbuka atau selesai."
-
-#. module: ssi_school_extracurricular
-#: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_offering__note
 msgid ""
-"Free-form note attached to the document, used for any additional remarks or "
-"information related to the transaction."
+"Which billing route this fee line came from: Charged to Enrollment (an "
+"addendum on the student's enrollment payment term) or Separate Invoice (the "
+"participant's own standalone payment term)."
 msgstr ""
-"Catatan bebas yang dilampirkan pada dokumen, dipakai untuk keterangan atau "
-"informasi tambahan terkait transaksi."
-
-#. module: ssi_school_extracurricular
-#: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_offering__company_partner_id
-#: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_participant__company_partner_id
-msgid ""
-"Partner (res.partner) linked to the document's company\n"
-"\n"
-"* Automatically follows 'company_id.partner_id'.\n"
-"* Used for reporting/printing documents that require the company-level\n"
-"  partner instead of the responsible user's partner."
-msgstr ""
-"Mitra (res.partner) yang terhubung dengan perusahaan pemilik dokumen\n"
-"\n"
-"* Otomatis mengikuti 'company_id.partner_id'.\n"
-"* Dipakai untuk pelaporan/pencetakan dokumen yang memerlukan mitra tingkat "
-"perusahaan\n"
-"  alih-alih mitra milik pengguna penanggung jawab."
+"Rute penagihan asal baris biaya ini: Dibebankan ke Pendaftaran (adendum pada "
+"termin pembayaran pendaftaran siswa) atau Faktur Terpisah (termin pembayaran "
+"mandiri milik peserta)."
 
 #. module: ssi_school_extracurricular
 #: model:ir.model.fields,help:ssi_school_extracurricular.field_school_extracurricular_offering__state
@@ -2867,3 +3308,9 @@ msgstr ""
 "* Status lain (mis. dikonfirmasi, selesai, batal) ditambahkan oleh modul "
 "mixin turunan\n"
 "  (seperti mixin konfirmasi/selesai/batal) melalui 'selection_add'."
+
+#~ msgid "Manager"
+#~ msgstr "Manajer"
+
+#~ msgid "Officer"
+#~ msgstr "Petugas"
