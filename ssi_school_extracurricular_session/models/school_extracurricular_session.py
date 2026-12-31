@@ -4,6 +4,7 @@
 
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
+from odoo.osv import expression
 
 from odoo.addons.ssi_decorator import ssi_decorator
 
@@ -260,6 +261,55 @@ class SchoolExtracurricularSession(models.Model):
             "session generator."
         ),
     )
+
+    def name_get(self):
+        """Return ``<offering> - <date>`` as display name.
+
+        :return: list of ``(id, display name)`` pairs
+        :rtype: list
+        """
+        result = []
+        for record in self:
+            name = "%s - %s" % (
+                record.offering_id.name or "/",
+                fields.Date.to_string(record.date) or "/",
+            )
+            result.append((record.id, name))
+        return result
+
+    @api.model
+    def _name_search(
+        self, name, args=None, operator="ilike", limit=100, name_get_uid=None
+    ):
+        """Search sessions from a Many2one by offering, activity, or topic.
+
+        :param name: text typed by the user
+        :param args: extra search domain
+        :param operator: comparison operator applied to ``name``
+        :param limit: maximum number of records returned
+        :param name_get_uid: user used for the access rights check
+        :return: ids of the matching records
+        """
+        if not name or operator in expression.NEGATIVE_TERM_OPERATORS:
+            return super()._name_search(
+                name,
+                args=args,
+                operator=operator,
+                limit=limit,
+                name_get_uid=name_get_uid,
+            )
+        domain = [
+            "|",
+            "|",
+            ("offering_id.name", operator, name),
+            ("extracurricular_id.name", operator, name),
+            ("topic", operator, name),
+        ]
+        return self._search(
+            expression.AND([domain, args or []]),
+            limit=limit,
+            access_rights_uid=name_get_uid,
+        )
 
     @api.depends("attendance_ids.attendance_state")
     def _compute_present_count(self):
@@ -764,7 +814,12 @@ filled automatically
         """Reset state to ``planned`` and clear ``cancel_reason``.
 
         Side effect: writes ``state`` and ``cancel_reason`` on this
-        session. Allowed from ``done`` and ``cancelled``.
+        session. Offered from ``done``, ``cancelled``, and ``reject``.
+        Writing ``state`` back to ``planned`` also makes
+        ``mixin.multiple_approval`` delete the previous approvals and
+        clear ``approval_template_id``, so the next confirm raises a
+        new approval. The journal, attendance, ``is_teacher_present``,
+        and ``monitoring_note`` are kept.
         """
         self.ensure_one()
         self.write({"state": "planned", "cancel_reason": False})

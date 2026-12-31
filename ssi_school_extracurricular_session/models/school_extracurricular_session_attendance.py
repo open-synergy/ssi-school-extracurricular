@@ -4,6 +4,7 @@
 
 from odoo import _, api, fields, models
 from odoo.exceptions import ValidationError
+from odoo.osv import expression
 
 
 class SchoolExtracurricularSessionAttendance(models.Model):
@@ -64,6 +65,53 @@ class SchoolExtracurricularSessionAttendance(models.Model):
         string="Note",
         help="Free-form notes about this participant's attendance.",
     )
+
+    def name_get(self):
+        """Return ``<session> - <student>`` as display name.
+
+        :return: list of ``(id, display name)`` pairs
+        :rtype: list
+        """
+        result = []
+        for record in self:
+            name = "%s - %s" % (
+                record.session_id.display_name or "/",
+                record.student_id.name or "/",
+            )
+            result.append((record.id, name))
+        return result
+
+    @api.model
+    def _name_search(
+        self, name, args=None, operator="ilike", limit=100, name_get_uid=None
+    ):
+        """Search attendance lines from a Many2one by student or offering.
+
+        :param name: text typed by the user
+        :param args: extra search domain
+        :param operator: comparison operator applied to ``name``
+        :param limit: maximum number of records returned
+        :param name_get_uid: user used for the access rights check
+        :return: ids of the matching records
+        """
+        if not name or operator in expression.NEGATIVE_TERM_OPERATORS:
+            return super()._name_search(
+                name,
+                args=args,
+                operator=operator,
+                limit=limit,
+                name_get_uid=name_get_uid,
+            )
+        domain = [
+            "|",
+            ("student_id.name", operator, name),
+            ("session_id.offering_id.name", operator, name),
+        ]
+        return self._search(
+            expression.AND([domain, args or []]),
+            limit=limit,
+            access_rights_uid=name_get_uid,
+        )
 
     @api.constrains("session_id", "participant_id")
     def _check_participant_uniq(self):
