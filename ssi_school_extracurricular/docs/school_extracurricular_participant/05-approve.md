@@ -3,7 +3,7 @@
 > **Module:** `ssi_school_extracurricular`\
 > **Model:** `school_extracurricular_participant`\
 > **Menu:** School > Extracurricular > Extracurricular Participants\
-> **Actor:** user in group `Extracurricular Participant - Officer`\
+> **Actor:** user in group `Extracurricular Participant - Validator`\
 > **State:** `confirm` → `open`\
 > **Requires:** `04-confirm`
 
@@ -15,17 +15,17 @@
   Mode is 'Charged to Enrollment' but no Allocation line is set"_ error otherwise, and
   the record stays **Waiting for Approval**. When Billing Mode is **Separate Invoice**
   or **Free of Charge**, no Allocation line is required.
-- **Record:** None of the Allocation lines' Payment Term may already be in Invoiced or
-  Paid state — Approve fails with a payment-term-state error otherwise, and the record
-  stays **Waiting for Approval**.
+- **Record:** None of the Allocation lines still to be billed may point to a Payment
+  Term in Invoiced, Paid, Voided, or Cancelled state — Approve fails with a
+  payment-term-state error otherwise, and the record stays **Waiting for Approval**.
 - **Record:** The Offering's **Maximum Quota** (if greater than 0) must not already be
   reached by other participants in **Open** status on the same Offering — Approve fails
   with a quota error otherwise.
 - **Config:** An active `policy.template` grants `approve_ok` to the actor's group.
 - **Access:** User is registered as an approver on the pending approval level. The
-  approval template for this model has a single level (Officer group), so any user in
+  approval template for this model has a single level (Validator group), so any user in
   that group may approve.
-- **Access:** User is in group `Extracurricular Participant - Officer`.
+- **Access:** User is in group `Extracurricular Participant - Validator`.
 
 ## Flow
 

@@ -3,7 +3,7 @@
 > **Module:** `ssi_school_extracurricular`\
 > **Model:** `school_extracurricular_participant`\
 > **Menu:** School > Extracurricular > Extracurricular Participants\
-> **Actor:** user in group `Extracurricular Participant - Officer`\
+> **Actor:** user in group `Extracurricular Participant - Validator`\
 > **Requires:** `04-confirm`
 
 ## Pre-Condition
@@ -17,7 +17,7 @@
 - **Config:** An active `approval.template` for this model now matches this record, with
   an approver group configured for its approval level, so the process can be rebuilt
   once restarted.
-- **Access:** User is in group `Extracurricular Participant - Officer`.
+- **Access:** User is in group `Extracurricular Participant - Validator`.
 
 ## Flow
 

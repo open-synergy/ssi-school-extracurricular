@@ -5,6 +5,8 @@
 from odoo import _, api, fields, models
 from odoo.exceptions import ValidationError
 
+REJECTED_TERM_STATES = ("invoiced", "paid", "voided", "cancelled")
+
 
 class SchoolExtracurricularParticipantAllocation(models.Model):
     """Represents one payment term a participant's fee is pinned to.
@@ -139,20 +141,20 @@ Enrollment
 
     @api.constrains("payment_term_id")
     def _check_payment_term_not_invoiced(self):
-        """Validate that the payment term is not invoiced or paid.
+        """Validate that the payment term can still be billed.
 
-        Rejects an allocation whose ``payment_term_id.state`` is
-        ``invoiced`` or ``paid``; a record without a payment term
+        Rejects an allocation whose ``payment_term_id.state`` is one of
+        ``REJECTED_TERM_STATES``; a record without a payment term
         passes.
 
         :raises ValidationError: when the payment term is already
-            invoiced or paid
+            invoiced, paid, voided or cancelled
         :return: None
         """
         for record in self:
-            if record.payment_term_id and record.payment_term_id.state in (
-                "invoiced",
-                "paid",
+            if (
+                record.payment_term_id
+                and record.payment_term_id.state in REJECTED_TERM_STATES
             ):
                 error_message = (
                     _(
@@ -160,7 +162,7 @@ Enrollment
 Context: Set extracurricular participant allocation
 Database ID: %s
 Problem: Payment term '%s' is already %s
-Solution: Select a Payment Term that has not been invoiced or paid yet
+Solution: Select a Payment Term that is not invoiced, paid, voided or cancelled
 """
                     )
                     % (

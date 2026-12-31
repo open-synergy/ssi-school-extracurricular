@@ -27,14 +27,16 @@
      empty when the Offering is not divided into Groups.
    - **Student** _(required)_: The student joining this extracurricular offering.
    - **Enrollment** _(required)_: The student's enrollment for the same academic term as
-     the selected Offering.
+     the selected Offering. When the Offering's Extracurricular lists **Allowed
+     Grades**, the Enrollment's grade must be one of them.
    - **Join Date** _(required)_: The date this student joined. Defaults to today.
    - On the **Billing** tab: **Billing Mode**, **Product**, **Quantity**, and **Price
      Unit** are pre-filled from the selected Offering when Offering is chosen, but may
      be changed.
    - When **Billing Mode** is **Charged to Enrollment**, add at least one line under
-     **Allocation** (page **Billing**), pointing to an enrollment payment term. This is
-     required before the participant can later be opened — see `05-approve`.
+     **Allocation** (page **Billing**), pointing to an enrollment payment term that is
+     not Invoiced, Paid, Voided, or Cancelled. This is required before the participant
+     can later be opened — see `05-approve`.
    - When **Billing Mode** is **Separate Invoice**, the participant's own **Standalone
      Payment Term** lines (page **Standalone Payment Term**) may be added instead.
 4. Click **Save**.

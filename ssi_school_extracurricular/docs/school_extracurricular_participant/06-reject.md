@@ -3,7 +3,7 @@
 > **Module:** `ssi_school_extracurricular`\
 > **Model:** `school_extracurricular_participant`\
 > **Menu:** School > Extracurricular > Extracurricular Participants\
-> **Actor:** user in group `Extracurricular Participant - Officer`\
+> **Actor:** user in group `Extracurricular Participant - Validator`\
 > **State:** `confirm` → `reject`\
 > **Requires:** `04-confirm`
 
@@ -12,7 +12,7 @@
 - **Record:** Status is **Waiting for Approval**.
 - **Config:** An active `policy.template` grants `reject_ok` to the actor's group.
 - **Access:** User is registered as an approver on the pending approval level.
-- **Access:** User is in group `Extracurricular Participant - Officer`.
+- **Access:** User is in group `Extracurricular Participant - Validator`.
 
 ## Flow
 

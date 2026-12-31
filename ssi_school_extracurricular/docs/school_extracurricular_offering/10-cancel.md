@@ -3,7 +3,7 @@
 > **Module:** `ssi_school_extracurricular`\
 > **Model:** `school_extracurricular_offering`\
 > **Menu:** School > Extracurricular > Extracurricular Offerings\
-> **Actor:** user in group `Extracurricular Offering - Officer`\
+> **Actor:** user in group `Extracurricular Offering - Validator`\
 > **State:** `draft` | `confirm` | `open` → `cancel`\
 > **Requires:** `01-create`
 
@@ -12,7 +12,7 @@
 - **Record:** Status is **Draft**, **Waiting for Approval**, or **Open**.
 - **Config:** An active `policy.template` grants `cancel_ok` for that state to the
   actor's group.
-- **Access:** User is in group `Extracurricular Offering - Officer`.
+- **Access:** User is in group `Extracurricular Offering - Validator`.
 
 ## Flow
 

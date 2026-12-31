@@ -26,7 +26,7 @@
     <field name="approver_selection_method">use_group</field>
     <field
             name="approver_group_ids"
-            eval="[(6,0,[ref('school_extracurricular_participant_officer_group')])]"
+            eval="[(6,0,[ref('school_extracurricular_participant_manager_group')])]"
         />
 </record>
 </odoo>

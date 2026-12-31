@@ -367,6 +367,10 @@ scenarios:
         values:
           predicate: "very_good"
           note: "Excellent progress this term"
+
+      - step: "Assert predicate and note of participant_a_do"
+        action: "assert"
+        target: "participant_a_do"
         asserts:
           predicate:
             type: "value"
@@ -442,6 +446,10 @@ scenarios:
         values:
           predicate: "fair"
           note: "Needs more practice"
+
+      - step: "Assert predicate of participant_b_do"
+        action: "assert"
+        target: "participant_b_do"
         asserts:
           predicate:
             type: "value"

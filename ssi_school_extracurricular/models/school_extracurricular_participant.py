@@ -9,6 +9,8 @@ from odoo.exceptions import UserError, ValidationError
 
 from odoo.addons.ssi_decorator import ssi_decorator
 
+from .school_extracurricular_participant_allocation import REJECTED_TERM_STATES
+
 
 class SchoolExtracurricularParticipant(models.Model):
     """Represents one student joining one term's extracurricular offering.
@@ -29,6 +31,7 @@ class SchoolExtracurricularParticipant(models.Model):
 
     _name = "school_extracurricular_participant"
     _inherit = [
+        "mixin.transaction_terminate",
         "mixin.transaction_cancel",
         "mixin.transaction_done",
         "mixin.transaction_open",
@@ -55,6 +58,7 @@ class SchoolExtracurricularParticipant(models.Model):
         "restart_approval_ok",
         "done_ok",
         "cancel_ok",
+        "terminate_ok",
         "restart_ok",
         "manual_number_ok",
     ]
@@ -63,6 +67,7 @@ class SchoolExtracurricularParticipant(models.Model):
         "action_approve_approval",
         "action_reject_approval",
         "%(ssi_transaction_cancel_mixin.base_select_cancel_reason_action)d",
+        "%(ssi_transaction_terminate_mixin.base_select_terminate_reason_action)d",
         "action_done",
         "action_restart",
     ]
@@ -75,6 +80,7 @@ class SchoolExtracurricularParticipant(models.Model):
         "dom_open",
         "dom_done",
         "dom_cancel",
+        "dom_terminate",
     ]
 
     # Sequence attribute
@@ -239,10 +245,16 @@ class SchoolExtracurricularParticipant(models.Model):
             "draft": [
                 ("readonly", False),
             ],
+            "open": [
+                ("readonly", False),
+            ],
         },
         help=(
             "The date this student stopped participating, if "
-            "applicable. Left empty while the student is still active."
+            "applicable. Left empty while the student is still active. "
+            "Also used as the cutoff date for Terminate: addendum fee "
+            "lines billed after this date are removed when the "
+            "participant is terminated."
         ),
     )
     predicate = fields.Selection(
@@ -588,6 +600,53 @@ Offering
                 )
                 raise ValidationError(error_message)
 
+    @api.constrains("enrollment_id", "offering_id")
+    def _check_allowed_grade(self):
+        """Reject a participant whose grade may not join the activity.
+
+        :raises ValidationError: when the condition method returns
+            False
+        :return: None
+        """
+        for record in self.sudo():
+            if not record._check_allowed_grade_condition():
+                error_message = (
+                    _(
+                        """
+Context: Set extracurricular participant enrollment
+Database ID: %s
+Problem: Grade '%s' is not allowed to join Extracurricular '%s'
+Solution: Select an Enrollment of an allowed grade, or add the grade
+to the Allowed Grades of the Extracurricular
+"""
+                    )
+                    % (
+                        record.id,
+                        record.enrollment_id.grade_id.name or "-",
+                        record.offering_id.extracurricular_id.name,
+                    )
+                )
+                raise ValidationError(error_message)
+
+    def _check_allowed_grade_condition(self):
+        """Tell whether the enrollment grade may join the activity.
+
+        Extension point: override to relax or tighten the rule
+        without touching the error message. A record without an
+        Enrollment or Offering yet, or an Extracurricular without
+        Allowed Grades, is always valid.
+
+        :return: True when valid; never raises
+        :rtype: bool
+        """
+        self.ensure_one()
+        if not self.enrollment_id or not self.offering_id:
+            return True
+        allowed = self.offering_id.extracurricular_id.allowed_grade_ids
+        if not allowed:
+            return True
+        return self.enrollment_id.grade_id in allowed
+
     @api.constrains("group_id", "offering_id")
     def _check_group_offering_match(self):
         """Reject a participant whose Group belongs to another Offering.
@@ -800,25 +859,30 @@ payment term before opening
 
     @ssi_decorator.pre_open_check()
     def _25_check_allocation_term_state(self):
-        """Block opening this participant if an allocated term billed.
+        """Block opening this participant if a term cannot be billed.
 
         Runs after the allocation-required check. When
         ``billing_mode`` is ``enrollment``, rejects opening if any
-        ``allocation_ids.payment_term_id`` has already become
-        ``invoiced`` or ``paid`` since the allocation was created --
+        ``allocation_ids.payment_term_id`` has moved to one of
+        ``REJECTED_TERM_STATES`` since the allocation was created --
         a state change the create/write-time constraint on the
-        allocation cannot catch. Other billing modes are not
-        affected.
+        allocation cannot catch. Allocations that already carry an
+        ``extra_detail_id`` are not billed again (see
+        ``_10_create_extra_detail``), so they are skipped: a
+        Terminated participant can be re-opened although the fee
+        lines that survived termination are invoiced. Other billing
+        modes are not affected.
 
         :raises UserError: when an allocated payment term is already
-            invoiced or paid
+            invoiced, paid, voided or cancelled
         :return: None
         """
         self.ensure_one()
         if self.billing_mode != "enrollment":
             return
         billed_allocations = self.allocation_ids.filtered(
-            lambda allocation: allocation.payment_term_id.state in ("invoiced", "paid")
+            lambda allocation: not allocation.extra_detail_id
+            and allocation.payment_term_id.state in REJECTED_TERM_STATES
         )
         if billed_allocations:
             payment_term = billed_allocations[0].payment_term_id
@@ -842,14 +906,18 @@ Payment Term before opening
 
     @ssi_decorator.post_open_action()
     def _10_create_extra_detail(self):
-        """Create one addendum fee line per allocation.
+        """Create one addendum fee line per allocation not yet billed.
 
-        Post-open hook: for every ``allocation_ids`` line, creates a
+        Post-open hook: for every ``allocation_ids`` line whose
+        ``extra_detail_id`` is still empty, creates a
         ``school_enrollment_payment_term_extra_detail`` on the
         allocated payment term mirroring the allocation's product line
         values -- including ``final_usage_id``/``final_account_id`` --
         and writes the created line back onto ``extra_detail_id`` for
-        traceability.
+        traceability. Allocations that already carry an
+        ``extra_detail_id`` are skipped, so re-opening a Terminated
+        participant through Restart does not duplicate the addendum
+        lines that survived termination.
 
         :return: None
         """
@@ -857,7 +925,9 @@ Payment Term before opening
         Detail = self.env[  # pylint: disable=invalid-name
             "school_enrollment_payment_term_extra_detail"
         ]
-        for allocation in self.allocation_ids:
+        for allocation in self.allocation_ids.filtered(
+            lambda line: not line.extra_detail_id
+        ):
             aa = (  # pylint: disable=invalid-name,consider-using-ternary
                 allocation.analytic_account_id
                 and allocation.analytic_account_id.id
@@ -880,6 +950,38 @@ Payment Term before opening
                 }
             )
             allocation.write({"extra_detail_id": detail.id})
+
+    @ssi_decorator.pre_cancel_check()
+    def _10_check_invoiced_extra_detail(self):
+        """Reject cancelling once any addendum fee line is invoiced.
+
+        Pre-cancel hook: raises when any ``allocation_ids`` line has an
+        ``extra_detail_id`` whose ``customer_invoice_line_id`` is set --
+        Cancel would otherwise delete a fee line the customer has
+        already been billed for. Terminate is the correct action once
+        billing has started.
+
+        :raises UserError: when an addendum fee line is invoiced
+        :return: None
+        """
+        self.ensure_one()
+        invoiced = self.allocation_ids.extra_detail_id.filtered(
+            "customer_invoice_line_id"
+        )
+        if invoiced:
+            error_message = (
+                _(
+                    """
+Context: Cancel extracurricular participant
+Database ID: %(id)s
+Problem: An addendum fee line on the payment term is already invoiced
+Solution: Use Terminate instead, so only the not-yet-invoiced fee
+lines after the Leave Date are removed
+"""
+                )
+                % {"id": self.id}
+            )
+            raise UserError(error_message)
 
     @ssi_decorator.post_cancel_action()
     def _10_remove_extra_detail(self):
@@ -914,6 +1016,70 @@ it can no longer be cancelled through this document
             raise UserError(error_message)
         extra_details.unlink()
 
+    @ssi_decorator.pre_terminate_check()
+    def _10_check_date_leave(self):
+        """Reject terminating without a valid Leave Date.
+
+        Pre-terminate hook: raises when ``date_leave`` is empty or is
+        earlier than ``date_join`` -- Terminate uses ``date_leave`` as
+        the cutoff for which addendum fee lines survive, so it must be
+        set and cannot predate the day the student joined.
+
+        :raises UserError: when ``date_leave`` is missing or invalid
+        :return: None
+        """
+        self.ensure_one()
+        if not self.date_leave or self.date_leave < self.date_join:
+            error_message = (
+                _(
+                    """
+Context: Terminate extracurricular participant
+Database ID: %(id)s
+Problem: Leave Date is empty or earlier than Join Date
+Solution: Fill in a Leave Date on or after the Join Date before
+terminating
+"""
+                )
+                % {"id": self.id}
+            )
+            raise UserError(error_message)
+
+    @ssi_decorator.post_terminate_action()
+    def _10_remove_unbilled_extra_detail(self):
+        """Remove addendum fee lines not yet billed after the Leave Date.
+
+        Post-terminate hook: only applies when ``billing_mode`` is
+        ``enrollment`` -- other billing modes never created addendum
+        fee lines, so Terminate on them only changes the state.
+        Candidates are the ``allocation_ids.extra_detail_id`` lines
+        that are all of: not yet linked to a
+        ``customer_invoice_line_id``, on a payment term still
+        ``uninvoiced``, and whose term has no ``date_invoice`` or one
+        later than ``date_leave``. They are deleted with
+        ``bypass_addendum_lock`` in the context -- ``locked`` does not
+        exclude a candidate, since it only marks that the enrollment
+        has been opened, not that the fee has been billed. Lines
+        outside the candidate set, including already-invoiced ones,
+        are left untouched. ``allocation_ids`` themselves are kept
+        (``extra_detail_id`` empties itself via ``ondelete="set
+        null"``), so a later Restart back to Open can recreate the fee
+        line if the student rejoins.
+
+        :return: None
+        """
+        self.ensure_one()
+        if self.billing_mode != "enrollment":
+            return
+        candidates = self.allocation_ids.extra_detail_id.filtered(
+            lambda detail: not detail.customer_invoice_line_id
+            and detail.term_id.state == "uninvoiced"
+            and (
+                not detail.term_id.date_invoice
+                or detail.term_id.date_invoice > self.date_leave
+            )
+        )
+        candidates.with_context(bypass_addendum_lock=True).unlink()
+
     @api.model
     def _get_policy_field(self):
         """Return the list of policy boolean fields for this model.
@@ -933,6 +1099,7 @@ it can no longer be cancelled through this document
             "open_ok",
             "done_ok",
             "cancel_ok",
+            "terminate_ok",
             "reject_ok",
             "restart_ok",
             "restart_approval_ok",

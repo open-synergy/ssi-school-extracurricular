@@ -905,3 +905,863 @@ scenarios:
         expect_error:
           type: "UserError"
           message_contains: "no invoiceable detail line"
+
+  - name: "Adding an addendum line to a fully voided term makes it uninvoiced again"
+    steps:
+      - step: "Setup - get sale journal"
+        action: "search"
+        model: "account.journal"
+        domain: [["type", "=", "sale"]]
+        save_as: "journal_c1"
+        limit: 1
+
+      - step: "Setup - get revenue account type"
+        action: "ref"
+        xml_id: "account.data_account_type_revenue"
+        save_as: "revenue_type_c1"
+
+      - step: "Setup - get receivable account type"
+        action: "ref"
+        xml_id: "account.data_account_type_receivable"
+        save_as: "receivable_type_c1"
+
+      - step: "Setup - create income account"
+        action: "create"
+        model: "account.account"
+        save_as: "income_account_c1"
+        values:
+          name: "Voided Billing Income C1"
+          code: "EXTV-C1-INC"
+          user_type_id: "REC: revenue_type_c1.id"
+
+      - step: "Setup - create receivable account"
+        action: "create"
+        model: "account.account"
+        save_as: "receivable_account_c1"
+        values:
+          name: "Voided Billing Receivable C1"
+          code: "EXTV-C1-REC"
+          user_type_id: "REC: receivable_type_c1.id"
+          reconcile: true
+
+      - step: "Setup - create customer invoice type"
+        action: "create"
+        model: "customer_invoice_type"
+        save_as: "ci_type_c1"
+        values:
+          name: "Customer Invoice Type Voided C1"
+          code: "EXTV-C1-CIT"
+          journal_id: "REC: journal_c1.id"
+          receivable_account_id: "REC: receivable_account_c1.id"
+
+      - step: "Setup - create grade type"
+        action: "create"
+        model: "school_grade_type"
+        save_as: "grade_type_c1"
+        values:
+          name: "Grade Type Voided C1"
+          code: "EXTV-GT-C1"
+
+      - step: "Setup - create school"
+        action: "create"
+        model: "school"
+        save_as: "school_c1"
+        values:
+          name: "School Voided C1"
+          code: "EXTV-SCH-C1"
+          grade_type_id: "REC: grade_type_c1.id"
+
+      - step: "Setup - create category"
+        action: "create"
+        model: "school_extracurricular_category"
+        save_as: "category_c1"
+        values:
+          name: "Category Voided C1"
+          code: "EXTV-CAT-C1"
+
+      - step: "Setup - create extracurricular"
+        action: "create"
+        model: "school_extracurricular"
+        save_as: "extracurricular_c1"
+        values:
+          name: "Futsal Club Voided C1"
+          code: "EXTV-EXT-C1"
+          category_id: "REC: category_c1.id"
+          school_id: "REC: school_c1.id"
+
+      - step: "Setup - create academic year"
+        action: "create"
+        model: "school_academic_year"
+        save_as: "academic_year_c1"
+        values:
+          name: "AY Voided C1"
+          code: "EXTV-AY-C1"
+          date_start: 2026-07-01
+          date_end: 2027-06-30
+
+      - step: "Setup - create academic term"
+        action: "create"
+        model: "school_academic_term"
+        save_as: "academic_term_c1"
+        values:
+          name: "Term Voided C1"
+          code: "EXTV-TERM-C1"
+          date_start: 2026-07-01
+          date_end: 2026-12-31
+          year_id: "REC: academic_year_c1.id"
+          enrollment_state: "open"
+
+      - step: "Setup - create employee for teacher"
+        action: "create"
+        model: "hr.employee"
+        save_as: "employee_c1"
+        values:
+          name: "Teacher Employee Voided C1"
+
+      - step: "Setup - create teacher"
+        action: "create"
+        model: "school_teacher"
+        save_as: "teacher_c1"
+        values:
+          name: "Teacher Voided C1"
+          code: "EXTV-TCH-C1"
+          employee_id: "REC: employee_c1.id"
+
+      - step: "Setup - create offering product"
+        action: "create"
+        model: "product.product"
+        save_as: "product_offering_c1"
+        values:
+          name: "Extracurricular Fee Voided C1"
+
+      - step: "Setup - create offering"
+        action: "create"
+        model: "school_extracurricular_offering"
+        save_as: "offering_c1"
+        values:
+          extracurricular_id: "REC: extracurricular_c1.id"
+          academic_year_id: "REC: academic_year_c1.id"
+          academic_term_id: "REC: academic_term_c1.id"
+          teacher_id: "REC: teacher_c1.id"
+          date_start: 2026-07-01
+          date_end: 2026-12-31
+          product_id: "REC: product_offering_c1.id"
+          price_unit: 500000.0
+
+      - step: "Setup - create grade"
+        action: "create"
+        model: "school_grade"
+        save_as: "grade_c1"
+        values:
+          name: "Grade Voided C1"
+          code: "EXTV-GR-C1"
+          type_id: "REC: grade_type_c1.id"
+
+      - step: "Setup - create grade class"
+        action: "create"
+        model: "school_grade_class"
+        save_as: "grade_class_c1"
+        values:
+          name: "Grade Class Voided C1"
+          code: "EXTV-GC-C1"
+          school_id: "REC: school_c1.id"
+          grade_id: "REC: grade_c1.id"
+
+      - step: "Setup - create student contact"
+        action: "create"
+        model: "res.partner"
+        save_as: "contact_c1"
+        values:
+          name: "Student Contact Voided C1"
+
+      - step: "Setup - create student"
+        action: "create"
+        model: "school_student"
+        save_as: "student_c1"
+        values:
+          name: "Student Voided C1"
+          code: "EXTV-ST-C1"
+          contact_id: "REC: contact_c1.id"
+          school_id: "REC: school_c1.id"
+
+      - step: "Setup - create enrollment"
+        action: "create"
+        model: "school_enrollment"
+        save_as: "enrollment_c1"
+        values:
+          academic_year_id: "REC: academic_year_c1.id"
+          academic_term_id: "REC: academic_term_c1.id"
+          school_id: "REC: school_c1.id"
+          grade_id: "REC: grade_c1.id"
+          grade_class_id: "REC: grade_class_c1.id"
+          student_id: "REC: student_c1.id"
+          currency_id: "REC: company.currency_id.id"
+          receivable_journal_id: "REC: journal_c1.id"
+          receivable_account_id: "REC: receivable_account_c1.id"
+          customer_invoice_type_id: "REC: ci_type_c1.id"
+          auto_confirm_customer_invoice: false
+
+      - step: "Setup - create payment term"
+        action: "create"
+        model: "school_enrollment_payment_term"
+        save_as: "term_c1"
+        values:
+          enrollment_id: "REC: enrollment_c1.id"
+          name: "Term Voided C1"
+          date_invoice: 2026-07-05
+          date_due: 2026-07-20
+
+      - step:
+          "Create the only regular detail line, voided at creation (its amount already
+          moved to another term)"
+        action: "create"
+        model: "school_enrollment_payment_term_detail"
+        save_as: "detail_c1_voided"
+        values:
+          term_id: "REC: term_c1.id"
+          product_id: "REC: product_offering_c1.id"
+          name: "Registration Fee Voided C1 Moved"
+          account_id: "REC: income_account_c1.id"
+          uom_quantity: 1.0
+          price_unit: 1000000.0
+          voided: true
+
+      - step: "Create participant billed to enrollment"
+        action: "create"
+        model: "school_extracurricular_participant"
+        save_as: "participant_c1"
+        values:
+          offering_id: "REC: offering_c1.id"
+          student_id: "REC: student_c1.id"
+          enrollment_id: "REC: enrollment_c1.id"
+          billing_mode: "enrollment"
+          product_id: "REC: product_offering_c1.id"
+          uom_quantity: 1.0
+          price_unit: 500000.0
+
+      - step: "Confirm the enrollment"
+        action: "call"
+        target: "enrollment_c1"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve the enrollment"
+        action: "call"
+        target: "enrollment_c1"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "Assert the term is fully voided"
+        action: "assert"
+        target: "term_c1"
+        asserts:
+          state:
+            type: "value"
+            expected: "voided"
+
+      - step: "Add an addendum line to the fully voided term"
+        action: "create"
+        model: "school_enrollment_payment_term_extra_detail"
+        save_as: "extra_c1"
+        values:
+          term_id: "REC: term_c1.id"
+          participant_id: "REC: participant_c1.id"
+          product_id: "REC: product_offering_c1.id"
+          name: "Addendum Fee Voided C1"
+          account_id: "REC: income_account_c1.id"
+          uom_quantity: 1.0
+          price_unit: 500000.0
+
+      - step: "Assert the term is billable again and totals the addendum line"
+        action: "assert"
+        target: "term_c1"
+        asserts:
+          state:
+            type: "value"
+            expected: "uninvoiced"
+          amount_total:
+            type: "value"
+            expected: 500000.0
+
+  - name: "An allocation to a voided payment term is rejected"
+    steps:
+      - step: "Setup - get sale journal"
+        action: "search"
+        model: "account.journal"
+        domain: [["type", "=", "sale"]]
+        save_as: "journal_c2"
+        limit: 1
+
+      - step: "Setup - get revenue account type"
+        action: "ref"
+        xml_id: "account.data_account_type_revenue"
+        save_as: "revenue_type_c2"
+
+      - step: "Setup - get receivable account type"
+        action: "ref"
+        xml_id: "account.data_account_type_receivable"
+        save_as: "receivable_type_c2"
+
+      - step: "Setup - create income account"
+        action: "create"
+        model: "account.account"
+        save_as: "income_account_c2"
+        values:
+          name: "Voided Billing Income C2"
+          code: "EXTV-C2-INC"
+          user_type_id: "REC: revenue_type_c2.id"
+
+      - step: "Setup - create receivable account"
+        action: "create"
+        model: "account.account"
+        save_as: "receivable_account_c2"
+        values:
+          name: "Voided Billing Receivable C2"
+          code: "EXTV-C2-REC"
+          user_type_id: "REC: receivable_type_c2.id"
+          reconcile: true
+
+      - step: "Setup - create customer invoice type"
+        action: "create"
+        model: "customer_invoice_type"
+        save_as: "ci_type_c2"
+        values:
+          name: "Customer Invoice Type Voided C2"
+          code: "EXTV-C2-CIT"
+          journal_id: "REC: journal_c2.id"
+          receivable_account_id: "REC: receivable_account_c2.id"
+
+      - step: "Setup - create grade type"
+        action: "create"
+        model: "school_grade_type"
+        save_as: "grade_type_c2"
+        values:
+          name: "Grade Type Voided C2"
+          code: "EXTV-GT-C2"
+
+      - step: "Setup - create school"
+        action: "create"
+        model: "school"
+        save_as: "school_c2"
+        values:
+          name: "School Voided C2"
+          code: "EXTV-SCH-C2"
+          grade_type_id: "REC: grade_type_c2.id"
+
+      - step: "Setup - create category"
+        action: "create"
+        model: "school_extracurricular_category"
+        save_as: "category_c2"
+        values:
+          name: "Category Voided C2"
+          code: "EXTV-CAT-C2"
+
+      - step: "Setup - create extracurricular"
+        action: "create"
+        model: "school_extracurricular"
+        save_as: "extracurricular_c2"
+        values:
+          name: "Futsal Club Voided C2"
+          code: "EXTV-EXT-C2"
+          category_id: "REC: category_c2.id"
+          school_id: "REC: school_c2.id"
+
+      - step: "Setup - create academic year"
+        action: "create"
+        model: "school_academic_year"
+        save_as: "academic_year_c2"
+        values:
+          name: "AY Voided C2"
+          code: "EXTV-AY-C2"
+          date_start: 2026-07-01
+          date_end: 2027-06-30
+
+      - step: "Setup - create academic term"
+        action: "create"
+        model: "school_academic_term"
+        save_as: "academic_term_c2"
+        values:
+          name: "Term Voided C2"
+          code: "EXTV-TERM-C2"
+          date_start: 2026-07-01
+          date_end: 2026-12-31
+          year_id: "REC: academic_year_c2.id"
+          enrollment_state: "open"
+
+      - step: "Setup - create employee for teacher"
+        action: "create"
+        model: "hr.employee"
+        save_as: "employee_c2"
+        values:
+          name: "Teacher Employee Voided C2"
+
+      - step: "Setup - create teacher"
+        action: "create"
+        model: "school_teacher"
+        save_as: "teacher_c2"
+        values:
+          name: "Teacher Voided C2"
+          code: "EXTV-TCH-C2"
+          employee_id: "REC: employee_c2.id"
+
+      - step: "Setup - create offering product"
+        action: "create"
+        model: "product.product"
+        save_as: "product_offering_c2"
+        values:
+          name: "Extracurricular Fee Voided C2"
+
+      - step: "Setup - create offering"
+        action: "create"
+        model: "school_extracurricular_offering"
+        save_as: "offering_c2"
+        values:
+          extracurricular_id: "REC: extracurricular_c2.id"
+          academic_year_id: "REC: academic_year_c2.id"
+          academic_term_id: "REC: academic_term_c2.id"
+          teacher_id: "REC: teacher_c2.id"
+          date_start: 2026-07-01
+          date_end: 2026-12-31
+          product_id: "REC: product_offering_c2.id"
+          price_unit: 500000.0
+
+      - step: "Setup - create grade"
+        action: "create"
+        model: "school_grade"
+        save_as: "grade_c2"
+        values:
+          name: "Grade Voided C2"
+          code: "EXTV-GR-C2"
+          type_id: "REC: grade_type_c2.id"
+
+      - step: "Setup - create grade class"
+        action: "create"
+        model: "school_grade_class"
+        save_as: "grade_class_c2"
+        values:
+          name: "Grade Class Voided C2"
+          code: "EXTV-GC-C2"
+          school_id: "REC: school_c2.id"
+          grade_id: "REC: grade_c2.id"
+
+      - step: "Setup - create student contact"
+        action: "create"
+        model: "res.partner"
+        save_as: "contact_c2"
+        values:
+          name: "Student Contact Voided C2"
+
+      - step: "Setup - create student"
+        action: "create"
+        model: "school_student"
+        save_as: "student_c2"
+        values:
+          name: "Student Voided C2"
+          code: "EXTV-ST-C2"
+          contact_id: "REC: contact_c2.id"
+          school_id: "REC: school_c2.id"
+
+      - step: "Setup - create enrollment"
+        action: "create"
+        model: "school_enrollment"
+        save_as: "enrollment_c2"
+        values:
+          academic_year_id: "REC: academic_year_c2.id"
+          academic_term_id: "REC: academic_term_c2.id"
+          school_id: "REC: school_c2.id"
+          grade_id: "REC: grade_c2.id"
+          grade_class_id: "REC: grade_class_c2.id"
+          student_id: "REC: student_c2.id"
+          currency_id: "REC: company.currency_id.id"
+          receivable_journal_id: "REC: journal_c2.id"
+          receivable_account_id: "REC: receivable_account_c2.id"
+          customer_invoice_type_id: "REC: ci_type_c2.id"
+          auto_confirm_customer_invoice: false
+
+      - step: "Setup - create payment term"
+        action: "create"
+        model: "school_enrollment_payment_term"
+        save_as: "term_c2"
+        values:
+          enrollment_id: "REC: enrollment_c2.id"
+          name: "Term Voided C2"
+          date_invoice: 2026-07-05
+          date_due: 2026-07-20
+
+      - step:
+          "Create the only regular detail line, voided at creation (its amount already
+          moved to another term)"
+        action: "create"
+        model: "school_enrollment_payment_term_detail"
+        save_as: "detail_c2_voided"
+        values:
+          term_id: "REC: term_c2.id"
+          product_id: "REC: product_offering_c2.id"
+          name: "Registration Fee Voided C2 Moved"
+          account_id: "REC: income_account_c2.id"
+          uom_quantity: 1.0
+          price_unit: 1000000.0
+          voided: true
+
+      - step: "Create participant billed to enrollment"
+        action: "create"
+        model: "school_extracurricular_participant"
+        save_as: "participant_c2"
+        values:
+          offering_id: "REC: offering_c2.id"
+          student_id: "REC: student_c2.id"
+          enrollment_id: "REC: enrollment_c2.id"
+          billing_mode: "enrollment"
+          product_id: "REC: product_offering_c2.id"
+          uom_quantity: 1.0
+          price_unit: 500000.0
+
+      - step: "Confirm the enrollment"
+        action: "call"
+        target: "enrollment_c2"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve the enrollment"
+        action: "call"
+        target: "enrollment_c2"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "Assert the term is fully voided"
+        action: "assert"
+        target: "term_c2"
+        asserts:
+          state:
+            type: "value"
+            expected: "voided"
+
+      - step: "Negative - allocation to a voided payment term is rejected"
+        action: "create"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "already voided"
+        model: "school_extracurricular_participant_allocation"
+        values:
+          participant_id: "REC: participant_c2.id"
+          payment_term_id: "REC: term_c2.id"
+          product_id: "REC: product_offering_c2.id"
+          name: "Extracurricular Fee Voided C2"
+          account_id: "REC: income_account_c2.id"
+          uom_quantity: 1.0
+          price_unit: 500000.0
+
+  - name: "Opening is rejected when the allocated term became voided"
+    steps:
+      - step: "Setup - get sale journal"
+        action: "search"
+        model: "account.journal"
+        domain: [["type", "=", "sale"]]
+        save_as: "journal_c3"
+        limit: 1
+
+      - step: "Setup - get revenue account type"
+        action: "ref"
+        xml_id: "account.data_account_type_revenue"
+        save_as: "revenue_type_c3"
+
+      - step: "Setup - get receivable account type"
+        action: "ref"
+        xml_id: "account.data_account_type_receivable"
+        save_as: "receivable_type_c3"
+
+      - step: "Setup - create income account"
+        action: "create"
+        model: "account.account"
+        save_as: "income_account_c3"
+        values:
+          name: "Voided Billing Income C3"
+          code: "EXTV-C3-INC"
+          user_type_id: "REC: revenue_type_c3.id"
+
+      - step: "Setup - create receivable account"
+        action: "create"
+        model: "account.account"
+        save_as: "receivable_account_c3"
+        values:
+          name: "Voided Billing Receivable C3"
+          code: "EXTV-C3-REC"
+          user_type_id: "REC: receivable_type_c3.id"
+          reconcile: true
+
+      - step: "Setup - create customer invoice type"
+        action: "create"
+        model: "customer_invoice_type"
+        save_as: "ci_type_c3"
+        values:
+          name: "Customer Invoice Type Voided C3"
+          code: "EXTV-C3-CIT"
+          journal_id: "REC: journal_c3.id"
+          receivable_account_id: "REC: receivable_account_c3.id"
+
+      - step: "Setup - create grade type"
+        action: "create"
+        model: "school_grade_type"
+        save_as: "grade_type_c3"
+        values:
+          name: "Grade Type Voided C3"
+          code: "EXTV-GT-C3"
+
+      - step: "Setup - create school"
+        action: "create"
+        model: "school"
+        save_as: "school_c3"
+        values:
+          name: "School Voided C3"
+          code: "EXTV-SCH-C3"
+          grade_type_id: "REC: grade_type_c3.id"
+
+      - step: "Setup - create category"
+        action: "create"
+        model: "school_extracurricular_category"
+        save_as: "category_c3"
+        values:
+          name: "Category Voided C3"
+          code: "EXTV-CAT-C3"
+
+      - step: "Setup - create extracurricular"
+        action: "create"
+        model: "school_extracurricular"
+        save_as: "extracurricular_c3"
+        values:
+          name: "Futsal Club Voided C3"
+          code: "EXTV-EXT-C3"
+          category_id: "REC: category_c3.id"
+          school_id: "REC: school_c3.id"
+
+      - step: "Setup - create academic year"
+        action: "create"
+        model: "school_academic_year"
+        save_as: "academic_year_c3"
+        values:
+          name: "AY Voided C3"
+          code: "EXTV-AY-C3"
+          date_start: 2026-07-01
+          date_end: 2027-06-30
+
+      - step: "Setup - create academic term"
+        action: "create"
+        model: "school_academic_term"
+        save_as: "academic_term_c3"
+        values:
+          name: "Term Voided C3"
+          code: "EXTV-TERM-C3"
+          date_start: 2026-07-01
+          date_end: 2026-12-31
+          year_id: "REC: academic_year_c3.id"
+          enrollment_state: "open"
+
+      - step: "Setup - create employee for teacher"
+        action: "create"
+        model: "hr.employee"
+        save_as: "employee_c3"
+        values:
+          name: "Teacher Employee Voided C3"
+
+      - step: "Setup - create teacher"
+        action: "create"
+        model: "school_teacher"
+        save_as: "teacher_c3"
+        values:
+          name: "Teacher Voided C3"
+          code: "EXTV-TCH-C3"
+          employee_id: "REC: employee_c3.id"
+
+      - step: "Setup - create offering product"
+        action: "create"
+        model: "product.product"
+        save_as: "product_offering_c3"
+        values:
+          name: "Extracurricular Fee Voided C3"
+
+      - step: "Setup - create offering"
+        action: "create"
+        model: "school_extracurricular_offering"
+        save_as: "offering_c3"
+        values:
+          extracurricular_id: "REC: extracurricular_c3.id"
+          academic_year_id: "REC: academic_year_c3.id"
+          academic_term_id: "REC: academic_term_c3.id"
+          teacher_id: "REC: teacher_c3.id"
+          date_start: 2026-07-01
+          date_end: 2026-12-31
+          product_id: "REC: product_offering_c3.id"
+          price_unit: 500000.0
+
+      - step: "Setup - create grade"
+        action: "create"
+        model: "school_grade"
+        save_as: "grade_c3"
+        values:
+          name: "Grade Voided C3"
+          code: "EXTV-GR-C3"
+          type_id: "REC: grade_type_c3.id"
+
+      - step: "Setup - create grade class"
+        action: "create"
+        model: "school_grade_class"
+        save_as: "grade_class_c3"
+        values:
+          name: "Grade Class Voided C3"
+          code: "EXTV-GC-C3"
+          school_id: "REC: school_c3.id"
+          grade_id: "REC: grade_c3.id"
+
+      - step: "Setup - create student contact"
+        action: "create"
+        model: "res.partner"
+        save_as: "contact_c3"
+        values:
+          name: "Student Contact Voided C3"
+
+      - step: "Setup - create student"
+        action: "create"
+        model: "school_student"
+        save_as: "student_c3"
+        values:
+          name: "Student Voided C3"
+          code: "EXTV-ST-C3"
+          contact_id: "REC: contact_c3.id"
+          school_id: "REC: school_c3.id"
+
+      - step: "Setup - create enrollment"
+        action: "create"
+        model: "school_enrollment"
+        save_as: "enrollment_c3"
+        values:
+          academic_year_id: "REC: academic_year_c3.id"
+          academic_term_id: "REC: academic_term_c3.id"
+          school_id: "REC: school_c3.id"
+          grade_id: "REC: grade_c3.id"
+          grade_class_id: "REC: grade_class_c3.id"
+          student_id: "REC: student_c3.id"
+          currency_id: "REC: company.currency_id.id"
+          receivable_journal_id: "REC: journal_c3.id"
+          receivable_account_id: "REC: receivable_account_c3.id"
+          customer_invoice_type_id: "REC: ci_type_c3.id"
+          auto_confirm_customer_invoice: false
+
+      - step: "Setup - create payment term"
+        action: "create"
+        model: "school_enrollment_payment_term"
+        save_as: "term_c3"
+        values:
+          enrollment_id: "REC: enrollment_c3.id"
+          name: "Term Voided C3"
+          date_invoice: 2026-07-05
+          date_due: 2026-07-20
+
+      - step: "Create the only regular detail line"
+        action: "create"
+        model: "school_enrollment_payment_term_detail"
+        save_as: "detail_c3_voided"
+        values:
+          term_id: "REC: term_c3.id"
+          product_id: "REC: product_offering_c3.id"
+          name: "Registration Fee Voided C3 Moved"
+          account_id: "REC: income_account_c3.id"
+          uom_quantity: 1.0
+          price_unit: 1000000.0
+          voided: false
+
+      - step: "Create participant billed to enrollment"
+        action: "create"
+        model: "school_extracurricular_participant"
+        save_as: "participant_c3"
+        values:
+          offering_id: "REC: offering_c3.id"
+          student_id: "REC: student_c3.id"
+          enrollment_id: "REC: enrollment_c3.id"
+          billing_mode: "enrollment"
+          product_id: "REC: product_offering_c3.id"
+          uom_quantity: 1.0
+          price_unit: 500000.0
+
+      - step: "Confirm the enrollment"
+        action: "call"
+        target: "enrollment_c3"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve the enrollment"
+        action: "call"
+        target: "enrollment_c3"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "Create allocation covering the full addendum fee"
+        action: "create"
+        model: "school_extracurricular_participant_allocation"
+        save_as: "allocation_c3"
+        values:
+          participant_id: "REC: participant_c3.id"
+          payment_term_id: "REC: term_c3.id"
+          product_id: "REC: product_offering_c3.id"
+          name: "Extracurricular Fee Voided C3"
+          account_id: "REC: income_account_c3.id"
+          uom_quantity: 1.0
+          price_unit: 500000.0
+
+      - step: "Void the only regular detail line after the allocation"
+        action: "write"
+        target: "detail_c3_voided"
+        context:
+          bypass_addendum_lock: true
+        values:
+          voided: true
+
+      - step: "Assert the term is voided after the allocation"
+        action: "assert"
+        target: "term_c3"
+        asserts:
+          state:
+            type: "value"
+            expected: "voided"
+
+      - step: "Confirm participant"
+        action: "call"
+        target: "participant_c3"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Negative - opening is rejected since the allocated term is voided"
+        action: "call"
+        target: "participant_c3"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        expect_error:
+          type: "UserError"
+          message_contains: "already voided"

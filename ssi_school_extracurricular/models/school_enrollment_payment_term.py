@@ -99,6 +99,22 @@ class SchoolEnrollmentPaymentTerm(models.Model):
             record.amount_tax = amount_tax
             record.amount_total = amount_untaxed + amount_extra + amount_tax
 
+    @api.depends("extra_detail_ids")
+    def _compute_state(self):
+        """Extend the recompute trigger with the addendum line family.
+
+        The base ``_compute_state`` in ``ssi_school`` does not depend on
+        ``extra_detail_ids``, so adding an addendum line after every
+        ``detail_ids`` line has been voided would leave the term
+        reported as ``voided``. Odoo merges the ``@api.depends`` of
+        every override of a compute method, so only the missing
+        dependency is added; the computation is fully delegated to
+        ``super()``.
+
+        :return: None
+        """
+        super()._compute_state()  # pylint: disable=protected-access
+
     def _is_fully_voided(self):
         """Extend the base predicate with the addendum line family.
 

@@ -854,6 +854,100 @@ scenarios:
             operator: "is_falsy"
         save: false
 
+  - name: "Extracurricular Offering derives Teacher from the selected Extracurricular"
+    steps:
+      - step: "Setup - create grade type"
+        action: "create"
+        model: "school_grade_type"
+        save_as: "grade_type_onct"
+        values:
+          name: "Grade Type Offering Onchange Teacher"
+          code: "EXTOFF-GT-OT"
+
+      - step: "Setup - create school"
+        action: "create"
+        model: "school"
+        save_as: "school_onct"
+        values:
+          name: "School Offering Onchange Teacher"
+          code: "EXTOFF-SCH-OT"
+          grade_type_id: "REC: grade_type_onct.id"
+
+      - step: "Setup - create category"
+        action: "create"
+        model: "school_extracurricular_category"
+        save_as: "category_onct"
+        values:
+          name: "Category Offering Onchange Teacher"
+          code: "EXTOFF-CAT-OT"
+
+      - step: "Setup - create employee for teacher"
+        action: "create"
+        model: "hr.employee"
+        save_as: "employee_onct"
+        values:
+          name: "Teacher Employee Offering Onchange Teacher"
+
+      - step: "Setup - create teacher"
+        action: "create"
+        model: "school_teacher"
+        save_as: "teacher_onct"
+        values:
+          name: "Teacher Offering Onchange Teacher"
+          code: "EXTOFF-TCH-OT"
+          employee_id: "REC: employee_onct.id"
+
+      - step: "Setup - create extracurricular with a default Teacher"
+        action: "create"
+        model: "school_extracurricular"
+        save_as: "extracurricular_onct"
+        values:
+          name: "Futsal Club Onchange Teacher"
+          code: "EXTOFF-EXT-OT"
+          category_id: "REC: category_onct.id"
+          school_id: "REC: school_onct.id"
+          teacher_id: "REC: teacher_onct.id"
+
+      - step: "Setup - create academic year"
+        action: "create"
+        model: "school_academic_year"
+        save_as: "academic_year_onct"
+        values:
+          name: "AY Offering Onchange Teacher"
+          code: "EXTOFF-AY-OT"
+          date_start: 2026-07-01
+          date_end: 2027-06-30
+
+      - step: "Setup - create academic term"
+        action: "create"
+        model: "school_academic_term"
+        save_as: "academic_term_onct"
+        values:
+          name: "Term Offering Onchange Teacher"
+          code: "EXTOFF-TERM-OT"
+          date_start: 2026-07-01
+          date_end: 2026-12-31
+          year_id: "REC: academic_year_onct.id"
+
+      - step: "Select the Extracurricular in the form and check the onchange"
+        action: "form"
+        model: "school_extracurricular_offering"
+        values:
+          extracurricular_id: "REC: extracurricular_onct"
+          academic_year_id: "REC: academic_year_onct"
+          academic_term_id: "REC: academic_term_onct"
+          date_start: 2026-07-01
+          date_end: 2026-12-31
+          price_unit: 150000.0
+        asserts:
+          teacher_id:
+            type: "m2o"
+            expected: "REC: teacher_onct"
+          coach_partner_id:
+            type: "value"
+            operator: "is_falsy"
+        save: false
+
   - name: "Extracurricular Offering restart approval process grant"
     steps:
       - step: "Setup - create grade type"
@@ -950,7 +1044,7 @@ scenarios:
           product_id: "REC: product_ra.id"
           price_unit: 150000.0
 
-      - step: "Create a user who is only an Offering User (not Officer)"
+      - step: "Create a user who is only an Offering User (not Validator)"
         action: "create"
         model: "res.users"
         save_as: "offering_plain_user"
@@ -963,24 +1057,24 @@ scenarios:
               - - "REF:
                   ssi_school_extracurricular.school_extracurricular_offering_user_group"
 
-      - step: "Create a user who is an Offering Officer"
+      - step: "Create a user who is an Offering Validator"
         action: "create"
         model: "res.users"
-        save_as: "offering_officer_user"
+        save_as: "offering_validator_user"
         values:
-          name: "Offering Officer User RA"
-          login: "offering_officer_user_ra@example.com"
+          name: "Offering Validator User RA"
+          login: "offering_validator_user_ra@example.com"
           groups_id:
             - - 6
               - 0
               - - "REF:
-                  ssi_school_extracurricular.school_extracurricular_offering_officer_group"
+                  ssi_school_extracurricular.school_extracurricular_offering_manager_group"
 
       - step:
-          "Negative (c) - draft record grants no restart approval, even to an Officer"
+          "Negative (c) - draft record grants no restart approval, even to a Validator"
         action: "assert"
         target: "offering_ra"
-        as_user: "offering_officer_user"
+        as_user: "offering_validator_user"
         asserts:
           restart_approval_ok:
             type: "value"
@@ -1024,10 +1118,10 @@ scenarios:
 
       - step:
           "Positive - confirmed record with no template grants restart approval to an
-          Officer"
+          Validator"
         action: "assert"
         target: "offering_ra"
-        as_user: "offering_officer_user"
+        as_user: "offering_validator_user"
         asserts:
           restart_approval_ok:
             type: "value"
@@ -1042,7 +1136,7 @@ scenarios:
             type: "value"
             expected: false
 
-      # admin is an Officer (via the Manager group's implied_ids and its
+      # admin is a Validator (via the Validator group's implied_ids and its
       # explicit `users=` listing in
       # security/res_groups/school_extracurricular_offering.xml), so it may
       # click Restart Approval Process itself once a template is available
@@ -1051,7 +1145,7 @@ scenarios:
       # admin calls the method, since `restart_approval_ok` is a
       # non-`depends_context` policy field and `_refresh()` only runs inside
       # `_run_asserts`/`_action_search` -- never before a plain `call`.
-      - step: "Admin (Officer via the Manager group) is also granted restart approval"
+      - step: "Admin (via the Validator group) is also granted restart approval"
         action: "assert"
         target: "offering_ra"
         as_user: "base.user_admin"
@@ -1079,7 +1173,7 @@ scenarios:
           denied again"
         action: "assert"
         target: "offering_ra"
-        as_user: "offering_officer_user"
+        as_user: "offering_validator_user"
         asserts:
           restart_approval_ok:
             type: "value"
@@ -1239,3 +1333,43 @@ scenarios:
           analytic_account_id:
             type: "m2o"
             expected: "REC: analytic_account_aa"
+
+  - name: "Workflow groups form the Viewer, User and Validator chain"
+    steps:
+      - step: "Get the Viewer group"
+        action: "ref"
+        xml_id: "ssi_school_extracurricular.school_extracurricular_offering_viewer_group"
+        save_as: "chain_viewer"
+
+      - step: "Get the User group"
+        action: "ref"
+        xml_id: "ssi_school_extracurricular.school_extracurricular_offering_user_group"
+        save_as: "chain_user"
+
+      - step: "Get the Validator group"
+        action: "ref"
+        xml_id: "ssi_school_extracurricular.school_extracurricular_offering_manager_group"
+        save_as: "chain_validator"
+
+      - step: "Validator is named so and implies User"
+        action: "assert"
+        target: "chain_validator"
+        asserts:
+          name:
+            type: "value"
+            expected: "Validator"
+          implied_ids:
+            type: "m2m"
+            check: "contains"
+            expected_records:
+              - "REC: chain_user"
+
+      - step: "User implies Viewer"
+        action: "assert"
+        target: "chain_user"
+        asserts:
+          implied_ids:
+            type: "m2m"
+            check: "contains"
+            expected_records:
+              - "REC: chain_viewer"

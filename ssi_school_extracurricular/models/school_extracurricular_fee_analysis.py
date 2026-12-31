@@ -2,7 +2,8 @@
 # Copyright 2026 PT. Simetri Sinergi Indonesia
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
-from odoo import fields, models, tools
+from odoo import api, fields, models, tools
+from odoo.osv import expression
 
 
 class SchoolExtracurricularFeeAnalysis(models.Model):
@@ -164,6 +165,55 @@ class SchoolExtracurricularFeeAnalysis(models.Model):
         readonly=True,
         help="Total amount (including tax) of the fee line.",
     )
+
+    def name_get(self):
+        """Name each fee line after its participant and product.
+
+        :return: list of ``(id, name)`` pairs
+        :rtype: list
+        """
+        result = []
+        for record in self:
+            name = "%s - %s" % (
+                record.participant_id.name or "/",
+                record.product_id.display_name or "",
+            )
+            result.append((record.id, name))
+        return result
+
+    @api.model
+    def _name_search(
+        self, name, args=None, operator="ilike", limit=100, name_get_uid=None
+    ):
+        """Search fee lines by participant, student, or product name.
+
+        :param name: text typed in the Many2one
+        :param args: extra search domain
+        :param operator: comparison operator
+        :param limit: maximum number of ids returned
+        :param name_get_uid: user used to check access rights
+        :return: query or list of matching record ids
+        """
+        if not name or operator in expression.NEGATIVE_TERM_OPERATORS:
+            return super()._name_search(
+                name,
+                args=args,
+                operator=operator,
+                limit=limit,
+                name_get_uid=name_get_uid,
+            )
+        domain = [
+            "|",
+            "|",
+            ("participant_id.name", operator, name),
+            ("student_id.name", operator, name),
+            ("product_id.name", operator, name),
+        ]
+        return self._search(
+            expression.AND([args or [], domain]),
+            limit=limit,
+            access_rights_uid=name_get_uid,
+        )
 
     def init(self):
         """Create the SQL view that backs this analysis model.

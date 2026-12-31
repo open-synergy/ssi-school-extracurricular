@@ -3,14 +3,14 @@
 > **Module:** `ssi_school_extracurricular`\
 > **Model:** `school_extracurricular_participant`\
 > **Menu:** School > Extracurricular > Extracurricular Participants\
-> **Actor:** user in group `Extracurricular Participant - Officer`\
+> **Actor:** user in group `Extracurricular Participant - Validator`\
 > **Requires:** `01-create`
 
 ## Pre-Condition
 
 - **Record:** Status is **Draft**.
 - **Config:** An active `sequence.template` exists for this model.
-- **Access:** User is in group `Extracurricular Participant - Officer`.
+- **Access:** User is in group `Extracurricular Participant - Validator`.
 
 ## Flow
 
