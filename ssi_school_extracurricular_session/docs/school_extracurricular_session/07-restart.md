@@ -5,12 +5,12 @@
 > **Menu:** School > Extracurricular > Extracurricular Session > Extracurricular
 > Sessions\
 > **Actor:** user in group `Extracurricular Session - User`\
-> **State:** `done` | `cancelled` → `planned`\
+> **State:** `done` | `cancelled` | `reject` → `planned`\
 > **Requires:** `05-done`
 
 ## Pre-Condition
 
-- **Record:** Status is **Done** or **Cancelled**.
+- **Record:** Status is **Done**, **Cancelled**, or **Reject**.
 - **Access:** User is in group `Extracurricular Session - User`.
 
 ## Flow
@@ -24,3 +24,6 @@
 
 - Status returns to **Planned**.
 - Any recorded **Cancel Reason** is cleared.
+- Approvals from the previous submission are removed; the next **Confirm** creates a new
+  approval request.
+- The journal and attendance already recorded are kept.

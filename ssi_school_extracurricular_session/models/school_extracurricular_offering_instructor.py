@@ -4,6 +4,7 @@
 
 from odoo import _, api, fields, models
 from odoo.exceptions import ValidationError
+from odoo.osv import expression
 
 
 class SchoolExtracurricularOfferingInstructor(models.Model):
@@ -69,6 +70,56 @@ class SchoolExtracurricularOfferingInstructor(models.Model):
             "must be filled."
         ),
     )
+
+    def name_get(self):
+        """Return ``<offering> - <person>`` as display name.
+
+        :return: list of ``(id, display name)`` pairs
+        :rtype: list
+        """
+        result = []
+        for record in self:
+            person = record.teacher_id.name or record.partner_id.name
+            name = "%s - %s" % (
+                record.offering_id.name or "/",
+                person or "/",
+            )
+            result.append((record.id, name))
+        return result
+
+    @api.model
+    def _name_search(
+        self, name, args=None, operator="ilike", limit=100, name_get_uid=None
+    ):
+        """Search roster lines from a Many2one by person or offering.
+
+        :param name: text typed by the user
+        :param args: extra search domain
+        :param operator: comparison operator applied to ``name``
+        :param limit: maximum number of records returned
+        :param name_get_uid: user used for the access rights check
+        :return: ids of the matching records
+        """
+        if not name or operator in expression.NEGATIVE_TERM_OPERATORS:
+            return super()._name_search(
+                name,
+                args=args,
+                operator=operator,
+                limit=limit,
+                name_get_uid=name_get_uid,
+            )
+        domain = [
+            "|",
+            "|",
+            ("teacher_id.name", operator, name),
+            ("partner_id.name", operator, name),
+            ("offering_id.name", operator, name),
+        ]
+        return self._search(
+            expression.AND([domain, args or []]),
+            limit=limit,
+            access_rights_uid=name_get_uid,
+        )
 
     @api.constrains("teacher_id", "partner_id")
     def _check_identity(self):

@@ -130,7 +130,7 @@
                         type="object"
                         string="Restart"
                         class="oe_highlight"
-                        attrs="{'invisible': [('state', 'not in', ('done', 'cancelled'))]}"
+                        attrs="{'invisible': [('state', 'not in', ('done', 'cancelled', 'reject'))]}"
                     />
                 <field
                         name="state"
