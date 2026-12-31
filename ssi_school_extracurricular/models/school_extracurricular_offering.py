@@ -496,6 +496,14 @@ class SchoolExtracurricularOffering(models.Model):
         if self.extracurricular_id:
             self.coach_partner_id = self.extracurricular_id.coach_partner_id
 
+    @api.onchange(
+        "extracurricular_id",
+    )
+    def onchange_teacher_id(self):
+        self.teacher_id = False
+        if self.extracurricular_id:
+            self.teacher_id = self.extracurricular_id.teacher_id
+
     @api.constrains("teacher_id", "coach_partner_id")
     def _check_coach(self):
         """Validate that exactly one coach reference is filled.

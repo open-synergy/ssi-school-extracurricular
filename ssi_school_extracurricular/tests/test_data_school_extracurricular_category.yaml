@@ -37,7 +37,7 @@ scenarios:
         model: "school_extracurricular_category"
         expect_error:
           type: "UserError"
-          message_contains: "Dupilicate code"
+          message_contains: "Solution: Change code"
         values:
           name: "Art Duplicate"
           code: "EXTCAT-DUP"

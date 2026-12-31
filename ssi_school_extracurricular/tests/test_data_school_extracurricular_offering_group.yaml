@@ -1670,6 +1670,10 @@ scenarios:
           product_id: "REC: product_af.id"
           price_unit: 150000.0
           activity_format: "combined"
+
+      - step: "Assert activity_format of offering_af"
+        action: "assert"
+        target: "offering_af"
         asserts:
           activity_format:
             type: "value"
@@ -1682,6 +1686,10 @@ scenarios:
         values:
           offering_id: "REC: offering_af.id"
           name: "Group AF 1"
+
+      - step: "Assert activity_format of group_af"
+        action: "assert"
+        target: "group_af"
         asserts:
           activity_format:
             type: "value"
@@ -1692,6 +1700,10 @@ scenarios:
         target: "group_af"
         values:
           activity_format: "field"
+
+      - step: "Assert activity_format of group_af"
+        action: "assert"
+        target: "group_af"
         asserts:
           activity_format:
             type: "value"
@@ -1718,6 +1730,10 @@ scenarios:
           date_end: 2026-12-31
           product_id: "REC: product_af.id"
           price_unit: 150000.0
+
+      - step: "Assert activity_format of offering_af_empty"
+        action: "assert"
+        target: "offering_af_empty"
         asserts:
           activity_format:
             type: "value"
@@ -1730,6 +1746,10 @@ scenarios:
         values:
           offering_id: "REC: offering_af_empty.id"
           name: "Group AF 2"
+
+      - step: "Assert activity_format of group_af_empty"
+        action: "assert"
+        target: "group_af_empty"
         asserts:
           activity_format:
             type: "value"

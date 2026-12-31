@@ -1622,7 +1622,7 @@ scenarios:
           product_id: "REC: product_ra.id"
           price_unit: 600000.0
 
-      - step: "Create a user who is only a Participant User (not Officer)"
+      - step: "Create a user who is only a Participant User (not Validator)"
         action: "create"
         model: "res.users"
         save_as: "participant_plain_user"
@@ -1635,24 +1635,24 @@ scenarios:
               - - "REF:
                   ssi_school_extracurricular.school_extracurricular_participant_user_group"
 
-      - step: "Create a user who is a Participant Officer"
+      - step: "Create a user who is a Participant Validator"
         action: "create"
         model: "res.users"
-        save_as: "participant_officer_user"
+        save_as: "participant_validator_user"
         values:
-          name: "Participant Officer User RA"
-          login: "participant_officer_user_ra@example.com"
+          name: "Participant Validator User RA"
+          login: "participant_validator_user_ra@example.com"
           groups_id:
             - - 6
               - 0
               - - "REF:
-                  ssi_school_extracurricular.school_extracurricular_participant_officer_group"
+                  ssi_school_extracurricular.school_extracurricular_participant_manager_group"
 
       - step:
-          "Negative (c) - draft record grants no restart approval, even to an Officer"
+          "Negative (c) - draft record grants no restart approval, even to a Validator"
         action: "assert"
         target: "participant_ra"
-        as_user: "participant_officer_user"
+        as_user: "participant_validator_user"
         asserts:
           restart_approval_ok:
             type: "value"
@@ -1696,10 +1696,10 @@ scenarios:
 
       - step:
           "Positive - confirmed record with no template grants restart approval to an
-          Officer"
+          Validator"
         action: "assert"
         target: "participant_ra"
-        as_user: "participant_officer_user"
+        as_user: "participant_validator_user"
         asserts:
           restart_approval_ok:
             type: "value"
@@ -1714,7 +1714,7 @@ scenarios:
             type: "value"
             expected: false
 
-      # admin is an Officer (via the Manager group's implied_ids and its
+      # admin is a Validator (via the Validator group's implied_ids and its
       # explicit `users=` listing in
       # security/res_groups/school_extracurricular_participant.xml), so it
       # may click Restart Approval Process itself once a template is
@@ -1723,7 +1723,7 @@ scenarios:
       # cache before admin calls the method, since `restart_approval_ok` is a
       # non-`depends_context` policy field and `_refresh()` only runs inside
       # `_run_asserts`/`_action_search` -- never before a plain `call`.
-      - step: "Admin (Officer via the Manager group) is also granted restart approval"
+      - step: "Admin (via the Validator group) is also granted restart approval"
         action: "assert"
         target: "participant_ra"
         as_user: "base.user_admin"
@@ -1751,7 +1751,7 @@ scenarios:
           denied again"
         action: "assert"
         target: "participant_ra"
-        as_user: "participant_officer_user"
+        as_user: "participant_validator_user"
         asserts:
           restart_approval_ok:
             type: "value"
@@ -2015,6 +2015,10 @@ scenarios:
           account_id: "REC: income_account_ts.id"
           uom_quantity: 1.0
           price_unit: 100000.0
+
+      - step: "Assert id of allocation_ts_1"
+        action: "assert"
+        target: "allocation_ts_1"
         asserts:
           id:
             type: "value"
@@ -2894,3 +2898,312 @@ scenarios:
           note:
             type: "value"
             expected: "Tour note AS"
+
+  - name: "Workflow groups form the Viewer, User and Validator chain"
+    steps:
+      - step: "Get the Viewer group"
+        action: "ref"
+        xml_id: "ssi_school_extracurricular.school_extracurricular_participant_viewer_group"
+        save_as: "chain_viewer"
+
+      - step: "Get the User group"
+        action: "ref"
+        xml_id: "ssi_school_extracurricular.school_extracurricular_participant_user_group"
+        save_as: "chain_user"
+
+      - step: "Get the Validator group"
+        action: "ref"
+        xml_id: "ssi_school_extracurricular.school_extracurricular_participant_manager_group"
+        save_as: "chain_validator"
+
+      - step: "Validator is named so and implies User"
+        action: "assert"
+        target: "chain_validator"
+        asserts:
+          name:
+            type: "value"
+            expected: "Validator"
+          implied_ids:
+            type: "m2m"
+            check: "contains"
+            expected_records:
+              - "REC: chain_user"
+
+      - step: "User implies Viewer"
+        action: "assert"
+        target: "chain_user"
+        asserts:
+          implied_ids:
+            type: "m2m"
+            check: "contains"
+            expected_records:
+              - "REC: chain_viewer"
+
+  - name: "Extracurricular Participant enforces the Allowed Grades"
+    steps:
+      - step: "Setup - create grade type"
+        action: "create"
+        model: "school_grade_type"
+        save_as: "grade_type_ag"
+        values:
+          name: "Grade Type Participant AG"
+          code: "EXTPAR-GT-AG"
+
+      - step: "Setup - create school"
+        action: "create"
+        model: "school"
+        save_as: "school_ag"
+        values:
+          name: "School Participant AG"
+          code: "EXTPAR-SCH-AG"
+          grade_type_id: "REC: grade_type_ag.id"
+
+      - step: "Setup - create category"
+        action: "create"
+        model: "school_extracurricular_category"
+        save_as: "category_ag"
+        values:
+          name: "Category Participant AG"
+          code: "EXTPAR-CAT-AG"
+
+      - step: "Setup - create grade"
+        action: "create"
+        model: "school_grade"
+        save_as: "grade_ag7"
+        values:
+          name: "Grade 7 Participant AG"
+          code: "EXTPAR-GR-AG7"
+          type_id: "REC: grade_type_ag.id"
+
+      - step: "Setup - create grade"
+        action: "create"
+        model: "school_grade"
+        save_as: "grade_ag8"
+        values:
+          name: "Grade 8 Participant AG"
+          code: "EXTPAR-GR-AG8"
+          type_id: "REC: grade_type_ag.id"
+
+      - step: "Setup - create extracurricular"
+        action: "create"
+        model: "school_extracurricular"
+        save_as: "extracurricular_ag"
+        values:
+          name: "Futsal Club Participant AG"
+          code: "EXTPAR-EXT-AG"
+          category_id: "REC: category_ag.id"
+          school_id: "REC: school_ag.id"
+          allowed_grade_ids:
+            - - 6
+              - 0
+              - - "REC: grade_ag7.id"
+
+      - step: "Setup - create extracurricular"
+        action: "create"
+        model: "school_extracurricular"
+        save_as: "extracurricular_open_ag"
+        values:
+          name: "Open Club Participant AG"
+          code: "EXTPAR-EXT-AGO"
+          category_id: "REC: category_ag.id"
+          school_id: "REC: school_ag.id"
+
+      - step: "Setup - create academic year"
+        action: "create"
+        model: "school_academic_year"
+        save_as: "academic_year_ag"
+        values:
+          name: "AY Participant AG"
+          code: "EXTPAR-AY-AG"
+          date_start: 2026-07-01
+          date_end: 2027-06-30
+
+      - step: "Setup - create academic term"
+        action: "create"
+        model: "school_academic_term"
+        save_as: "academic_term_ag"
+        values:
+          name: "Term Participant AG"
+          code: "EXTPAR-TERM-AG"
+          date_start: 2026-07-01
+          date_end: 2026-12-31
+          year_id: "REC: academic_year_ag.id"
+
+      - step: "Setup - create employee for teacher"
+        action: "create"
+        model: "hr.employee"
+        save_as: "employee_ag"
+        values:
+          name: "Teacher Employee Participant AG"
+
+      - step: "Setup - create teacher"
+        action: "create"
+        model: "school_teacher"
+        save_as: "teacher_ag"
+        values:
+          name: "Teacher Participant AG"
+          code: "EXTPAR-TCH-AG"
+          employee_id: "REC: employee_ag.id"
+
+      - step: "Setup - create offering product"
+        action: "create"
+        model: "product.product"
+        save_as: "product_ag"
+        values:
+          name: "Extracurricular Fee Participant AG"
+
+      - step: "Setup - create offering"
+        action: "create"
+        model: "school_extracurricular_offering"
+        save_as: "offering_ag"
+        values:
+          extracurricular_id: "REC: extracurricular_ag.id"
+          academic_year_id: "REC: academic_year_ag.id"
+          academic_term_id: "REC: academic_term_ag.id"
+          teacher_id: "REC: teacher_ag.id"
+          date_start: 2026-07-01
+          date_end: 2026-12-31
+          product_id: "REC: product_ag.id"
+          price_unit: 150000.0
+
+      - step: "Setup - create offering"
+        action: "create"
+        model: "school_extracurricular_offering"
+        save_as: "offering_open_ag"
+        values:
+          extracurricular_id: "REC: extracurricular_open_ag.id"
+          academic_year_id: "REC: academic_year_ag.id"
+          academic_term_id: "REC: academic_term_ag.id"
+          teacher_id: "REC: teacher_ag.id"
+          date_start: 2026-07-01
+          date_end: 2026-12-31
+          product_id: "REC: product_ag.id"
+          price_unit: 150000.0
+
+      - step: "Setup - create grade class"
+        action: "create"
+        model: "school_grade_class"
+        save_as: "grade_class_ag7"
+        values:
+          name: "Grade Class 7 Participant AG"
+          code: "EXTPAR-GC-AG7"
+          school_id: "REC: school_ag.id"
+          grade_id: "REC: grade_ag7.id"
+
+      - step: "Setup - create contact of grade 7"
+        action: "create"
+        model: "res.partner"
+        save_as: "contact_ag7"
+        values:
+          name: "Student Contact Participant AG 7"
+
+      - step: "Setup - create grade 7 student"
+        action: "create"
+        model: "school_student"
+        save_as: "student_ag7"
+        values:
+          name: "Student Participant AG 7"
+          code: "EXTPAR-ST-AG7"
+          contact_id: "REC: contact_ag7.id"
+          school_id: "REC: school_ag.id"
+
+      - step: "Setup - create enrollment owned by grade 7 student"
+        action: "create"
+        model: "school_enrollment"
+        save_as: "enrollment_ag7"
+        values:
+          academic_year_id: "REC: academic_year_ag.id"
+          academic_term_id: "REC: academic_term_ag.id"
+          school_id: "REC: school_ag.id"
+          grade_id: "REC: grade_ag7.id"
+          grade_class_id: "REC: grade_class_ag7.id"
+          student_id: "REC: student_ag7.id"
+
+      - step: "Setup - create grade class"
+        action: "create"
+        model: "school_grade_class"
+        save_as: "grade_class_ag8"
+        values:
+          name: "Grade Class 8 Participant AG"
+          code: "EXTPAR-GC-AG8"
+          school_id: "REC: school_ag.id"
+          grade_id: "REC: grade_ag8.id"
+
+      - step: "Setup - create contact of grade 8"
+        action: "create"
+        model: "res.partner"
+        save_as: "contact_ag8"
+        values:
+          name: "Student Contact Participant AG 8"
+
+      - step: "Setup - create grade 8 student"
+        action: "create"
+        model: "school_student"
+        save_as: "student_ag8"
+        values:
+          name: "Student Participant AG 8"
+          code: "EXTPAR-ST-AG8"
+          contact_id: "REC: contact_ag8.id"
+          school_id: "REC: school_ag.id"
+
+      - step: "Setup - create enrollment owned by grade 8 student"
+        action: "create"
+        model: "school_enrollment"
+        save_as: "enrollment_ag8"
+        values:
+          academic_year_id: "REC: academic_year_ag.id"
+          academic_term_id: "REC: academic_term_ag.id"
+          school_id: "REC: school_ag.id"
+          grade_id: "REC: grade_ag8.id"
+          grade_class_id: "REC: grade_class_ag8.id"
+          student_id: "REC: student_ag8.id"
+
+      - step: "Grade 7 may join a restricted extracurricular"
+        action: "create"
+        model: "school_extracurricular_participant"
+        save_as: "participant_ag7"
+        values:
+          offering_id: "REC: offering_ag.id"
+          student_id: "REC: student_ag7.id"
+          enrollment_id: "REC: enrollment_ag7.id"
+          billing_mode: "enrollment"
+          product_id: "REC: product_ag.id"
+          uom_quantity: 1.0
+          price_unit: 150000.0
+
+      - step: "Grade 8 may join an extracurricular without restriction"
+        action: "create"
+        model: "school_extracurricular_participant"
+        values:
+          offering_id: "REC: offering_open_ag.id"
+          student_id: "REC: student_ag8.id"
+          enrollment_id: "REC: enrollment_ag8.id"
+          billing_mode: "enrollment"
+          product_id: "REC: product_ag.id"
+          uom_quantity: 1.0
+          price_unit: 150000.0
+
+      - step: "Negative - grade 8 may not join a restricted extracurricular"
+        action: "create"
+        model: "school_extracurricular_participant"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "is not allowed to join"
+        values:
+          offering_id: "REC: offering_ag.id"
+          student_id: "REC: student_ag8.id"
+          enrollment_id: "REC: enrollment_ag8.id"
+          billing_mode: "enrollment"
+          product_id: "REC: product_ag.id"
+          uom_quantity: 1.0
+          price_unit: 150000.0
+
+      - step: "Negative - moving the participant to a grade 8 enrollment fails"
+        action: "write"
+        target: "participant_ag7"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "is not allowed to join"
+        values:
+          student_id: "REC: student_ag8.id"
+          enrollment_id: "REC: enrollment_ag8.id"

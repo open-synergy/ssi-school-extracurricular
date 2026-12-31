@@ -288,6 +288,16 @@ scenarios:
             type: "value"
             expected: "REC: extra_detail_ra.price_total"
 
+      - step: "Assert the row is named after its participant and product"
+        action: "assert"
+        target: "row_ra"
+        asserts:
+          display_name:
+            type: "value"
+            expected:
+              "EVAL: registry['participant_ra'].name + ' - ' +
+              registry['product_ra'].display_name"
+
   - name: "Analysis row shows the External Coach for an externally-coached offering"
     steps:
       - step: "Setup - create grade type"

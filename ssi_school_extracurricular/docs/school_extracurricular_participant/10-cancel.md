@@ -3,20 +3,25 @@
 > **Module:** `ssi_school_extracurricular`\
 > **Model:** `school_extracurricular_participant`\
 > **Menu:** School > Extracurricular > Extracurricular Participants\
-> **Actor:** user in group `Extracurricular Participant - Officer`\
+> **Actor:** user in group `Extracurricular Participant - Validator`\
 > **State:** `draft` | `confirm` | `open` → `cancel`\
 > **Requires:** `01-create`
 
 ## Pre-Condition
 
 - **Record:** Status is **Draft**, **Waiting for Approval**, or **Open**.
+- **Record:** When Billing Mode is Charged to Enrollment, none of the addendum fee lines
+  created on the allocated enrollment payment term(s) may already be linked to a
+  customer invoice line — Cancel fails with _"An addendum fee line on the payment term
+  is already invoiced"_ when any of them is already invoiced (use Terminate instead, see
+  `11-terminate.md`).
 - **Record:** When Billing Mode is Charged to Enrollment, every addendum fee line
   created on the allocated enrollment payment term(s) must still be unlocked — Cancel
   fails with _"An addendum fee line on the payment term is already locked"_ when any of
   them is already locked (meaning the enrollment has already been opened around it).
 - **Config:** An active `policy.template` grants `cancel_ok` for that state to the
   actor's group.
-- **Access:** User is in group `Extracurricular Participant - Officer`.
+- **Access:** User is in group `Extracurricular Participant - Validator`.
 
 ## Flow
 

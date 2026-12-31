@@ -13,7 +13,7 @@
 - **Config:** An active `policy.template` for this model grants `confirm_ok` for state
   `draft` to the actor's group.
 - **Config:** An active `approval.template` for this model matches this record and has
-  at least one approver level (Officer group, single level).
+  at least one approver level (Validator group, single level).
 - **Config:** An active `sequence.template` exists for this model.
 - **Access:** User is in group `Extracurricular Offering - User`.
 
@@ -27,4 +27,4 @@
 ## Post-Condition
 
 - Status changes to **Waiting for Approval**.
-- An approval record is created for the Officer group approval level.
+- An approval record is created for the Validator group approval level.
